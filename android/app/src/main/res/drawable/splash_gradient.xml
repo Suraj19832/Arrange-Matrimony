@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Linear Gradient Background -->
+    <item>
+        <shape>
+            <gradient
+                android:angle="45"
+                android:startColor="#FF7F50"
+                android:endColor="#FF4500" />
+        </shape>
+    </item>
+
+    <!-- Logo -->
+    <!-- <item>
+        <bitmap
+            android:gravity="center"
+            android:src="@drawable/your_logo" />
+    </item> -->
+</layer-list>

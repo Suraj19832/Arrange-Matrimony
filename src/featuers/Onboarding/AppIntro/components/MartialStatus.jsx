@@ -1,0 +1,57 @@
+import {View} from 'react-native';
+import {RNButton, RNCard, RNInput, RNText} from '../../../../components';
+import {color, fontFamilyAbel} from '../../../../theme';
+import {CheckBox, Icon} from '@rneui/themed';
+import useMartialStatus from '../hooks/useMartialStatus';
+
+export const MartialStatus = ({onPressNext}) => {
+  const {selectedStatus, martialStatus, checkIsSelected, handleSelectedStatus} =
+    useMartialStatus();
+  return (
+    <View>
+      <RNCard>
+        <View style={{paddingBottom: 20, marginHorizontal: 10}}>
+          <RNText
+            style={{
+              fontFamily: fontFamilyAbel[400],
+              color: color.redColor,
+              fontSize: 30,
+              textAlign: 'center',
+              paddingVertical: 12,
+            }}>
+            Marital status
+          </RNText>
+          {martialStatus?.map(item => (
+            <RNInput
+              key={item.status}
+              disabled={true}
+              leftIcon={
+                <CheckBox
+                  size={16}
+                  checkedIcon="dot-circle-o"
+                  uncheckedIcon="circle-o"
+                  onPress={() => handleSelectedStatus(item.status)}
+                  checked={checkIsSelected(item.status)}
+                  checkedColor={color.redColor}
+                  containerStyle={{
+                    padding: 0,
+                    margin: 0,
+                  }}
+                />
+              }
+              placeholder={item.status}
+            />
+          ))}
+          <View style={{width: '38%', alignSelf: 'center'}}>
+            <RNButton
+              disabled={selectedStatus === ''}
+              onPress={onPressNext}
+              buttonContainerStyle={{width: 200}}>
+              Next
+            </RNButton>
+          </View>
+        </View>
+      </RNCard>
+    </View>
+  );
+};
