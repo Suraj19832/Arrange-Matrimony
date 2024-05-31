@@ -1,3 +1,4 @@
+import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
 
 const useMartialStatus = () => {
@@ -7,6 +8,7 @@ const useMartialStatus = () => {
     {status: 'Awaiting Divorced'},
     {status: 'Widowed'},
   ];
+  const navigation = useNavigation();
   const [selectedStatus, setSelectedStatus] = useState('');
   const [selectGender, setSelectedGender] = useState('');
   const handleSelectedStatus = item => setSelectedStatus(item);
@@ -17,7 +19,9 @@ const useMartialStatus = () => {
   const handleSelectGender = item => {
     setSelectedGender(item);
   };
-
+  const handleNextSelectGender = () => {
+    navigation.navigate('Register');
+  };
   return {
     selectedStatus,
     selectGender,
@@ -25,6 +29,7 @@ const useMartialStatus = () => {
     checkIsSelected,
     handleSelectedStatus,
     handleSelectGender,
+    handleNextSelectGender,
   };
 };
 

@@ -1,6 +1,8 @@
+import {useNavigation} from '@react-navigation/native';
 import {useState} from 'react';
 
 const useLoginWithPass = () => {
+  const navigation = useNavigation();
   const [mobileNumber, setMobileNumber] = useState(null);
   const [password, setPassword] = useState(null);
 
@@ -15,6 +17,10 @@ const useLoginWithPass = () => {
   };
   const handleLoginViaMobile = () => {
     console.log('pressed in login via mobile');
+    navigation.navigate('LoginWithOtp');
+  };
+  const handleNavigateToRegister = () => {
+    navigation.navigate('Register');
   };
 
   return {
@@ -24,6 +30,7 @@ const useLoginWithPass = () => {
     handleSignIn,
     handlePasswordInput,
     handleLoginViaMobile,
+    handleNavigateToRegister,
   };
 };
 

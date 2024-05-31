@@ -1,4 +1,4 @@
-import {View} from 'react-native';
+import {StatusBar, View} from 'react-native';
 import {RNText} from '../../../../components';
 import WeddingImage from '../../../../assets/images/wedding_image.png';
 import AppIntroSlider from 'react-native-app-intro-slider';
@@ -10,7 +10,7 @@ import {Icon} from '@rneui/themed';
 export const AppIntro = () => {
   const [pageNo, setPageNo] = useState(1);
   const introRef = useRef(null);
-  const onSlideChange = item => {
+  const onSlideChange = () => {
     setPageNo(2);
     introRef.current?.goToSlide(1);
   };
@@ -39,6 +39,7 @@ export const AppIntro = () => {
 
   return (
     <View style={{flex: 1, backgroundColor: color.bgColor}}>
+      <StatusBar backgroundColor={color.bgColor} barStyle={'dark-content'} />
       <View
         style={{
           flexDirection: 'row',

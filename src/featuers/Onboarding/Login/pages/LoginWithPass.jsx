@@ -1,4 +1,4 @@
-import {ScrollView, StyleSheet, View} from 'react-native';
+import {BackHandler, ScrollView, StyleSheet, View} from 'react-native';
 import {RNButton, RNCard, RNInput, RNText} from '../../../../components';
 import {
   color,
@@ -9,9 +9,20 @@ import {
 import {Icon, Image} from '@rneui/themed';
 import {useState} from 'react';
 import WeddingIcon from '../../../../assets/images/wedding_image.png';
+import useLoginWithPass from '../hooks/useLoginWithPass';
 
-export const LoginWithOtp = () => {
+export const LoginWithPass = () => {
   const [isShowPassword, setIsShowPassword] = useState(true);
+  const {
+    mobileNumber,
+    password,
+    handleMobileInput,
+    handlePasswordInput,
+    handleLoginViaMobile,
+    handleSignIn,
+    handleNavigateToRegister,
+  } = useLoginWithPass();
+
   return (
     <View style={style.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -43,24 +54,51 @@ export const LoginWithOtp = () => {
               <RNInput
                 label="Mobile"
                 placeholder="Mobile"
+                value={mobileNumber}
+                onChangeText={handleMobileInput}
                 keyboardType="phone-pad"
                 containerStyle={{paddingHorizontal: 14}}
+              />
+              <RNInput
+                label="Password"
+                placeholder="Password"
+                value={password}
+                onChangeText={handlePasswordInput}
+                secureTextEntry={isShowPassword}
+                containerStyle={{paddingHorizontal: 14}}
+                rightIcon={
+                  <Icon
+                    type="material-community"
+                    name={!isShowPassword ? 'eye' : 'eye-off'}
+                    color={color.redColor}
+                    onPress={() => setIsShowPassword(!isShowPassword)}
+                  />
+                }
               />
             </View>
             <View
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
-                justifyContent: 'center',
+                justifyContent: 'space-between',
                 marginHorizontal: 20,
                 marginLeft: 20,
                 paddingBottom: 20,
               }}>
-              <RNButton>Sign In</RNButton>
+              <RNText
+                onPress={handleLoginViaMobile}
+                style={{
+                  color: color.redColor,
+                  fontFamily: fontFamilyRob[700],
+                  fontSize: 12,
+                }}>
+                Login Via Mobile
+              </RNText>
+              <RNButton onPress={handleSignIn}>Sign In</RNButton>
             </View>
           </RNCard>
         </View>
-        <View style={{alignItems: 'center', marginTop: '20%'}}>
+        <View style={{alignItems: 'center', marginTop: 20}}>
           <RNText
             style={{
               fontFamily: fontFamilyPoppins[500],
@@ -84,6 +122,7 @@ export const LoginWithOtp = () => {
               New user?{'  '}
             </RNText>
             <RNText
+              onPress={handleNavigateToRegister}
               style={{
                 fontFamily: fontFamilyPoppins[600],
                 color: color.redColor,

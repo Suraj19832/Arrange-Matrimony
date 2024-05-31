@@ -8,19 +8,28 @@ import {
 } from '../../../../theme';
 import {Icon, Image} from '@rneui/themed';
 import {useState} from 'react';
-import WeddingIcon from '../../../../assets/images/wedding_image.png';
-import useLoginWithPass from '../hooks/useLoginWithPass';
+import WeddingAmico from '../../../../assets/images/wedding_amico.png';
+import useRegistration from '../hooks/useRegistration';
+import {AppDimensions} from '../../../../utils/AppDimensions';
 
-export const LoginWithPass = () => {
-  const [isShowPassword, setIsShowPassword] = useState(true);
+export const Register = () => {
   const {
-    mobileNumber,
+    mobile,
+    email,
+    firstName,
+    handleEmail,
+    isDisabledButton,
+    handleFirstName,
+    handleLastName,
+    handleMobileNumber,
+    handlePassword,
+    handleShowPassword,
+    lastName,
     password,
-    handleMobileInput,
-    handlePasswordInput,
-    handleLoginViaMobile,
-    handleSignIn,
-  } = useLoginWithPass();
+    isShowPassword,
+    handleNext,
+    handleNavigateToSignIn,
+  } = useRegistration();
 
   return (
     <View style={style.container}>
@@ -28,15 +37,22 @@ export const LoginWithPass = () => {
         <View
           style={{
             marginHorizontal: 12,
-            paddingVertical: 10,
-            marginTop: '14%',
+            marginTop: '4%',
           }}>
           <View style={{alignItems: 'center'}}>
             <Image
-              source={WeddingIcon}
+              source={WeddingAmico}
               style={{width: 170, height: 170, alignItems: 'center'}}
             />
+            <RNText style={{fontFamily: fontFamilyAbel[400], fontSize: 20}}>
+              Lets’s Get Started!
+            </RNText>
+            <RNText
+              style={{fontSize: 12, marginBottom: AppDimensions.boxHeight08}}>
+              Create Your Account
+            </RNText>
           </View>
+
           <RNCard>
             <RNText
               style={{
@@ -44,25 +60,45 @@ export const LoginWithPass = () => {
                 fontWeight: fontFamilyAbel[400],
                 fontSize: 30,
                 textAlign: 'center',
-                marginTop: 10,
-                paddingVertical: 10,
+                marginTop: AppDimensions.boxHeight10,
+                paddingVertical: AppDimensions.boxHeight08,
               }}>
-              Login
+              Register
             </RNText>
             <View style={{}}>
               <RNInput
+                label="First Name"
+                placeholder="First Name"
+                value={firstName}
+                onChangeText={handleFirstName}
+                containerStyle={{paddingHorizontal: 14}}
+              />
+              <RNInput
+                label="Last Name"
+                placeholder="Last Name"
+                value={lastName}
+                onChangeText={handleLastName}
+                containerStyle={{paddingHorizontal: 14}}
+              />
+              <RNInput
                 label="Mobile"
                 placeholder="Mobile"
-                value={mobileNumber}
-                onChangeText={handleMobileInput}
-                keyboardType="phone-pad"
+                value={mobile}
+                onChangeText={handleMobileNumber}
+                containerStyle={{paddingHorizontal: 14}}
+              />
+              <RNInput
+                label="Email"
+                placeholder="Email"
+                value={email}
+                onChangeText={handleEmail}
                 containerStyle={{paddingHorizontal: 14}}
               />
               <RNInput
                 label="Password"
                 placeholder="Password"
                 value={password}
-                onChangeText={handlePasswordInput}
+                onChangeText={handlePassword}
                 secureTextEntry={isShowPassword}
                 containerStyle={{paddingHorizontal: 14}}
                 rightIcon={
@@ -70,62 +106,40 @@ export const LoginWithPass = () => {
                     type="material-community"
                     name={!isShowPassword ? 'eye' : 'eye-off'}
                     color={color.redColor}
-                    onPress={() => setIsShowPassword(!isShowPassword)}
+                    onPress={handleShowPassword}
                   />
                 }
               />
             </View>
             <View
               style={{
-                flexDirection: 'row',
                 alignItems: 'center',
-                justifyContent: 'space-between',
                 marginHorizontal: 20,
                 marginLeft: 20,
                 paddingBottom: 20,
               }}>
-              <RNText
-                onPress={handleLoginViaMobile}
-                style={{
-                  color: color.redColor,
-                  fontFamily: fontFamilyRob[700],
-                  fontSize: 12,
-                }}>
-                Login Via Mobile
-              </RNText>
-              <RNButton onPress={handleSignIn}>Sign In</RNButton>
+              <RNButton disabled={isDisabledButton} onPress={handleNext}>
+                Next
+              </RNButton>
             </View>
           </RNCard>
         </View>
         <View style={{alignItems: 'center', marginTop: 20}}>
-          <RNText
-            style={{
-              fontFamily: fontFamilyPoppins[500],
-              color: color.textColorSecondary,
-              marginBottom: 14,
-            }}>
-            Or use Your Social Media
-          </RNText>
-          <Icon
-            type="entypo"
-            name="facebook-with-circle"
-            size={30}
-            color={color.redColor}
-          />
           <View style={{flexDirection: 'row', marginVertical: 10}}>
             <RNText
               style={{
-                fontFamily: fontFamilyPoppins[500],
+                fontFamily: fontFamilyPoppins[400],
                 color: color.textColorSecondary,
               }}>
-              New user?{'  '}
+              Already have an account?{'  '}
             </RNText>
             <RNText
+              onPress={handleNavigateToSignIn}
               style={{
                 fontFamily: fontFamilyPoppins[600],
                 color: color.redColor,
               }}>
-              Register
+              Sign In
             </RNText>
           </View>
         </View>

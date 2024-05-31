@@ -6,7 +6,8 @@ import GenderMale from '../../../../assets/images/gender_male.png';
 import {Image} from '@rneui/themed';
 import useMartialStatus from '../hooks/useMartialStatus';
 export const SelectGender = () => {
-  const {handleSelectGender, selectGender} = useMartialStatus();
+  const {handleSelectGender, selectGender, handleNextSelectGender} =
+    useMartialStatus();
   const styles = style(selectGender);
   return (
     <View style={{alignItems: 'center'}}>
@@ -82,7 +83,9 @@ export const SelectGender = () => {
           Female
         </RNText>
       </TouchableOpacity>
-      <RNButton disabled={selectGender === ''}>Next</RNButton>
+      <RNButton disabled={selectGender === ''} onPress={handleNextSelectGender}>
+        Next
+      </RNButton>
     </View>
   );
 };

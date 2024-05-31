@@ -1,4 +1,4 @@
-import {View} from 'react-native';
+import {TouchableOpacity, TouchableWithoutFeedback, View} from 'react-native';
 import {RNButton, RNCard, RNInput, RNText} from '../../../../components';
 import {color, fontFamilyAbel} from '../../../../theme';
 import {CheckBox, Icon} from '@rneui/themed';
@@ -22,25 +22,29 @@ export const MartialStatus = ({onPressNext}) => {
             Marital status
           </RNText>
           {martialStatus?.map(item => (
-            <RNInput
-              key={item.status}
-              disabled={true}
-              leftIcon={
-                <CheckBox
-                  size={16}
-                  checkedIcon="dot-circle-o"
-                  uncheckedIcon="circle-o"
-                  onPress={() => handleSelectedStatus(item.status)}
-                  checked={checkIsSelected(item.status)}
-                  checkedColor={color.redColor}
-                  containerStyle={{
-                    padding: 0,
-                    margin: 0,
-                  }}
-                />
-              }
-              placeholder={item.status}
-            />
+            <TouchableOpacity
+              onPress={() => handleSelectedStatus(item.status)}
+              activeOpacity={1}
+              key={item.status}>
+              <RNInput
+                disabled={true}
+                leftIcon={
+                  <CheckBox
+                    size={16}
+                    checkedIcon="dot-circle-o"
+                    uncheckedIcon="circle-o"
+                    checked={checkIsSelected(item.status)}
+                    onPress={() => handleSelectedStatus(item.status)}
+                    checkedColor={color.redColor}
+                    containerStyle={{
+                      padding: 0,
+                      margin: 0,
+                    }}
+                  />
+                }
+                placeholder={item.status}
+              />
+            </TouchableOpacity>
           ))}
           <View style={{width: '38%', alignSelf: 'center'}}>
             <RNButton

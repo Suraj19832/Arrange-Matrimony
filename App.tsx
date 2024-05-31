@@ -45,18 +45,19 @@ function App(): React.JSX.Element {
   }, []);
 
   return (
+    <SafeAreaView
+    style={styles.safeArea}
+   >
     <WithSplashScreen isAppReady={isAppReady}>
-     <SafeAreaView
-      style={styles.safeArea}
-     >
+    
      <NavigationContainer>
        {/* <LoginWithPass/> */}
     {/* <LoginWithOtp/> */}
     {/* <AppIntro/> */}
     <StackNavigation/>
      </NavigationContainer>
-    </SafeAreaView>
     </WithSplashScreen>
+    </SafeAreaView>
   );
 }
 
