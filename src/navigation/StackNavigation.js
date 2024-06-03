@@ -1,6 +1,14 @@
 import {createStackNavigator} from '@react-navigation/stack';
-import {View} from 'react-native';
-import {Register, AppIntro, LoginWithPass, LoginWithOtp} from '../featuers';
+import React from 'react';
+import {
+  Register,
+  AppIntro,
+  LoginWithPass,
+  LoginWithOtp,
+  OtpVerify,
+  OtpVerifiedPage,
+  Dashboard,
+} from '../features';
 
 const Stack = createStackNavigator();
 export const StackNavigation = () => {
@@ -12,6 +20,9 @@ export const StackNavigation = () => {
       <Stack.Screen name="Register" component={Register} />
       <Stack.Screen name="LoginWithPassword" component={LoginWithPass} />
       <Stack.Screen name="LoginWithOtp" component={LoginWithOtp} />
+      <Stack.Screen name="OtpVerify" component={OtpVerify} />
+      <Stack.Screen name="OtpVerifiedPage" component={OtpVerifiedPage} />
+      <Stack.Screen name="Dashboard" component={Dashboard} />
     </Stack.Navigator>
   );
 };

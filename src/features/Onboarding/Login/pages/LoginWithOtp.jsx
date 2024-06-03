@@ -1,22 +1,21 @@
+/* eslint-disable react-native/no-inline-styles */
 import {ScrollView, StyleSheet, View} from 'react-native';
+import React from 'react';
 import {RNButton, RNCard, RNInput, RNText} from '../../../../components';
-import {
-  color,
-  fontFamilyAbel,
-  fontFamilyPoppins,
-  fontFamilyRob,
-} from '../../../../theme';
+import {color, fontFamilyAbel, fontFamilyPoppins} from '../../../../theme';
 import {Icon, Image} from '@rneui/themed';
 import {useState} from 'react';
 import WeddingIcon from '../../../../assets/images/wedding_image.png';
-import {useNavigation} from '@react-navigation/native';
+import useLoginWithOtp from '../hooks/useLoginWithOtp';
 
 export const LoginWithOtp = () => {
-  const [isShowPassword, setIsShowPassword] = useState(true);
-  const navigation = useNavigation();
-  const handleNavigateToRegister = () => {
-    navigation.navigate('Register');
-  };
+  const {
+    mobileNumber,
+    handleNavigateToRegister,
+    handleSignIn,
+    handleMobileNumber,
+  } = useLoginWithOtp();
+
   return (
     <View style={style.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -48,20 +47,19 @@ export const LoginWithOtp = () => {
               <RNInput
                 label="Mobile"
                 placeholder="Mobile"
+                value={mobileNumber}
+                onChangeText={handleMobileNumber}
                 keyboardType="phone-pad"
                 containerStyle={{paddingHorizontal: 14}}
               />
             </View>
             <View
               style={{
-                flexDirection: 'row',
                 alignItems: 'center',
-                justifyContent: 'center',
-                marginHorizontal: 20,
                 marginLeft: 20,
                 paddingBottom: 20,
               }}>
-              <RNButton>Sign In</RNButton>
+              <RNButton onPress={handleSignIn}>Sign In</RNButton>
             </View>
           </RNCard>
         </View>
