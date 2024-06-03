@@ -2,11 +2,23 @@ export const color = {
   bgColor: '#FFF',
   textPrimaryColor: '#1A1A1A',
   textColorSecondary: '#989898',
+  textBlackColor: '#212121',
   redColor: '#9B0303',
+  redTertiary: '#880000',
   grey: '#A6A6A6',
   dotColor: '#6B0000',
   dotColorGrey: '#D9D9D9',
+  greyTertiary: '#F0F0F0',
   textTertiaryColor: '#898989',
+  yellow: '#FFBB33',
+  yellowSecondary: '#FCD508',
+  yellowTertiary: '#FFAE2B',
+  notification: '#CB0000',
+  dotColor2: '#D10000',
+  green: '#00D566',
+
+  buttonDColor1: '#6B000080',
+  buttonDColor2: '#D1000080',
 };
 
 export const fontFamilyAbel = {
@@ -30,4 +42,7 @@ export const fontFamilyRob = {
   500: 'Roboto-Medium',
   700: 'Roboto-Bold',
   900: 'Roboto-Black',
+};
+export const fontFamilyDamion = {
+  400: 'Damion-Regular',
 };

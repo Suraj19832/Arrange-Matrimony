@@ -1,4 +1,5 @@
-import {StatusBar, View} from 'react-native';
+import {ScrollView, StatusBar, View} from 'react-native';
+import React from 'react';
 import {RNText} from '../../../../components';
 import WeddingImage from '../../../../assets/images/wedding_image.png';
 import AppIntroSlider from 'react-native-app-intro-slider';
@@ -38,41 +39,54 @@ export const AppIntro = () => {
   };
 
   return (
-    <View style={{flex: 1, backgroundColor: color.bgColor}}>
-      <StatusBar backgroundColor={color.bgColor} barStyle={'dark-content'} />
-      <View
-        style={{
-          flexDirection: 'row',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          alignSelf: pageNo == 1 ? 'flex-end' : null,
-          marginTop: 10,
-        }}>
-        {pageNo == 2 && (
-          <Icon
-            name="chevron-left"
-            color={color.redColor}
-            size={30}
-            onPress={() => {
-              setPageNo(1);
-              introRef.current?.goToSlide(0);
-            }}
-          />
-        )}
-        <RNText
-          style={{alignSelf: 'flex-end', marginHorizontal: 12, marginTop: 10}}>
-          {pageNo} of 2
-        </RNText>
+    <ScrollView
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{flexGrow: 1}}>
+      <View style={{flex: 1, backgroundColor: color.bgColor}}>
+        <StatusBar backgroundColor={color.bgColor} barStyle={'dark-content'} />
+        <View
+          style={{
+            flexDirection: 'row',
+            justifyContent: 'space-between',
+            alignItems: 'center',
+            alignSelf: pageNo == 1 ? 'flex-end' : null,
+            marginTop: 10,
+          }}>
+          {pageNo == 2 && (
+            <Icon
+              name="chevron-left"
+              color={color.redColor}
+              size={30}
+              onPress={() => {
+                setPageNo(1);
+                introRef.current?.goToSlide(0);
+              }}
+            />
+          )}
+          <RNText
+            style={{
+              alignSelf: 'flex-end',
+              marginHorizontal: 12,
+              marginTop: 10,
+            }}>
+            {pageNo} of 2
+          </RNText>
+        </View>
+        <AppIntroSlider
+          ref={introRef}
+          data={slides}
+          renderItem={renderItem}
+          scrollEnabled={false}
+          nestedScrollEnabled
+          // onSlideChange={onSlideChange}
+          dotStyle={{backgroundColor: color.dotColorGrey}}
+          activeDotStyle={{
+            backgroundColor: color.dotColor,
+            height: 9,
+            width: 20,
+          }}
+        />
       </View>
-      <AppIntroSlider
-        ref={introRef}
-        data={slides}
-        renderItem={renderItem}
-        scrollEnabled={false}
-        // onSlideChange={onSlideChange}
-        dotStyle={{backgroundColor: color.dotColorGrey}}
-        activeDotStyle={{backgroundColor: color.dotColor, height: 9, width: 20}}
-      />
-    </View>
+    </ScrollView>
   );
 };

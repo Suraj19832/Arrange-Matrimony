@@ -14,6 +14,7 @@ const useLoginWithPass = () => {
   };
   const handleSignIn = () => {
     console.log('pressed in sign in');
+    navigation.navigate('DrawerNavigation');
   };
   const handleLoginViaMobile = () => {
     console.log('pressed in login via mobile');

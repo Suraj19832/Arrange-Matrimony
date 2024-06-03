@@ -1,7 +1,7 @@
+import React from 'react';
 import {Button} from '@rneui/themed';
 import {color, fontFamilyPoppins} from '../../theme';
 import LinearGradient from 'react-native-linear-gradient';
-import {View} from 'react-native';
 
 export const RNButton = props => {
   const {
@@ -22,7 +22,11 @@ export const RNButton = props => {
   } = props;
   return (
     <LinearGradient
-      colors={disabled ? ['#6B000080', '#D1000080'] : ['#6B0000', '#D10000']}
+      colors={
+        disabled
+          ? [color.buttonDColor1, color.buttonDColor2]
+          : [color.dotColor, color.dotColor2]
+      }
       start={{x: 0, y: 0}}
       end={{x: 1, y: 0}}
       style={[

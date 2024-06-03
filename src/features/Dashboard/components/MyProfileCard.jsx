@@ -1,0 +1,82 @@
+import {View, StyleSheet, ActivityIndicator} from 'react-native';
+import React from 'react';
+import {RNCard, RNText} from '../../../components';
+import {Icon, Image} from '@rneui/themed';
+import {color} from '../../../theme';
+
+export const MyProfileCard = ({
+  profileUrl = 'https://source.unsplash.com/random?sig',
+  userId = 'AASDB94762019',
+}) => {
+  return (
+    <View>
+      <RNCard style={styles.container}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+          }}>
+          <Image
+            height={70}
+            PlaceholderContent={<ActivityIndicator />}
+            style={{
+              borderRadius: 1000,
+              aspectRatio: 1 / 1,
+              marginRight: 12,
+              height: 60,
+            }}
+            source={
+              profileUrl
+                ? {
+                    uri: profileUrl,
+                  }
+                : null
+            }
+          />
+          <View style={{flex: 1}}>
+            <RNText fontWeight={600} size={18}>
+              Chayanika Ghosh
+            </RNText>
+            <RNText
+              fontWeight={600}
+              size={12}
+              style={{color: color.textTertiaryColor}}>
+              ID - {`${userId}`}
+            </RNText>
+            <View style={styles.premiumContainer}>
+              <Icon
+                name="crown"
+                type="material-community"
+                color={color.bgColor}
+                size={14}
+              />
+              <RNText size={10} fontWeight={500} style={{color: color.bgColor}}>
+                Premium
+              </RNText>
+            </View>
+          </View>
+        </View>
+      </RNCard>
+    </View>
+  );
+};
+const styles = StyleSheet.create({
+  container: {
+    width: '85%',
+    alignSelf: 'center',
+    borderRadius: 30,
+    paddingHorizontal: 10,
+    minHeight: 80,
+    marginTop: 12,
+    paddingVertical: 10,
+  },
+  premiumContainer: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: color.yellowTertiary,
+    justifyContent: 'center',
+    height: 20,
+    width: 78,
+    borderRadius: 10,
+  },
+});

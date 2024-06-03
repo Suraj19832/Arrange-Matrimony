@@ -1,10 +1,12 @@
 import {StyleSheet, View} from 'react-native';
-import {RNText} from '../Text/RNText';
+import React from 'react';
 import {color} from '../../theme';
 
 export const RNCard = props => {
   const {children, ...containerStyle} = props;
-  return <View style={[style.container, {containerStyle}]}>{children}</View>;
+  return (
+    <View style={[style.container, containerStyle?.style]}>{children}</View>
+  );
 };
 
 const style = StyleSheet.create({
@@ -18,7 +20,7 @@ const style = StyleSheet.create({
     borderRadius: 10,
     minHeight: 60,
     // iOS shadow
-    // shadowColor: '#8800001A',
+    shadowColor: color.redTertiary,
     shadowOffset: {width: 0, height: 2},
     shadowOpacity: 1,
     shadowRadius: 4,

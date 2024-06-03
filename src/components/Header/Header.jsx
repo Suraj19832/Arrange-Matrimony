@@ -12,6 +12,8 @@ export const Header = ({onPress}) => {
         <Icon
           type="material-community"
           name="chevron-left"
+          size={34}
+          color={color.dotColor}
           onPress={() => (onPress ? onPress : navigation.goBack())}
         />
       </View>

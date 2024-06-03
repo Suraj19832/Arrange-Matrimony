@@ -25,7 +25,7 @@ export const OtpVerifiedPage = () => {
 
       <RNButton
         mainContainerStyle={{marginTop: 20}}
-        onPress={() => navigation.navigate('Dashboard')}>
+        onPress={() => navigation.navigate('DrawerNavigation')}>
         Done
       </RNButton>
     </View>
