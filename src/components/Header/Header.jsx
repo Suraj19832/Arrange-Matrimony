@@ -1,13 +1,21 @@
 import React from 'react';
 import {Icon} from '@rneui/themed';
 import {StyleSheet, View} from 'react-native';
-import {color} from '../../theme';
+import {color, fontFamilyRob} from '../../theme';
 import {useNavigation} from '@react-navigation/native';
+import {RNText} from '../Text/RNText';
 
-export const Header = ({onPress}) => {
+export const Header = ({onPress, title, isBorderLine = false}) => {
   const navigation = useNavigation();
   return (
-    <View style={style.container}>
+    <View
+      style={[
+        style.container,
+        isBorderLine && {
+          borderBottomWidth: 0.5,
+          borderBottomColor: color.redColor,
+        },
+      ]}>
       <View style={style.innerContainer}>
         <Icon
           type="material-community"
@@ -16,6 +24,7 @@ export const Header = ({onPress}) => {
           color={color.dotColor}
           onPress={() => (onPress ? onPress : navigation.goBack())}
         />
+        <RNText style={style.textStyle}>{title}</RNText>
       </View>
     </View>
   );
@@ -28,5 +37,11 @@ const style = StyleSheet.create({
   },
   innerContainer: {
     flexDirection: 'row',
+    alignItems: 'center',
+  },
+  textStyle: {
+    fontFamily: fontFamilyRob[400],
+    fontSize: 18,
+    color: color.dotColor,
   },
 });

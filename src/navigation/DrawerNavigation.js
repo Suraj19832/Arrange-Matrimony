@@ -7,6 +7,7 @@ import BgImage from '../assets/images/header_bg.png';
 import {RNText} from '../components';
 import {color, fontFamilyDamion} from '../theme';
 import {useNavigation} from '@react-navigation/native';
+import {Dashboard} from '../features';
 const DrawerStack = createDrawerNavigator();
 
 function DrawerView() {
@@ -60,10 +61,7 @@ export const DrawerNavigation = () => {
     <DrawerStack.Navigator
       screenOptions={{header: props => <DrawerHeader {...props} />}}
       drawerContent={props => <DrawerView {...props} />}>
-      <DrawerStack.Screen
-        name="BottomNavigation"
-        component={BottomNavigation}
-      />
+      <DrawerStack.Screen name="Home" component={Dashboard} />
     </DrawerStack.Navigator>
   );
 };

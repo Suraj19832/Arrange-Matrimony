@@ -8,7 +8,7 @@ import {cardStyles} from '../utils/cardStyle';
 export const ProfileSuggestion = () => {
   return (
     <View>
-      <View style={[cardStyles.container, {marginTop: 10}]}>
+      <View style={[cardStyles.container, {marginTop: 14}]}>
         <RNText
           size={30}
           style={{

@@ -16,9 +16,12 @@ export const color = {
   notification: '#CB0000',
   dotColor2: '#D10000',
   green: '#00D566',
+  textColorStory: '#480003',
 
   buttonDColor1: '#6B000080',
   buttonDColor2: '#D1000080',
+  linPink1: '#FFDEE3',
+  linPink2: '#DB2860',
 };
 
 export const fontFamilyAbel = {

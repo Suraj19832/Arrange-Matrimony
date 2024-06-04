@@ -29,7 +29,7 @@ export const ImageSliderDash = () => {
         }}
         inActiveIndicatorStyle={{backgroundColor: color.dotColorGrey}}
         autoPlay={true}
-        onItemChanged={item => console.log('item', item)}
+        // onItemChanged={item => console.log('item', item)}
       />
     </View>
   );

@@ -8,10 +8,12 @@ import {
   OtpVerify,
   OtpVerifiedPage,
   Dashboard,
+  SuccessStoriesPage,
 } from '../features';
 import {DrawerNavigation} from './DrawerNavigation';
 import {StatusBar, View} from 'react-native';
 import {color} from '../theme';
+import BottomNavigation from './BottomNavigation';
 
 const Stack = createStackNavigator();
 export const StackNavigation = () => {
@@ -29,6 +31,8 @@ export const StackNavigation = () => {
         <Stack.Screen name="OtpVerifiedPage" component={OtpVerifiedPage} />
         <Stack.Screen name="Dashboard" component={Dashboard} />
         <Stack.Screen name="DrawerNavigation" component={DrawerNavigation} />
+        <Stack.Screen name="BottomNavigation" component={BottomNavigation} />
+        <Stack.Screen name="SuccessStories" component={SuccessStoriesPage} />
       </Stack.Navigator>
     </View>
   );

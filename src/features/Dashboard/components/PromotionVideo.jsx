@@ -7,7 +7,7 @@ import {cardStyles} from '../utils/cardStyle';
 export const PromotionVideo = () => {
   return (
     <View>
-      <View style={[cardStyles.container, {marginTop: 12}]}>
+      <View style={[cardStyles.container, {marginTop: 14}]}>
         <RNText
           size={30}
           style={{
@@ -24,7 +24,7 @@ export const PromotionVideo = () => {
       </View>
       <View style={{marginHorizontal: 10}}>
         <YoutubePlayer
-          height={210}
+          height={220}
           // play={playing}
 
           videoId={'iee2TATGMyI'}

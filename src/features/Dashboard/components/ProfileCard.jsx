@@ -9,7 +9,7 @@ export const ProfileCard = () => {
   return (
     <View style={style.container}>
       <LinearGradient
-        colors={['#FFDEE3', '#DB2860']}
+        colors={[color.linPink1, color.linPink2]}
         start={{x: 0.0, y: 1.0}}
         end={{x: 1.0, y: 1.0}}
         style={{
@@ -24,8 +24,8 @@ export const ProfileCard = () => {
               uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5a5uCP-n4teeW2SApcIqUrcQApev8ZVCJkA&usqp=CAU',
             }}
             style={{
-              height: 140,
-              aspectRatio: 16 / 9,
+              height: 160,
+              aspectRatio: 12 / 9,
               borderTopRightRadius: 10,
               borderTopLeftRadius: 10,
             }}

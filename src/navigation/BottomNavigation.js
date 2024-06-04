@@ -1,15 +1,20 @@
-import {View, Text, StyleSheet} from 'react-native';
+import {View, Text, StyleSheet, Image} from 'react-native';
 import React from 'react';
 import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {color} from '../theme';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import {Dashboard} from '../features';
+import {Dashboard, LatestStoriesPage, SuccessStoriesPage} from '../features';
+import {DrawerNavigation} from './DrawerNavigation';
+import {MenuPage} from '../features/Menu/pages';
+import MenuIcon from '../assets/icons/menu_icon.png';
+import ProfileIcon from '../assets/icons/profile_icon.png';
+import StoryIcon from '../assets/icons/ss_story.png';
 const BottomStack = createBottomTabNavigator();
 const BottomNavigation = () => {
   return (
     <BottomStack.Navigator
-      initialRouteName="Home"
+      initialRouteName="DrawerNavigation"
       screenOptions={{
         activeTintColor: color.red,
         keyboardHidesTabBar: true,
@@ -38,7 +43,7 @@ const BottomNavigation = () => {
       />
       <BottomStack.Screen
         name="Documents"
-        component={BottomScreenTwo}
+        component={LatestStoriesPage}
         options={{
           tabBarIcon: ({focused}) => (
             <HeartIcon name="file-document-outline" focused={focused} />
@@ -46,8 +51,8 @@ const BottomNavigation = () => {
         }}
       />
       <BottomStack.Screen
-        name="Home"
-        component={Dashboard}
+        name="DrawerNavigation"
+        component={DrawerNavigation}
         options={{
           tabBarIcon: ({focused}) => (
             <HeartIcon name="home" focused={focused} />
@@ -65,7 +70,7 @@ const BottomNavigation = () => {
       />
       <BottomStack.Screen
         name="Apps"
-        component={BottomScreenTwo}
+        component={MenuPage}
         options={{
           tabBarIcon: ({focused}) => (
             <HeartIcon name="apps" focused={focused} />
@@ -102,11 +107,27 @@ const HeartIcon = ({name, focused}) => {
           />
         </View>
       )}
-      {name == 'home' ? (
+      {name === 'home' ? (
         <FontAwesome5
           name="home"
           size={24}
           color={focused ? color.yellow : color.bgColor}
+        />
+      ) : name === 'apps' ||
+        name === 'account' ||
+        name === 'file-document-outline' ? (
+        <Image
+          source={
+            name === 'account'
+              ? ProfileIcon
+              : name === 'file-document-outline'
+              ? StoryIcon
+              : MenuIcon
+          }
+          style={{
+            tintColor: focused ? color.yellow : color.bgColor,
+            height: 24,
+          }}
         />
       ) : (
         <MaterialCommunityIcons
