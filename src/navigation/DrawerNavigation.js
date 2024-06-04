@@ -1,24 +1,24 @@
-import {createDrawerNavigator} from '@react-navigation/drawer';
-import React from 'react';
+import {createDrawerNavigator, useDrawerStatus} from '@react-navigation/drawer';
+import React, {useCallback, useEffect, useState} from 'react';
 import BottomNavigation from './BottomNavigation';
 import {ImageBackground, StyleSheet, View} from 'react-native';
 import {Icon, Text} from '@rneui/themed';
 import BgImage from '../assets/images/header_bg.png';
 import {RNText} from '../components';
 import {color, fontFamilyDamion} from '../theme';
-import {useNavigation} from '@react-navigation/native';
-import {Dashboard} from '../features';
+import {StackActions} from '@react-navigation/native';
+import {Dashboard, DrawerView} from '../features';
 const DrawerStack = createDrawerNavigator();
 
-function DrawerView() {
-  return (
-    <View>
-      <Text>Drawer View</Text>
-    </View>
-  );
-}
+function DrawerHeader({navigation, setIsDrawerOpen, isDrawerOpen}) {
+  const isDrawerOpenCall = useDrawerStatus() === 'open';
 
-function DrawerHeader({navigation}) {
+  useEffect(() => {
+    if (isDrawerOpen == false) {
+      navigation.closeDrawer();
+    }
+    setIsDrawerOpen(isDrawerOpenCall);
+  }, [isDrawerOpen, isDrawerOpen]);
   return (
     <ImageBackground width={'100%'} source={BgImage} style={{}}>
       <View style={styles.headerContainer}>
@@ -36,18 +36,13 @@ function DrawerHeader({navigation}) {
           }}>
           Arrange Matrimony
         </RNText>
-        {/* <Icon
-          type="material-community"
-          name="bell-ring"
-          size={24}
-          color={color.bgColor}
-        /> */}
         <View style={styles.iconContainer}>
           <Icon
             type="material-community"
             name="bell-ring"
             size={28}
             color="white"
+            onPress={() => navigation.navigate('NotificationPage')}
           />
           <View style={styles.dot} />
         </View>
@@ -57,12 +52,48 @@ function DrawerHeader({navigation}) {
 }
 // Drawer code
 export const DrawerNavigation = () => {
+  const [isDrawerOpen, seIsDrawerOpen] = useState(false);
+
   return (
-    <DrawerStack.Navigator
-      screenOptions={{header: props => <DrawerHeader {...props} />}}
-      drawerContent={props => <DrawerView {...props} />}>
-      <DrawerStack.Screen name="Home" component={Dashboard} />
-    </DrawerStack.Navigator>
+    <View style={{flex: 1}}>
+      {isDrawerOpen && (
+        <View
+          style={{
+            position: 'absolute',
+            right: 0,
+            top: 0,
+            zIndex: 1,
+          }}>
+          <Icon
+            name="close"
+            size={38}
+            color={color.bgColor}
+            onPress={() => seIsDrawerOpen(false)}
+          />
+        </View>
+      )}
+      <DrawerStack.Navigator
+        screenOptions={{
+          drawerActiveTintColor: color.yellow,
+          drawerInactiveTintColor: color.bgColor,
+          overlayColor: 'rgba(0,0,0,0.8)',
+          header: props => (
+            <DrawerHeader
+              {...props}
+              setIsDrawerOpen={seIsDrawerOpen}
+              isDrawerOpen={isDrawerOpen}
+            />
+          ),
+          drawerStyle: {
+            backgroundColor: color.dotColor,
+            borderTopRightRadius: 18,
+            borderBottomRightRadius: 18,
+          },
+        }}
+        drawerContent={props => <DrawerView {...props} />}>
+        <DrawerStack.Screen name="Home" component={Dashboard} />
+      </DrawerStack.Navigator>
+    </View>
   );
 };
 

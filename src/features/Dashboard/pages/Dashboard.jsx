@@ -12,31 +12,35 @@ import {
 } from '../components';
 import {color, fontFamilyRob} from '../../../theme';
 import YoutubePlayer from 'react-native-youtube-iframe';
+import {Icon} from '@rneui/themed';
+import {useDrawerStatus} from '@react-navigation/drawer';
 
 export const Dashboard = () => {
   return (
-    <FlatList
-      data={[{key: 'Dashboard'}]}
-      showsVerticalScrollIndicator={false}
-      keyExtractor={item => item.key}
-      contentContainerStyle={{
-        backgroundColor: color.bgColor,
-        paddingBottom: 120,
-      }}
-      ListHeaderComponent={
-        <>
-          <MyProfileCard />
-          <ImageSliderDash />
-        </>
-      }
-      renderItem={item => (
-        <View>
-          <RecentProfile />
-          <ProfileSuggestion />
-          <PromotionVideo />
-          <RecentVisitors />
-        </View>
-      )}
-    />
+    <>
+      <FlatList
+        data={[{key: 'Dashboard'}]}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={item => item.key}
+        contentContainerStyle={{
+          backgroundColor: color.bgColor,
+          paddingBottom: 120,
+        }}
+        ListHeaderComponent={
+          <>
+            <MyProfileCard />
+            <ImageSliderDash />
+          </>
+        }
+        renderItem={item => (
+          <View>
+            <RecentProfile />
+            <ProfileSuggestion />
+            <PromotionVideo />
+            <RecentVisitors />
+          </View>
+        )}
+      />
+    </>
   );
 };

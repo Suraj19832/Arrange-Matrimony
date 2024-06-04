@@ -22,6 +22,8 @@ export const color = {
   buttonDColor2: '#D1000080',
   linPink1: '#FFDEE3',
   linPink2: '#DB2860',
+  lightPink: '#F74B8033',
+  iconBG: '#A44A4ACC',
 };
 
 export const fontFamilyAbel = {
