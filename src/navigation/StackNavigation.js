@@ -10,6 +10,8 @@ import {
   Dashboard,
   SuccessStoriesPage,
   NotificationPage,
+  MyProfilePage,
+  PlanPage,
 } from '../features';
 import {DrawerNavigation} from './DrawerNavigation';
 import {StatusBar, View} from 'react-native';
@@ -35,6 +37,8 @@ export const StackNavigation = () => {
         <Stack.Screen name="BottomNavigation" component={BottomNavigation} />
         <Stack.Screen name="SuccessStories" component={SuccessStoriesPage} />
         <Stack.Screen name="NotificationPage" component={NotificationPage} />
+        <Stack.Screen name="MyProfilePage" component={MyProfilePage} />
+        <Stack.Screen name="PlanPage" component={PlanPage} />
       </Stack.Navigator>
     </View>
   );

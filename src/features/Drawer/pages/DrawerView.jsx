@@ -1,5 +1,5 @@
 import {Image, ImageBackground, StyleSheet, View} from 'react-native';
-import React, {useState} from 'react';
+import React, {useEffect, useState} from 'react';
 
 import {RNText} from '../../../components';
 import {color, fontFamilyPoppins} from '../../../theme';
@@ -8,28 +8,85 @@ import {
   DrawerContentScrollView,
   DrawerItem,
   DrawerItemList,
+  useDrawerStatus,
 } from '@react-navigation/drawer';
 import Logo from '../../../assets/icons/logo.png';
 import LogoBg from '../../../assets/images/logo_bg.png';
+import {useNavigation} from '@react-navigation/native';
 const DrawerItems = [
-  {id: 1, icon: 'account', title: 'My Account'},
-  {id: 2, icon: 'suggestion', title: 'Suggestion'},
-  {id: 3, icon: 'like_someone', title: 'You Like Someone'},
-  {id: 4, icon: 'like_you', title: 'Someone Like You'},
-  {id: 5, icon: 'office_tag', title: 'Office Tag '},
-  {id: 6, icon: 'short_list', title: 'Short List'},
-  {id: 7, icon: 'pay_now', title: 'Pay Now'},
-  {id: 8, icon: 'profile_statement', title: 'Profile Statement'},
-  {id: 9, icon: 'off_request', title: 'Profile Off Request'},
-  {id: 10, icon: 'contact_us', title: 'Contact Us'},
-  {id: 11, icon: 'log_out', title: 'Log Out'},
+  {
+    id: 1,
+    icon: require('../../../assets/icons/profile_icon.png'),
+    title: 'My Account',
+    screenName: 'MyProfilePage',
+  },
+  {
+    id: 2,
+    icon: require('../../../assets/icons/suggestion_icon.png'),
+    title: 'Suggestion',
+  },
+  {
+    id: 3,
+    icon: require('../../../assets/icons/you_like_someone_icon.png'),
+    title: 'You Like Someone',
+  },
+  {
+    id: 4,
+    icon: require('../../../assets/icons/someone_like_you_icon.png'),
+    title: 'Someone Like You',
+  },
+  {
+    id: 5,
+    icon: require('../../../assets/icons/office_tag_icon.png'),
+    title: 'Office Tag ',
+  },
+  {
+    id: 6,
+    icon: require('../../../assets/icons/short_list_icon.png'),
+    title: 'Short List',
+  },
+  {
+    id: 7,
+    icon: require('../../../assets/icons/pay_now_icon.png'),
+    title: 'Pay Now',
+    screenName: 'PlanPage',
+  },
+  {
+    id: 8,
+    icon: require('../../../assets/icons/profile_statement_icon.png'),
+    title: 'Profile Statement',
+  },
+  {
+    id: 9,
+    icon: require('../../../assets/icons/profile_off_icon.png'),
+    title: 'Profile Off Request',
+  },
+  {
+    id: 10,
+    icon: require('../../../assets/icons/contact_us_icon.png'),
+    title: 'Contact Us',
+  },
+  {
+    id: 11,
+    icon: require('../../../assets/icons/logout_icon.png'),
+    title: 'Log Out',
+  },
 ];
 
 export const DrawerView = props => {
   const [selectedIndex, setSelectedIndex] = useState(0);
-
+  const isDrawerOpen = useDrawerStatus() === 'open';
+  const navigation = useNavigation();
+  useEffect(() => {
+    if (!isDrawerOpen) {
+      setSelectedIndex(0);
+    }
+  }, [isDrawerOpen]);
   return (
-    <DrawerContentScrollView {...props} showsVerticalScrollIndicator={false}>
+    <DrawerContentScrollView
+      {...props}
+      showsVerticalScrollIndicator={false}
+      contentContainerStyle={{paddingBottom: 100}}>
       <View
         style={{
           backgroundColor: color.iconBG,
@@ -46,6 +103,10 @@ export const DrawerView = props => {
         const focused = index === selectedIndex;
         return (
           <DrawerItem
+            onPress={() => {
+              navigation.navigate(item.screenName);
+              setSelectedIndex(index);
+            }}
             key={item.id}
             label={item.title}
             labelStyle={[
@@ -54,9 +115,9 @@ export const DrawerView = props => {
             ]}
             style={styles.borderWidth}
             icon={() => (
-              <Icon
-                name="close"
-                color={focused ? color.yellow : color.bgColor}
+              <Image
+                source={item.icon}
+                tintColor={focused ? color.yellow : color.bgColor}
               />
             )}
           />

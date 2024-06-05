@@ -19,11 +19,14 @@ export const RNButton = props => {
     iconContainerStyle,
     iconRight,
     iconLeft,
+    gradientColors,
   } = props;
   return (
     <LinearGradient
       colors={
-        disabled
+        gradientColors
+          ? gradientColors
+          : disabled
           ? [color.buttonDColor1, color.buttonDColor2]
           : [color.dotColor, color.dotColor2]
       }

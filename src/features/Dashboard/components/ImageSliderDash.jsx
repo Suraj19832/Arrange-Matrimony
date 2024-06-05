@@ -3,7 +3,7 @@ import React from 'react';
 import {ImageSlider} from 'react-native-image-slider-banner';
 import {color} from '../../../theme';
 
-export const ImageSliderDash = () => {
+export const ImageSliderDash = ({containerStyle, caroselImageStyle}) => {
   return (
     <View>
       <ImageSlider
@@ -24,9 +24,13 @@ export const ImageSliderDash = () => {
           borderRadius: 20,
           backgroundColor: color.dotColor2,
         }}
-        caroselImageContainerStyle={{
-          aspectRatio: 16 / 9,
-        }}
+        caroselImageContainerStyle={[
+          {
+            aspectRatio: 16 / 9,
+          },
+          {...containerStyle},
+        ]}
+        caroselImageStyle={[{...caroselImageStyle}]}
         inActiveIndicatorStyle={{backgroundColor: color.dotColorGrey}}
         autoPlay={true}
         // onItemChanged={item => console.log('item', item)}

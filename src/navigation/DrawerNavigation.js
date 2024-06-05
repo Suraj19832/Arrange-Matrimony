@@ -1,24 +1,37 @@
 import {createDrawerNavigator, useDrawerStatus} from '@react-navigation/drawer';
-import React, {useCallback, useEffect, useState} from 'react';
-import BottomNavigation from './BottomNavigation';
+import React, {useEffect, useState} from 'react';
 import {ImageBackground, StyleSheet, View} from 'react-native';
-import {Icon, Text} from '@rneui/themed';
+import {Icon} from '@rneui/themed';
 import BgImage from '../assets/images/header_bg.png';
 import {RNText} from '../components';
 import {color, fontFamilyDamion} from '../theme';
-import {StackActions} from '@react-navigation/native';
 import {Dashboard, DrawerView} from '../features';
+import {useIsFocused} from '@react-navigation/native';
 const DrawerStack = createDrawerNavigator();
 
-function DrawerHeader({navigation, setIsDrawerOpen, isDrawerOpen}) {
+function DrawerHeader({
+  navigation,
+  setIsDrawerOpen,
+  isDrawerOpen,
+  isDrawerCloseButton,
+  setIsDrawerCloseButton,
+}) {
   const isDrawerOpenCall = useDrawerStatus() === 'open';
 
   useEffect(() => {
-    if (isDrawerOpen == false) {
+    if (isDrawerCloseButton === true) {
       navigation.closeDrawer();
+      setIsDrawerCloseButton(false);
     }
     setIsDrawerOpen(isDrawerOpenCall);
-  }, [isDrawerOpen, isDrawerOpen]);
+  }, [
+    isDrawerOpen,
+    isDrawerCloseButton,
+    isDrawerOpenCall,
+    navigation,
+    setIsDrawerOpen,
+    setIsDrawerCloseButton,
+  ]);
   return (
     <ImageBackground width={'100%'} source={BgImage} style={{}}>
       <View style={styles.headerContainer}>
@@ -26,7 +39,10 @@ function DrawerHeader({navigation, setIsDrawerOpen, isDrawerOpen}) {
           name="menu"
           size={24}
           color={color.bgColor}
-          onPress={() => navigation.openDrawer()}
+          onPress={() => {
+            navigation.openDrawer();
+            setIsDrawerOpen(true);
+          }}
         />
         <RNText
           size={24}
@@ -36,7 +52,7 @@ function DrawerHeader({navigation, setIsDrawerOpen, isDrawerOpen}) {
           }}>
           Arrange Matrimony
         </RNText>
-        <View style={styles.iconContainer}>
+        <View style={[styles.iconContainer, {zIndex: isDrawerOpen ? -1 : 3}]}>
           <Icon
             type="material-community"
             name="bell-ring"
@@ -53,7 +69,8 @@ function DrawerHeader({navigation, setIsDrawerOpen, isDrawerOpen}) {
 // Drawer code
 export const DrawerNavigation = () => {
   const [isDrawerOpen, seIsDrawerOpen] = useState(false);
-
+  const [isDrawerCloseButton, setIsDrawerCloseButton] = useState(false);
+  const isFocused = useIsFocused();
   return (
     <View style={{flex: 1}}>
       {isDrawerOpen && (
@@ -68,7 +85,11 @@ export const DrawerNavigation = () => {
             name="close"
             size={38}
             color={color.bgColor}
-            onPress={() => seIsDrawerOpen(false)}
+            onPress={() => {
+              setIsDrawerCloseButton(true);
+              console.log('icon close');
+              seIsDrawerOpen(false);
+            }}
           />
         </View>
       )}
@@ -77,11 +98,15 @@ export const DrawerNavigation = () => {
           drawerActiveTintColor: color.yellow,
           drawerInactiveTintColor: color.bgColor,
           overlayColor: 'rgba(0,0,0,0.8)',
+          drawerHideStatusBarOnOpen: isFocused ? true : false,
+
           header: props => (
             <DrawerHeader
               {...props}
               setIsDrawerOpen={seIsDrawerOpen}
               isDrawerOpen={isDrawerOpen}
+              isDrawerCloseButton={isDrawerCloseButton}
+              setIsDrawerCloseButton={setIsDrawerCloseButton}
             />
           ),
           drawerStyle: {
@@ -110,8 +135,7 @@ const styles = StyleSheet.create({
   },
   dot: {
     position: 'absolute',
-    // Adjust the position as needed
-    right: 4, // Adjust the position as needed
+    right: 4,
     width: 10,
     height: 10,
     borderRadius: 10,
