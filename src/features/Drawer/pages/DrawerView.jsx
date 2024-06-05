@@ -13,6 +13,7 @@ import {
 import Logo from '../../../assets/icons/logo.png';
 import LogoBg from '../../../assets/images/logo_bg.png';
 import {useNavigation} from '@react-navigation/native';
+import {LogoutModal} from '../components/LogoutModal';
 const DrawerItems = [
   {
     id: 1,
@@ -55,6 +56,7 @@ const DrawerItems = [
     id: 8,
     icon: require('../../../assets/icons/profile_statement_icon.png'),
     title: 'Profile Statement',
+    screenName: 'ProfileStatement',
   },
   {
     id: 9,
@@ -65,11 +67,13 @@ const DrawerItems = [
     id: 10,
     icon: require('../../../assets/icons/contact_us_icon.png'),
     title: 'Contact Us',
+    screenName: 'ContactUs',
   },
   {
     id: 11,
     icon: require('../../../assets/icons/logout_icon.png'),
     title: 'Log Out',
+    screenName: 'Logout',
   },
 ];
 
@@ -77,6 +81,15 @@ export const DrawerView = props => {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const isDrawerOpen = useDrawerStatus() === 'open';
   const navigation = useNavigation();
+  const [showLogoutModal, setLogoutModal] = useState(false);
+
+  const handlePressNo = () => {
+    setLogoutModal(false);
+  };
+  const handleLogout = () => {
+    setLogoutModal(false);
+    navigation.navigate('AppIntroSlider');
+  };
   useEffect(() => {
     if (!isDrawerOpen) {
       setSelectedIndex(0);
@@ -104,6 +117,11 @@ export const DrawerView = props => {
         return (
           <DrawerItem
             onPress={() => {
+              if (item.screenName === 'Logout') {
+                setLogoutModal(true);
+                setSelectedIndex(index);
+                return;
+              }
               navigation.navigate(item.screenName);
               setSelectedIndex(index);
             }}
@@ -123,6 +141,11 @@ export const DrawerView = props => {
           />
         );
       })}
+      <LogoutModal
+        visible={showLogoutModal}
+        onClose={handlePressNo}
+        onLogout={handleLogout}
+      />
     </DrawerContentScrollView>
   );
 };

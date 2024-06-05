@@ -4,7 +4,12 @@ import {createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import {color} from '../theme';
 import FontAwesome5 from 'react-native-vector-icons/FontAwesome5';
-import {Dashboard, LatestStoriesPage, SuccessStoriesPage} from '../features';
+import {
+  Dashboard,
+  LatestStoriesPage,
+  MyProfilePage,
+  SuccessStoriesPage,
+} from '../features';
 import {DrawerNavigation} from './DrawerNavigation';
 import {MenuPage} from '../features/Menu/pages';
 import MenuIcon from '../assets/icons/menu_icon.png';
@@ -61,7 +66,7 @@ const BottomNavigation = () => {
       />
       <BottomStack.Screen
         name="Profile"
-        component={BottomScreenTwo}
+        component={MyProfilePage}
         options={{
           tabBarIcon: ({focused}) => (
             <HeartIcon name="account" focused={focused} />

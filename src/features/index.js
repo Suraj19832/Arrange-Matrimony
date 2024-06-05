@@ -6,3 +6,4 @@ export * from './Notification';
 export * from './Drawer';
 export * from './Profile';
 export * from './OurPlan';
+export * from './ContactUs';

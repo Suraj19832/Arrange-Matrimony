@@ -31,12 +31,11 @@ export const MyProfilePage = () => {
       <Header title={'My Profile'} />
       <ScrollView
         showsVerticalScrollIndicator
-        contentContainerStyle={{paddingBottom: 10}}>
+        contentContainerStyle={{paddingBottom: 100}}>
         <View>
           <ImageSliderDash
             caroselImageStyle={{
               borderRadius: 1000,
-              //   marginVertical: 10,
               resizeMode: 'cover',
             }}
             containerStyle={{aspectRatio: 16 / 12}}
