@@ -1,9 +1,29 @@
-import React from 'react';
+import React, {useState} from 'react';
 import {Modal, Text, TouchableHighlight, View, StyleSheet} from 'react-native';
 import {RNButton, RNText} from '../../../components';
 import {color} from '../../../theme';
 
 export const LogoutModal = ({visible, onClose, onLogout}) => {
+  const [isPressedYes, setIsPressedYes] = useState(false);
+  const [isPressedNo, setIsPressedNo] = useState(false);
+
+  const handleShowUnderlayYes = () => {
+    setIsPressedYes(true);
+  };
+  const handleHideUnderlayYes = () => {
+    setIsPressedYes(false);
+  };
+  const handleShowUnderlayNo = () => {
+    setIsPressedNo(true);
+  };
+
+  const handleHideUnderlayNo = () => {
+    setIsPressedNo(false);
+  };
+  const handleOnPress = () => {
+    setIsPressedNo(false);
+    setIsPressedYes(false);
+  };
   return (
     <Modal
       animationType="slide"
@@ -16,33 +36,77 @@ export const LogoutModal = ({visible, onClose, onLogout}) => {
             Are you sure you want to log out?
           </RNText>
           <View style={styles.buttonContainer}>
+            {/* <RNButton
+              mainContainerStyle={{
+                borderWidth: 2,
+                borderColor: color.redColor,
+                borderRadius: 8,
+              }}
+              gradientColors={[color.bgColor, color.bgColor]}
+              titleStyle={{color: color.textPrimaryColor}}
+              onPress={onLogout}>
+              Yes
+            </RNButton> */}
+
+            <View style={{marginLeft: 12}} />
             <TouchableHighlight
               underlayColor={color.dotColor}
-              style={{backgroundColor: color.buttonDColor1}}>
-              <RNButton
-                mainContainerStyle={{
-                  borderWidth: 2,
-                  borderColor: color.redColor,
-                }}
-                gradientColors={[color.bgColor, color.bgColor]}
-                titleStyle={{color: color.textPrimaryColor}}
-                onPress={onLogout}>
+              style={{...styles.button}}
+              onShowUnderlay={handleShowUnderlayYes}
+              onHideUnderlay={handleHideUnderlayYes}
+              onPress={() => {
+                onLogout();
+                handleOnPress();
+              }}>
+              <RNText
+                fontWeight={500}
+                style={[
+                  styles.textStyle,
+                  {
+                    color: isPressedYes ? color.bgColor : color.dotColor,
+                  },
+                ]}>
                 Yes
-              </RNButton>
+              </RNText>
             </TouchableHighlight>
-            <View style={{marginLeft: 12}} />
-            <TouchableHighlight underlayColor={color.dotColor}>
-              <RNButton
-                mainContainerStyle={{
-                  borderWidth: 2,
-                  borderColor: color.redColor,
-                }}
-                onPress={onClose}
-                gradientColors={[color.bgColor, color.bgColor]}
-                titleStyle={{color: color.textPrimaryColor}}>
+            <TouchableHighlight
+              underlayColor={color.dotColor}
+              style={{...styles.button}}
+              onShowUnderlay={handleShowUnderlayNo}
+              onHideUnderlay={handleHideUnderlayNo}
+              onPress={() => {
+                onClose();
+                handleOnPress();
+              }}>
+              <RNText
+                fontWeight={500}
+                style={[
+                  styles.textStyle,
+                  {color: isPressedNo ? color.bgColor : color.dotColor},
+                ]}>
                 No
-              </RNButton>
+              </RNText>
             </TouchableHighlight>
+            {/* <RNButton
+              onPressIn={() => setshowcolor(true)}
+              mainContainerStyle={
+                showcolor
+                  ? {}
+                  : {
+                      borderWidth: 2,
+                      borderColor: color.redColor,
+                      borderRadius: 8,
+                    }
+              }
+              onPress={onClose}
+              gradientColors={
+                showcolor
+                  ? [color.dotColor, color.dotColor2]
+                  : [color.bgColor, color.bgColor]
+              }
+              titleStyle={showcolor ? {} : {color: color.textPrimaryColor}}>
+              No
+            </RNButton> */}
           </View>
         </View>
       </View>
@@ -77,15 +141,19 @@ const styles = StyleSheet.create({
     marginTop: 20,
   },
   button: {
-    borderRadius: 20,
-    padding: 10,
-    elevation: 2,
+    // padding: 10,
+    borderRadius: 5,
+    height: 44,
+    minWidth: '36%',
+    paddingHorizontal: 10,
+    justifyContent: 'center',
     marginHorizontal: 10,
+    borderWidth: 1,
+    borderColor: color.dotColor,
   },
   textStyle: {
-    color: 'white',
-    fontWeight: 'bold',
     textAlign: 'center',
+    color: color.dotColor,
   },
   modalText: {
     marginBottom: 15,

@@ -82,13 +82,15 @@ export const DrawerView = props => {
   const isDrawerOpen = useDrawerStatus() === 'open';
   const navigation = useNavigation();
   const [showLogoutModal, setLogoutModal] = useState(false);
-
+  const [pressed, setPressed] = useState(-1);
   const handlePressNo = () => {
     setLogoutModal(false);
+    setPressed(0);
   };
   const handleLogout = () => {
     setLogoutModal(false);
     navigation.navigate('AppIntroSlider');
+    setPressed(1);
   };
   useEffect(() => {
     if (!isDrawerOpen) {
