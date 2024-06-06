@@ -30,6 +30,7 @@ const DrawerItems = [
     id: 3,
     icon: require('../../../assets/icons/you_like_someone_icon.png'),
     title: 'You Like Someone',
+    screenName: 'YouLikeSomeone',
   },
   {
     id: 4,

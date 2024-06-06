@@ -33,21 +33,9 @@ export const LogoutModal = ({visible, onClose, onLogout}) => {
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <RNText fontWeight={500} style={styles.modalText}>
-            Are you sure you want to log out?
+            Are You Sure You Want to Log Out?
           </RNText>
           <View style={styles.buttonContainer}>
-            {/* <RNButton
-              mainContainerStyle={{
-                borderWidth: 2,
-                borderColor: color.redColor,
-                borderRadius: 8,
-              }}
-              gradientColors={[color.bgColor, color.bgColor]}
-              titleStyle={{color: color.textPrimaryColor}}
-              onPress={onLogout}>
-              Yes
-            </RNButton> */}
-
             <View style={{marginLeft: 12}} />
             <TouchableHighlight
               underlayColor={color.dotColor}
@@ -87,26 +75,6 @@ export const LogoutModal = ({visible, onClose, onLogout}) => {
                 No
               </RNText>
             </TouchableHighlight>
-            {/* <RNButton
-              onPressIn={() => setshowcolor(true)}
-              mainContainerStyle={
-                showcolor
-                  ? {}
-                  : {
-                      borderWidth: 2,
-                      borderColor: color.redColor,
-                      borderRadius: 8,
-                    }
-              }
-              onPress={onClose}
-              gradientColors={
-                showcolor
-                  ? [color.dotColor, color.dotColor2]
-                  : [color.bgColor, color.bgColor]
-              }
-              titleStyle={showcolor ? {} : {color: color.textPrimaryColor}}>
-              No
-            </RNButton> */}
           </View>
         </View>
       </View>
@@ -138,12 +106,13 @@ const styles = StyleSheet.create({
   },
   buttonContainer: {
     flexDirection: 'row',
-    marginTop: 20,
+
+    marginTop: 16,
   },
   button: {
     // padding: 10,
     borderRadius: 5,
-    height: 44,
+    height: 34,
     minWidth: '36%',
     paddingHorizontal: 10,
     justifyContent: 'center',

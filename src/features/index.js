@@ -7,3 +7,4 @@ export * from './Drawer';
 export * from './Profile';
 export * from './OurPlan';
 export * from './ContactUs';
+export * from './LikeSomeone';

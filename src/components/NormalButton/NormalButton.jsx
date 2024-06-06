@@ -1,30 +1,51 @@
+import {View, StyleSheet, TouchableOpacity} from 'react-native';
 import React from 'react';
-import {Image, TouchableOpacity, View} from 'react-native';
+
+import LinearGradient from 'react-native-linear-gradient';
 import {color} from '../../theme';
-import TwoHeart from '../../assets/images/two_heart.png';
 import {RNText} from '../Text/RNText';
 
-export const NormalButton = ({onPress, title = 'title'}) => {
+export const NormalButton = props => {
+  const {children, onPress} = props;
   return (
-    <TouchableOpacity onPress={onPress} style={{alignItems: 'center'}}>
-      <View
+    <View style={style.container}>
+      <LinearGradient
+        colors={[color.dotColor, color.dotColor2]}
+        start={{x: 0.0, y: 1.0}}
+        end={{x: 1.0, y: 1.0}}
         style={{
-          flexDirection: 'row',
-          alignItems: 'center',
-          borderWidth: 2,
-          paddingHorizontal: 8,
-          paddingVertical: 2,
-          borderRadius: 2,
-          borderColor: color.dotColor,
+          padding: 2,
+          borderRadius: 4,
         }}>
-        <RNText
-          fontWeight={500}
-          size={16}
-          style={{color: color.dotColor, marginRight: 10}}>
-          {title}
-        </RNText>
-        <Image source={TwoHeart} />
-      </View>
-    </TouchableOpacity>
+        <TouchableOpacity
+          activeOpacity={1}
+          style={style.buttonContainer}
+          onPress={onPress}>
+          <RNText fontWeight={500} style={style.titleStyle}>
+            {children}
+          </RNText>
+        </TouchableOpacity>
+      </LinearGradient>
+    </View>
   );
 };
+
+const style = StyleSheet.create({
+  container: {
+    flex: 1,
+    marginHorizontal: 10,
+    borderRadius: 10,
+    backgroundColor: color.bgColor,
+    height: 44,
+    // paddingHorizontal: 10,
+    minWidth: '36%',
+  },
+  buttonContainer: {
+    backgroundColor: color.bgColor,
+  },
+  titleStyle: {
+    textAlign: 'center',
+    color: color.dotColor,
+    paddingVertical: 10,
+  },
+});

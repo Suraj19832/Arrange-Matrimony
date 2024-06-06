@@ -11,6 +11,7 @@ export const color = {
   greyTertiary: '#F0F0F0',
   textTertiaryColor: '#898989',
   yellow: '#FFBB33',
+  yellow70: '#FFE4ADB2',
   yellowSecondary: '#FCD508',
   yellowTertiary: '#FFAE2B',
   notification: '#CB0000',

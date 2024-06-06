@@ -1,12 +1,12 @@
 import {ScrollView, StatusBar, View} from 'react-native';
 import React from 'react';
-import {RNText} from '../../../../components';
 import WeddingImage from '../../../../assets/images/wedding_image.png';
 import AppIntroSlider from 'react-native-app-intro-slider';
 import {color} from '../../../../theme';
 import {MartialStatus, SelectGender} from '../components';
 import {useRef, useState} from 'react';
 import {Icon} from '@rneui/themed';
+import {RNText} from '../../../../components';
 
 export const AppIntro = () => {
   const [pageNo, setPageNo] = useState(1);
