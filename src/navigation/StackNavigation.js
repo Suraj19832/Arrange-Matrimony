@@ -20,6 +20,11 @@ import {DrawerNavigation} from './DrawerNavigation';
 import {StatusBar, View} from 'react-native';
 import {color} from '../theme';
 import BottomNavigation from './BottomNavigation';
+import { SomeoneLikeYouPage } from '../features/SomeoneLikeYou';
+import { ProfileDetailsPage } from '../features/ProfileDetails';
+import { SuggestionPage } from '../features/Suggestion';
+import { ShortListPage } from '../features/ShortList';
+import { SearchPage } from '../features/Search';
 
 const Stack = createStackNavigator();
 export const StackNavigation = () => {
@@ -45,6 +50,11 @@ export const StackNavigation = () => {
         <Stack.Screen name="ProfileStatement" component={ProfileStatement} />
         <Stack.Screen name="ContactUs" component={ContactUs} />
         <Stack.Screen name="YouLikeSomeone" component={YouLikeSomeonePage} />
+        <Stack.Screen name="SomeoneLikeYouPage" component={SomeoneLikeYouPage} />
+        <Stack.Screen name="ProfileDetailsPage" component={ProfileDetailsPage} />
+        <Stack.Screen name="SuggestionPage" component={SuggestionPage} />
+        <Stack.Screen name="ShortListPage" component={ShortListPage} />
+        <Stack.Screen name="SearchPage" component={SearchPage} />
       </Stack.Navigator>
     </View>
   );

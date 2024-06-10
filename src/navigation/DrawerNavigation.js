@@ -87,7 +87,6 @@ export const DrawerNavigation = () => {
             color={color.bgColor}
             onPress={() => {
               setIsDrawerCloseButton(true);
-              console.log('icon close');
               seIsDrawerOpen(false);
             }}
           />
@@ -99,7 +98,6 @@ export const DrawerNavigation = () => {
           drawerInactiveTintColor: color.bgColor,
           overlayColor: 'rgba(0,0,0,0.8)',
           drawerHideStatusBarOnOpen: isFocused ? true : false,
-
           header: props => (
             <DrawerHeader
               {...props}

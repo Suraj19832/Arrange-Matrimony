@@ -13,11 +13,9 @@ const useLoginWithPass = () => {
     setPassword(e);
   };
   const handleSignIn = () => {
-    console.log('pressed in sign in');
     navigation.navigate('BottomNavigation');
   };
   const handleLoginViaMobile = () => {
-    console.log('pressed in login via mobile');
     navigation.navigate('LoginWithOtp');
   };
   const handleNavigateToRegister = () => {

@@ -15,6 +15,7 @@ import {MenuPage} from '../features/Menu/pages';
 import MenuIcon from '../assets/icons/menu_icon.png';
 import ProfileIcon from '../assets/icons/profile_icon.png';
 import StoryIcon from '../assets/icons/ss_story.png';
+import { SearchPage } from '../features/Search';
 const BottomStack = createBottomTabNavigator();
 const BottomNavigation = () => {
   return (
@@ -39,7 +40,7 @@ const BottomNavigation = () => {
       }}>
       <BottomStack.Screen
         name="Search"
-        component={BottomScreenOne}
+        component={SearchPage}
         options={{
           tabBarIcon: ({focused}) => (
             <HeartIcon name="magnify" focused={focused} />

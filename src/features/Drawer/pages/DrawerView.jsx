@@ -25,6 +25,7 @@ const DrawerItems = [
     id: 2,
     icon: require('../../../assets/icons/suggestion_icon.png'),
     title: 'Suggestion',
+    screenName: 'SuggestionPage'
   },
   {
     id: 3,
@@ -36,6 +37,7 @@ const DrawerItems = [
     id: 4,
     icon: require('../../../assets/icons/someone_like_you_icon.png'),
     title: 'Someone Like You',
+    screenName: 'SomeoneLikeYouPage'
   },
   {
     id: 5,
@@ -46,6 +48,7 @@ const DrawerItems = [
     id: 6,
     icon: require('../../../assets/icons/short_list_icon.png'),
     title: 'Short List',
+    screenName: 'ShortListPage'
   },
   {
     id: 7,
