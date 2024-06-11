@@ -25,6 +25,7 @@ import { ProfileDetailsPage } from '../features/ProfileDetails';
 import { SuggestionPage } from '../features/Suggestion';
 import { ShortListPage } from '../features/ShortList';
 import { SearchPage } from '../features/Search';
+import { SearchResultPage } from '../features/SearchResult';
 
 const Stack = createStackNavigator();
 export const StackNavigation = () => {
@@ -55,6 +56,7 @@ export const StackNavigation = () => {
         <Stack.Screen name="SuggestionPage" component={SuggestionPage} />
         <Stack.Screen name="ShortListPage" component={ShortListPage} />
         <Stack.Screen name="SearchPage" component={SearchPage} />
+        <Stack.Screen name="SearchResultPage" component={SearchResultPage} />
       </Stack.Navigator>
     </View>
   );

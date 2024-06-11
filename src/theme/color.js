@@ -24,7 +24,9 @@ export const color = {
   linPink1: '#FFDEE3',
   linPink2: '#DB2860',
   lightPink: '#F74B8033',
+  lightPinkShadow: '#F74B80',
   iconBG: '#A44A4ACC',
+  textWhiteColor:"#FFFFFF"
 };
 
 export const fontFamilyAbel = {
