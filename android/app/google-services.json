@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "516483398682",
+    "project_id": "arrange-matrimony-app",
+    "storage_bucket": "arrange-matrimony-app.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:516483398682:android:c2609aa5b365e9e98ba5a3",
+        "android_client_info": {
+          "package_name": "com.arrangematrimony"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAXF5R_RkQNZiTgv-7nMa7nhlxrALmrwNE"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

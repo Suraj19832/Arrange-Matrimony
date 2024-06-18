@@ -1,5 +1,6 @@
-import {useNavigation} from '@react-navigation/native';
-import {useState} from 'react';
+import { useNavigation } from '@react-navigation/native';
+import { useState } from 'react';
+import mainApi from '../../../../utils/MainApi';
 
 const useLoginWithPass = () => {
   const navigation = useNavigation();
@@ -13,6 +14,18 @@ const useLoginWithPass = () => {
     setPassword(e);
   };
   const handleSignIn = () => {
+    let obj = {
+      mobile: mobileNumber,
+      password: password
+    }
+    mainApi.register(obj)
+      .then((res) => {
+        console.log(res, "<-------------RESPONSE")
+        // navigation.navigate('OtpVerifiedPage');
+      })
+      .catch((err) => {
+        console.log(err, "<-------------ERROR")
+      })
     navigation.navigate('BottomNavigation');
   };
   const handleLoginViaMobile = () => {

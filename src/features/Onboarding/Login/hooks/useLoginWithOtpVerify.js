@@ -1,23 +1,43 @@
-import {useNavigation} from '@react-navigation/native';
-import {useState} from 'react';
+import { useNavigation } from '@react-navigation/native';
+import { useEffect, useState } from 'react';
 import {
   useBlurOnFulfill,
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field';
+import mainApi from '../../../../utils/MainApi';
 
-const useLoginWithOtpVerify = () => {
-  const CELL_COUNT = 4;
+const useLoginWithOtpVerify = (data) => {
+  const CELL_COUNT = 6;
   const navigation = useNavigation();
 
   const [otpValue, setValue] = useState('');
-  const codeFieldRef = useBlurOnFulfill({otpValue, cellCount: CELL_COUNT});
+  const codeFieldRef = useBlurOnFulfill({ otpValue, cellCount: CELL_COUNT });
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     otpValue,
     setValue,
   });
+  const [verificationId, setVerificationId] = useState("");
 
-  const handleVerifyOtp = () => {
-    navigation.navigate('OtpVerifiedPage');
+  useEffect(() => {
+    setVerificationId(data.verificationId);
+  }, []);
+
+
+  const handleVerifyOtp = async () => {
+    try {
+      const credential = await verificationId.confirm(otpValue);
+      console.log(data.data,"<------------data.obj");
+      mainApi.register(data.data)
+        .then((res) => {
+          console.log(res, "<-------------RESPONSE")
+          // navigation.navigate('OtpVerifiedPage');
+        })
+        .catch((err) => {
+          console.log(err, "<-------------ERROR")
+        })
+    } catch (err) {
+      alert(err);
+    }
   };
   return {
     otpValue,

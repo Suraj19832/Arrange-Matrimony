@@ -6,7 +6,8 @@ import {color, fontFamilyAbel, fontFamilyRob} from '../../../../theme';
 import {Header, RNButton, RNText} from '../../../../components';
 import useLoginWithOtpVerify from '../hooks/useLoginWithOtpVerify';
 import {CodeField, Cursor} from 'react-native-confirmation-code-field';
-export const OtpVerify = () => {
+export const OtpVerify = ({ route }) => {
+  const data = route.params;
   const {
     codeFieldRef,
     CELL_COUNT,
@@ -15,7 +16,7 @@ export const OtpVerify = () => {
     handleVerifyOtp,
     getCellOnLayoutHandler,
     props,
-  } = useLoginWithOtpVerify();
+  } = useLoginWithOtpVerify(data);
 
   return (
     <View style={styles.container}>
@@ -110,15 +111,15 @@ const styles = StyleSheet.create({
 
   codeFieldRoot: {marginTop: 20},
   cell: {
-    width: 50,
-    height: 50,
-    lineHeight: 38,
-    fontSize: 24,
+    width: 35,
+    height: 35,
+    lineHeight: 26,
+    fontSize: 20,
     borderWidth: 1,
     borderRadius: 10,
     fontFamily: fontFamilyRob[500],
     borderColor: color.dotColor,
-    marginHorizontal: 10,
+    marginHorizontal: 5,
     textAlign: 'center',
     padding: 4,
   },

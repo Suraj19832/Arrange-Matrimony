@@ -1,12 +1,14 @@
 /* eslint-disable react-native/no-inline-styles */
-import {ScrollView, StyleSheet, View} from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 import React from 'react';
-import {RNButton, RNCard, RNInput, RNText} from '../../../../components';
-import {color, fontFamilyAbel, fontFamilyPoppins} from '../../../../theme';
-import {Icon, Image} from '@rneui/themed';
-import {useState} from 'react';
+import { RNButton, RNCard, RNInput, RNText } from '../../../../components';
+import { color, fontFamilyAbel, fontFamilyPoppins } from '../../../../theme';
+import { Icon, Image } from '@rneui/themed';
+import { useState } from 'react';
 import WeddingIcon from '../../../../assets/images/wedding_image.png';
 import useLoginWithOtp from '../hooks/useLoginWithOtp';
+import auth from "@react-native-firebase/auth";
+
 
 export const LoginWithOtp = () => {
   const {
@@ -14,8 +16,8 @@ export const LoginWithOtp = () => {
     handleNavigateToRegister,
     handleSignIn,
     handleMobileNumber,
+    validationError
   } = useLoginWithOtp();
-
   return (
     <View style={style.container}>
       <ScrollView showsVerticalScrollIndicator={false}>
@@ -25,10 +27,10 @@ export const LoginWithOtp = () => {
             paddingVertical: 10,
             marginTop: '14%',
           }}>
-          <View style={{alignItems: 'center'}}>
+          <View style={{ alignItems: 'center' }}>
             <Image
               source={WeddingIcon}
-              style={{width: 170, height: 170, alignItems: 'center'}}
+              style={{ width: 170, height: 170, alignItems: 'center' }}
             />
           </View>
           <RNCard>
@@ -50,7 +52,9 @@ export const LoginWithOtp = () => {
                 value={mobileNumber}
                 onChangeText={handleMobileNumber}
                 keyboardType="phone-pad"
-                containerStyle={{paddingHorizontal: 14}}
+                containerStyle={{ paddingHorizontal: 14 }}
+                errorMessage={validationError?.mobileNumber}
+                maxLength={10}
               />
             </View>
             <View
@@ -63,7 +67,7 @@ export const LoginWithOtp = () => {
             </View>
           </RNCard>
         </View>
-        <View style={{alignItems: 'center', marginTop: '20%'}}>
+        <View style={{ alignItems: 'center', marginTop: '20%' }}>
           <RNText
             style={{
               fontFamily: fontFamilyPoppins[500],
@@ -78,7 +82,7 @@ export const LoginWithOtp = () => {
             size={30}
             color={color.redColor}
           />
-          <View style={{flexDirection: 'row', marginVertical: 10}}>
+          <View style={{ flexDirection: 'row', marginVertical: 10 }}>
             <RNText
               style={{
                 fontFamily: fontFamilyPoppins[500],

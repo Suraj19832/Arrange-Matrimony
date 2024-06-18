@@ -29,7 +29,10 @@ export const Register = () => {
     isShowPassword,
     handleNext,
     handleNavigateToSignIn,
+    validationError
   } = useRegistration();
+
+  console.log(validationError,"<=========validationError");
 
   return (
     <View style={style.container}>
@@ -72,6 +75,7 @@ export const Register = () => {
                 value={firstName}
                 onChangeText={handleFirstName}
                 containerStyle={{paddingHorizontal: 14}}
+                errorMessage={validationError?.firstName}
               />
               <RNInput
                 label="Last Name"
@@ -79,6 +83,7 @@ export const Register = () => {
                 value={lastName}
                 onChangeText={handleLastName}
                 containerStyle={{paddingHorizontal: 14}}
+                errorMessage={validationError?.lastName}
               />
               <RNInput
                 label="Mobile"
@@ -86,6 +91,7 @@ export const Register = () => {
                 value={mobile}
                 onChangeText={handleMobileNumber}
                 containerStyle={{paddingHorizontal: 14}}
+                errorMessage={validationError?.mobile}
               />
               <RNInput
                 label="Email"
@@ -93,6 +99,7 @@ export const Register = () => {
                 value={email}
                 onChangeText={handleEmail}
                 containerStyle={{paddingHorizontal: 14}}
+                errorMessage={validationError?.email}
               />
               <RNInput
                 label="Password"
@@ -109,6 +116,7 @@ export const Register = () => {
                     onPress={handleShowPassword}
                   />
                 }
+                errorMessage={validationError?.password}
               />
             </View>
             <View

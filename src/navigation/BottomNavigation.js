@@ -29,9 +29,11 @@ const BottomNavigation = () => {
 
         tabBarStyle: {
           position: 'absolute',
-          bottom: 30,
-          marginHorizontal: 10,
-          borderRadius: 10,
+          bottom: 0,
+          // marginHorizontal: 10,
+          // borderRadius: 10,
+          borderTopLeftRadius:15,
+          borderTopRightRadius:15,
           minHeight: 66,
           elevation: 2,
           shadowColor: color.redTertiary,

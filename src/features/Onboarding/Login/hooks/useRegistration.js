@@ -1,5 +1,6 @@
-import {useNavigation} from '@react-navigation/native';
-import {useState} from 'react';
+import { useNavigation } from '@react-navigation/native';
+import { useState } from 'react';
+import auth from "@react-native-firebase/auth";
 
 const useRegistration = () => {
   const navigation = useNavigation();
@@ -9,6 +10,7 @@ const useRegistration = () => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isShowPassword, setIsShowPassword] = useState(false);
+  const [validationError, setValidationError] = useState({});
   const [isDisabledButton, setIsDisabledButton] = useState(true); // TODO - handle proper validation
   const handleFirstName = e => {
     setFirstName(e);
@@ -45,10 +47,89 @@ const useRegistration = () => {
     }
     return false;
   };
+
+  function validateData() {
+    const errors = {};
+    if (firstName == null) {
+      errors.firstName = "First Name is required";
+    }
+    if (firstName == "") {
+      errors.firstName = "First Name is required";
+    }
+    if (lastName == null) {
+      errors.lastName = "Last Name is required";
+    }
+    if (lastName == "") {
+      errors.lastName = "Last Name is required";
+    }
+    if (mobile == null) {
+      errors.mobile = "Mobile number is required";
+    }
+    if (mobile == "") {
+      errors.mobile = "Mobile number is required";
+    }
+    if (mobile != "") {
+      if (mobile?.length < 10) {
+        errors.mobile = "Mobile number should be 10 digit";
+      }
+    }
+    let regEmail = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    if (email == null) {
+      errors.email = "Email is required";
+    }
+    if (email == "") {
+      errors.email = "Email is required";
+    }
+    if (email != "") {
+      if (!regEmail.test(email)) {
+        errors.email = "Enter valid email";
+      }
+    }
+    if (password == null) {
+      errors.password = "Password is required";
+    }
+    if (password == "") {
+      errors.password = "Password is required";
+    }
+    setValidationError({});
+
+    if (Object.keys(errors)?.length > 0) {
+      setValidationError(errors);
+
+      return false;
+    }
+
+    return true;
+  }
+
+
   const handleNext = () => {
-    if (checkValidation()) {
+    if (validateData() === false) {
+      return;
+    }
+    else {
       setIsDisabledButton(false);
-      navigation.navigate('LoginWithPassword');
+      let obj = {
+        marital_status: "Unmarried",
+        gender: "female",
+        first_name: firstName,
+        middle_name: "",
+        last_name: lastName,
+        mobile: mobile,
+        email: email,
+        password: password
+      }
+      auth()
+        .signInWithPhoneNumber(`+91 ${mobile}`)
+        .then((id) => {
+          if (id) {
+            navigation.navigate('OtpVerify', { verificationId: id, data: obj });
+          }
+        })
+        .catch((error) => {
+          console.log(error, "<><><><>err")
+        });
+      // navigation.navigate('LoginWithPassword', { data: obj });
     }
   };
   const handleNavigateToSignIn = () => {
@@ -71,6 +152,7 @@ const useRegistration = () => {
     handleShowPassword,
     handleNext,
     handleNavigateToSignIn,
+    validationError
   };
 };
 export default useRegistration;
