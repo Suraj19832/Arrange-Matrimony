@@ -133,6 +133,10 @@ export async function sendAuthorizePatchRequest(url, obj) {
 }
 
 export async function sendPostFormData(url, obj) {
+    console.log({
+        url: url,
+        obj: obj
+    });
     let response = await fetch(url, {
         method: "POST",
         cache: "no-cache",
@@ -142,7 +146,9 @@ export async function sendPostFormData(url, obj) {
     let data = await response.json();
 
     if (!response.ok) {
-        throw new ValidationError(data.message, data.errors);
+        const errorMessage = data.messages.message;
+        const errorDetails = data.messages.errors;
+        throw new ValidationError(errorMessage, errorDetails);
     }
 
     return data;
@@ -323,6 +329,6 @@ export class ValidationError extends Error {
     constructor(message, errors = {}) {
         super(message);
         this.name = "ValidationError";
-        this.errors = errors;
+        this.messages = errors;
     }
 }

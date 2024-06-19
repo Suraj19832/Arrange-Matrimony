@@ -26,14 +26,15 @@ const useLoginWithOtpVerify = (data) => {
   const handleVerifyOtp = async () => {
     try {
       const credential = await verificationId.confirm(otpValue);
-      console.log(data.data,"<------------data.obj");
+      console.log(data.data, "<------------data.obj");
       mainApi.register(data.data)
         .then((res) => {
           console.log(res, "<-------------RESPONSE")
           // navigation.navigate('OtpVerifiedPage');
         })
-        .catch((err) => {
-          console.log(err, "<-------------ERROR")
+        .catch((error) => {
+          console.log(JSON.stringify(error?.messages), "<-------------ERROR");
+          alert(JSON.stringify(error?.messages))
         })
     } catch (err) {
       alert(err);
