@@ -1,3 +1,5 @@
+import { readData } from "./utils";
+
 export function prepareFormDataFromObject(obj) {
     let formdata = new FormData();
     for (let key in obj) {
@@ -67,7 +69,7 @@ export async function sendGetRequest(url, params = {}) {
 }
 
 export async function sendAuthorizeGetRequest(url, params = {}) {
-    let token = localStorage.getItem("token");
+    const token = await readData("token");
     // console.log(token, "==token");
 
     if (Object.keys(params).length != 0) {
@@ -92,7 +94,7 @@ export async function sendAuthorizeGetRequest(url, params = {}) {
 }
 
 export async function sendAuthorizePostRequest(url, obj) {
-    let token = localStorage.getItem("token");
+    const token = await readData("token");
 
     let response = await fetch(url, {
         method: "POST",
@@ -112,7 +114,7 @@ export async function sendAuthorizePostRequest(url, obj) {
     return data;
 }
 export async function sendAuthorizePatchRequest(url, obj) {
-    let token = localStorage.getItem("token");
+    const token = await readData("token");
 
     let response = await fetch(url, {
         method: "PATCH",
@@ -172,7 +174,7 @@ export async function sendPostURLencoded(url, obj) {
 }
 
 export async function sendAuthPostFormData(url, obj) {
-    let token = localStorage.getItem("token");
+    const token = await readData("token");
     let response = await fetch(url, {
         method: "POST",
         cache: "no-cache",
@@ -192,7 +194,7 @@ export async function sendAuthPostFormData(url, obj) {
 }
 
 export async function sendAuthPostURLencoded(url, obj) {
-    let token = localStorage.getItem("token");
+    const token = await readData("token");
     // console.log("calledS");
     let response = await fetch(url, {
         method: "POST",
@@ -229,7 +231,7 @@ export async function sendPatchURLencoded(url, obj) {
     return data;
 }
 export async function sendPatchURLencodedAuthorize(url, obj) {
-    let token = localStorage.getItem("token");
+    const token = await readData("token");
     let response = await fetch(url, {
         method: "PATCH",
         cache: "no-cache",
@@ -265,7 +267,7 @@ export async function sendDeleteURLencoded(url, obj) {
 }
 
 export async function sendAuthorizePostFormData(url, obj) {
-    let token = localStorage.getItem("token");
+    const token = await readData("token");
 
     let response = await fetch(url, {
         method: "POST",
@@ -284,7 +286,7 @@ export async function sendAuthorizePostFormData(url, obj) {
     return data;
 }
 export async function sendAuthorizePatchFormData(url, obj) {
-    let token = localStorage.getItem("token");
+    const token = await readData("token");
 
     let response = await fetch(url, {
         method: "PATCH",
@@ -303,7 +305,7 @@ export async function sendAuthorizePatchFormData(url, obj) {
     return data;
 }
 export async function sendAuthorizePatchUrlencoded(url, obj) {
-    let token = localStorage.getItem("token");
+    const token = await readData("token");
 
     let response = await fetch(url, {
         method: "PATCH",

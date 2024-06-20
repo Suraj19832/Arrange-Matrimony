@@ -26,15 +26,32 @@ const useLoginWithOtpVerify = (data) => {
   const handleVerifyOtp = async () => {
     try {
       const credential = await verificationId.confirm(otpValue);
-      console.log(data.data, "<------------data.obj");
       mainApi.register(data.data)
         .then((res) => {
-          console.log(res, "<-------------RESPONSE")
-          // navigation.navigate('OtpVerifiedPage');
+          if (res?.status) {
+            let obj = {
+              mobile: data?.data?.mobile,
+              password: data?.data?.password
+            }
+            mainApi.login(obj)
+              .then((res) => {
+                if (res?.status) {
+                  navigation.navigate('OtpVerifiedPage');
+                }
+                console.log(res, "<=====login response");
+              })
+              .catch((err) => {
+                console.log(err, "<=============ewrror");
+              })
+          }
         })
         .catch((error) => {
-          console.log(JSON.stringify(error?.messages), "<-------------ERROR");
-          alert(JSON.stringify(error?.messages))
+          if (error?.messages?.mobile) {
+            alert("Mobile number already exist")
+          }
+          else {
+            alert(JSON.stringify(error?.messages))
+          }
         })
     } catch (err) {
       alert(err);

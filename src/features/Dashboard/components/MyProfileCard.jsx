@@ -1,13 +1,10 @@
-import {View, StyleSheet, ActivityIndicator} from 'react-native';
+import { View, StyleSheet, ActivityIndicator } from 'react-native';
 import React from 'react';
-import {RNCard, RNText} from '../../../components';
-import {Icon, Image} from '@rneui/themed';
-import {color} from '../../../theme';
+import { RNCard, RNText } from '../../../components';
+import { Icon, Image } from '@rneui/themed';
+import { color } from '../../../theme';
 
-export const MyProfileCard = ({
-  profileUrl = 'https://source.unsplash.com/random?sig',
-  userId = 'AASDB94762019',
-}) => {
+export const MyProfileCard = ({ profileUrl, userId, name }) => {
   return (
     <View>
       <RNCard style={styles.container}>
@@ -28,19 +25,19 @@ export const MyProfileCard = ({
             source={
               profileUrl
                 ? {
-                    uri: profileUrl,
-                  }
+                  uri: profileUrl,
+                }
                 : null
             }
           />
-          <View style={{flex: 1}}>
+          <View style={{ flex: 1 }}>
             <RNText fontWeight={600} size={18}>
-              Chayanika Ghosh
+              {name}
             </RNText>
             <RNText
               fontWeight={600}
               size={12}
-              style={{color: color.textTertiaryColor}}>
+              style={{ color: color.textTertiaryColor }}>
               ID - {`${userId}`}
             </RNText>
             <View style={styles.premiumContainer}>
@@ -50,7 +47,7 @@ export const MyProfileCard = ({
                 color={color.bgColor}
                 size={14}
               />
-              <RNText size={10} fontWeight={500} style={{color: color.bgColor}}>
+              <RNText size={10} fontWeight={500} style={{ color: color.bgColor }}>
                 Premium
               </RNText>
             </View>

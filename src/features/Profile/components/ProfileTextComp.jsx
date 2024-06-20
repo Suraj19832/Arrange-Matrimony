@@ -1,33 +1,174 @@
-import {StyleSheet, View} from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import React from 'react';
-import {RNText} from '../../../components';
-import {color} from '../../../theme';
+import { RNText } from '../../../components';
+import { color } from '../../../theme';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-export const ProfileTextComponent = ({
-  text1 = 'Test',
-  text2 = 'test',
-  showIcon = false,
-}) => {
+export const ProfileTextComponent = ({ data }) => {
   return (
-    <View style={styles.container}>
-      <RNText fontWeight={500} size={14}>
-        {text1}
-      </RNText>
-      <View style={{flexDirection: 'row', paddingHorizontal: 12}}>
-        <RNText
-          fontWeight={500}
-          size={14}
-          style={{color: color.textColorSecondary}}>
-          {text2} {showIcon ? '/-' : ''}
+    <View style={{
+      flex: 1
+    }}>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Profile Status
         </RNText>
-        {showIcon && (
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            4532 /-
+          </RNText>
           <MaterialCommunityIcons
             name="check-decagram"
             size={20}
             color={color.green}
-            style={{paddingLeft: 10}}
+            style={{ paddingLeft: 10 }}
           />
-        )}
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Name
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.first_name} {data?.middle_name} {data?.last_name}
+          </RNText>
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Gurdian Name
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.guardian_full_name}
+          </RNText>
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Date Of Birth
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.dob_day} {data?.dob_month} {data?.dob_year}
+          </RNText>
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Marital Status
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.maritial_status}
+          </RNText>
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Mother Tounge
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.mother_tongue}
+          </RNText>
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Qualification
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.education}
+          </RNText>
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Service Type
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.servicetype}
+          </RNText>
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Location
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.city_name} {data?.state_name}
+          </RNText>
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Religion
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.religion_name}
+          </RNText>
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          Email
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.email}
+          </RNText>
+        </View>
+      </View>
+      <View style={styles.container}>
+        <RNText fontWeight={500} size={14}>
+          About Me
+        </RNText>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+          <RNText
+            fontWeight={500}
+            size={14}
+            style={{ color: color.textColorSecondary }}>
+            {data?.about_me}
+          </RNText>
+        </View>
       </View>
     </View>
   );
@@ -35,7 +176,6 @@ export const ProfileTextComponent = ({
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',

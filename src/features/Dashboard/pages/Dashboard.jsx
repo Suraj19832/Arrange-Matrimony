@@ -1,6 +1,6 @@
-import {View, Text, FlatList} from 'react-native';
-import React from 'react';
-import {RNText} from '../../../components';
+import { View, Text, FlatList } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { RNText } from '../../../components';
 import {
   ImageSliderDash,
   MyProfileCard,
@@ -10,16 +10,59 @@ import {
   RecentProfile,
   RecentVisitors,
 } from '../components';
-import {color, fontFamilyRob} from '../../../theme';
+import { color, fontFamilyRob } from '../../../theme';
 import YoutubePlayer from 'react-native-youtube-iframe';
-import {Icon} from '@rneui/themed';
-import {useDrawerStatus} from '@react-navigation/drawer';
+import { Icon } from '@rneui/themed';
+import { useDrawerStatus } from '@react-navigation/drawer';
+import mainApi from '../../../utils/MainApi';
 
 export const Dashboard = () => {
+  const [profileData, setProfileData] = useState([]);
+  const [profileSuggestionData, setProfileSuggestionData] = useState([]);
+  const [profileRecentData, setProfileRecentData] = useState([]);
+  const [showProfile, setShowProfile] = useState(false);
+
+  useEffect(() => {
+    mainApi.profile()
+      .then((res) => {
+        if (res?.status) {
+          setProfileData(res?.data);
+          setShowProfile(true)
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+  }, [])
+
+  useEffect(() => {
+    mainApi.profileSuggestion()
+    .then((res) => {
+      if (res?.status) {
+        setProfileSuggestionData(res?.data);
+      }
+    })
+    .catch((err) => {
+      console.log(err);
+    })
+  },[])
+
+  useEffect(() => {
+    mainApi.recentProfileSuggestion()
+    .then((res) => {
+      if (res?.status) {
+        setProfileRecentData(res?.data);
+      }
+    })
+    .catch((err) => {
+      console.log(err);
+    })
+  },[])
+
   return (
     <>
       <FlatList
-        data={[{key: 'Dashboard'}]}
+        data={[{ key: 'Dashboard' }]}
         showsVerticalScrollIndicator={false}
         keyExtractor={item => item.key}
         contentContainerStyle={{
@@ -28,14 +71,16 @@ export const Dashboard = () => {
         }}
         ListHeaderComponent={
           <>
-            <MyProfileCard />
+            {showProfile && (
+              <MyProfileCard profileUrl={profileData?.pictures[0]} userId={profileData?.profile_id} name={`${profileData?.first_name} ${profileData?.last_name}`} />
+            )}
             <ImageSliderDash />
           </>
         }
         renderItem={item => (
           <View>
-            <RecentProfile />
-            <ProfileSuggestion />
+            <RecentProfile data={profileRecentData} />
+            <ProfileSuggestion data={profileSuggestionData} />
             <PromotionVideo />
             <RecentVisitors />
           </View>

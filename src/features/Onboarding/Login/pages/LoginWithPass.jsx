@@ -56,7 +56,7 @@ export const LoginWithPass = () => {
                 placeholder="Mobile"
                 value={mobileNumber}
                 onChangeText={handleMobileInput}
-                keyboardType="phone-pad"
+                // keyboardType="phone-pad"
                 containerStyle={{paddingHorizontal: 14}}
               />
               <RNInput

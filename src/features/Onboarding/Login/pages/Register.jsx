@@ -32,8 +32,6 @@ export const Register = () => {
     validationError
   } = useRegistration();
 
-  console.log(validationError,"<=========validationError");
-
   return (
     <View style={style.container}>
       <ScrollView showsVerticalScrollIndicator={false}>

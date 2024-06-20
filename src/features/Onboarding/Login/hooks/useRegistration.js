@@ -1,6 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import { useState } from 'react';
 import auth from "@react-native-firebase/auth";
+import { readData } from '../../../../utils/utils';
 
 const useRegistration = () => {
   const navigation = useNavigation();
@@ -103,15 +104,18 @@ const useRegistration = () => {
   }
 
 
-  const handleNext = () => {
+  const handleNext = async () => {
     if (validateData() === false) {
       return;
     }
     else {
       setIsDisabledButton(false);
+      const martialStatus = await readData("marital_status");
+      const gender = await readData("gender");
+
       let obj = {
-        marital_status: "Unmarried",
-        gender: "female",
+        marital_status: martialStatus,
+        gender: gender,
         first_name: firstName,
         middle_name: "",
         last_name: lastName,
