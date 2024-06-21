@@ -39,8 +39,8 @@ export const SuggestionPage = () => {
     }
   ]);
 
-  const handleShowDetails = () => {
-    navigation.navigate('ProfileDetailsPage');
+  const handleShowDetails = (id) => {
+    navigation.navigate('ProfileDetailsPage', { profileId: id });
   }
 
   return (
@@ -63,7 +63,9 @@ export const SuggestionPage = () => {
                   marginVertical: 10,
                 }}>
                 <View style={{ flex: 1 }}>
-                  <NormalButton onPress={handleShowDetails}>Full Details</NormalButton>
+                  <NormalButton onPress={() => {
+                    handleShowDetails(item?.profile_id)
+                  }}>Full Details</NormalButton>
                 </View>
                 <View style={{ flex: 1 }}>
                   <RNButton>Send Response</RNButton>

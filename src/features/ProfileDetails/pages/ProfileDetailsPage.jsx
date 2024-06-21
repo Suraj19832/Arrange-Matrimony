@@ -5,10 +5,12 @@ import { NormalButton, RNButton } from '../../../components';
 import { ProfileDetailsCard } from '../components';
 import { FlatList } from 'react-native-gesture-handler';
 
-export const ProfileDetailsPage = () => {
+export const ProfileDetailsPage = ({ route }) => {
+  let Id = route.params.profileId;
+
   return (
     <View style={styles.container}>
-      <ProfileDetailsCard />
+      <ProfileDetailsCard profileId={Id} />
     </View>
   );
 };

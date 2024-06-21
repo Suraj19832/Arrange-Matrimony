@@ -39,19 +39,19 @@ export const SearchResultPage = () => {
     }
   ]);
 
-  const handleShowDetails = () => {
-    navigation.navigate('ProfileDetailsPage');
+  const handleShowDetails = (id) => {
+    navigation.navigate('ProfileDetailsPage', { profileId: id });
   }
 
   return (
     <View style={styles.container}>
-    <Header title={'Search Result'} isBorderLine />
+      <Header title={'Search Result'} isBorderLine />
       <FlatList
         data={likeLists}
         renderItem={({ item }) => {
           return (
             <View style={{
-              marginBottom:10
+              marginBottom: 10
             }}>
               <SearchResultCard
                 DataList={item}
@@ -63,7 +63,9 @@ export const SearchResultPage = () => {
                   marginVertical: 10,
                 }}>
                 <View style={{ flex: 1 }}>
-                  <NormalButton onPress={handleShowDetails}>Full Details</NormalButton>
+                  <NormalButton onPress={() => {
+                    handleShowDetails(item?.profile_id)
+                  }}>Full Details</NormalButton>
                 </View>
                 <View style={{ flex: 1 }}>
                   <RNButton>Send Response</RNButton>

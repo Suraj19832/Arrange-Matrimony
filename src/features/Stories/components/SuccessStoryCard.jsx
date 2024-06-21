@@ -6,7 +6,7 @@ import {color} from '../../../theme';
 import {Image} from '@rneui/themed';
 import {IMAGE_URL} from '../../../utils/urls';
 import HeartIcon from '../../../assets/images/red_heart.png';
-export const SuccessStoryCard = ({index, dataLength}) => {
+export const SuccessStoryCard = ({index, dataLength, data}) => {
   return (
     <View
       style={{
@@ -40,17 +40,17 @@ export const SuccessStoryCard = ({index, dataLength}) => {
               borderTopLeftRadius: 10,
               borderTopRightRadius: 10,
             }}
-            source={{uri: IMAGE_URL}}
+            source={{uri: "https://cdn0.weddingwire.in/article/1790/3_2/1280/jpg/40971-married-couple-qoutes-thelightsmiths-kiss.jpeg"}}
           />
           <View style={{justifyContent: 'center', alignItems: 'center'}}>
             <RNText fontWeight={600} size={12} style={styles.textStyle}>
-              Sumana Banik
+              {data?.bride_first_name} {data?.bride_middle_name} {data?.bride_first_name}
             </RNText>
             <RNText fontWeight={400} size={12} style={styles.textStyle}>
               weds
             </RNText>
             <RNText fontWeight={600} size={12} style={styles.textStyle}>
-              Bubai Naha
+            {data?.groom_first_name} {data?.groom_middle_name} {data?.groom_last_name}
             </RNText>
           </View>
         </View>

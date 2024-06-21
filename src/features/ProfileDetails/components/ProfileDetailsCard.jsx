@@ -1,5 +1,5 @@
 import { Image, ImageBackground, StyleSheet, Text, View } from 'react-native';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { RNButton, RNText } from '../../../components';
 import { IMAGE_URL } from '../../../utils/urls';
 import { color } from '../../../theme';
@@ -7,15 +7,36 @@ import { Icon } from '@rneui/themed';
 import Logo from '../../../assets/icons/logo.png';
 import moment from 'moment';
 import * as Progress from 'react-native-progress';
+import mainApi from '../../../utils/MainApi';
 
-export const ProfileDetailsCard = () => {
+export const ProfileDetailsCard = ({ profileId }) => {
+  const [profileDetails, setProfileDetails] = useState([]);
+  useEffect(() => {
+    ProfileDetails();
+  }, [])
+
+  const ProfileDetails = () => {
+    mainApi.singleProfileDetails({
+      profile_id: profileId
+    })
+      .then((res) => {
+        if (res?.status) {
+          setProfileDetails(res?.data);
+          console.log(res,"<========");
+        }
+      })
+      .catch((err) => {
+        console.log(err, "<== errr");
+      })
+  }
+
   return (
     <View style={styles.container}>
       <View>
         <Image
           resizeMode="stretch"
           source={{
-            uri: 'https://farm4.staticflickr.com/3224/3081748027_0ee3d59fea_z_d.jpg',
+            uri: profileDetails?.picture1,
           }}
           style={styles.imageStyle}
         />
@@ -51,7 +72,7 @@ export const ProfileDetailsCard = () => {
       <View>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10, marginTop: 10 }}>
           <RNText size={18} fontWeight={600}>
-            Sougata Roy
+          {profileDetails?.first_name} {profileDetails?.middle_name} {profileDetails?.last_name}
           </RNText>
           <Icon
             type="material-community"
@@ -63,10 +84,10 @@ export const ProfileDetailsCard = () => {
         <RNText style={{
           marginBottom: 10
         }} size={14} fontWeight={600}>
-          Software Engineer
+          {profileDetails?.business_type} {profileDetails?.service_department} {profileDetails?.servicetype} 
         </RNText>
         <RNText size={13} fontWeight={600}>
-          Location : Kolkata, West Bengal
+          Location : {profileDetails?.city_name}, {profileDetails?.state_name}
         </RNText>
       </View>
 
@@ -78,7 +99,7 @@ export const ProfileDetailsCard = () => {
           <RNText style={[styles.textStyle, {
             textAlign: "left"
           }]} size={12} fontWeight={700}>
-            25
+            {profileDetails?.age}
           </RNText>
         </View>
 
@@ -89,7 +110,7 @@ export const ProfileDetailsCard = () => {
           <RNText style={[styles.textStyle, {
             textAlign: "center"
           }]} size={12} fontWeight={700}>
-            6.5
+           {profileDetails?.height}
           </RNText>
         </View>
 
@@ -100,7 +121,7 @@ export const ProfileDetailsCard = () => {
           <RNText style={[styles.textStyle, {
             textAlign: "right"
           }]} size={12} fontWeight={700}>
-            40000/-
+           {profileDetails?.monthly_income}
           </RNText>
         </View>
       </View>

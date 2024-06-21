@@ -22,7 +22,7 @@ export const Header = ({onPress, title, isBorderLine = false}) => {
           name="chevron-left"
           size={34}
           color={color.dotColor}
-          onPress={() => (onPress ? onPress : navigation.goBack())}
+          onPress={() => (onPress ? onPress : navigation?.goBack())}
         />
         <RNText style={style.textStyle}>{title}</RNText>
       </View>

@@ -25,7 +25,7 @@ export const ProfileCard = ({ data }) => {
             }}
             style={{
               height: 160,
-              objectFit:"fill",
+              objectFit:"contain",
               aspectRatio: 12 / 9,
               borderTopRightRadius: 10,
               borderTopLeftRadius: 10,

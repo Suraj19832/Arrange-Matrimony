@@ -13,7 +13,7 @@ export const ShortListCard = ({ DataList }) => {
     <View style={styles.container}>
       <Image
         source={{
-          uri: DataList?.image,
+          uri:  DataList?.picture1,
         }}
         style={styles.imageStyle}
       />
@@ -25,7 +25,7 @@ export const ShortListCard = ({ DataList }) => {
           <View>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <RNText size={18} fontWeight={600}>
-                {DataList?.name}
+              {DataList?.first_name} {DataList?.middle_name} {DataList?.last_name}
               </RNText>
               <Icon
                 type="material-community"
@@ -35,7 +35,7 @@ export const ShortListCard = ({ DataList }) => {
               />
             </View>
             <RNText size={14} fontWeight={600}>
-            {DataList?.occupation}
+            {DataList?.servicetype} {DataList?.business_type}
             </RNText>
             <RNText size={13} fontWeight={600}>
               Age : {DataList?.age}
@@ -43,7 +43,7 @@ export const ShortListCard = ({ DataList }) => {
           </View>
           <View style={{}}>
             <RNText style={{ textAlign: 'center' }} fontWeight={600} size={12}>
-              {moment('2024-04-15').format('DD.MM.YYYY')}
+            {moment(DataList?.add_date).format('DD.MM.YYYY')}
             </RNText>
 
             <View

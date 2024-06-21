@@ -8,18 +8,18 @@ export const ImageSliderDash = ({containerStyle, caroselImageStyle, images}) => 
   return (
     <View>
       <ImageSlider
-        // data={[
-        //   {
-        //     img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5a5uCP-n4teeW2SApcIqUrcQApev8ZVCJkA&usqp=CAU',
-        //   },
-        //   {
-        //     img: 'https://thumbs.dreamstime.com/b/environment-earth-day-hands-trees-growing-seedlings-bokeh-green-background-female-hand-holding-tree-nature-field-gra-130247647.jpg',
-        //   },
-        //   {
-        //     img: 'https://cdn.pixabay.com/photo/2015/04/19/08/32/marguerite-729510__340.jpg',
-        //   },
-        // ]}
-        data={images}
+        data={[
+          {
+            img: 'https://t3.ftcdn.net/jpg/07/00/33/10/360_F_700331008_NwjUEptFhK6v2prX5ZhUvMIT72XaIhz5.jpg',
+          },
+          {
+            img: 'https://images.news9live.com/wp-content/uploads/2024/02/2-1.jpg',
+          },
+          {
+            img: 'https://media.weddingz.in/images/39dd22e95abab5159c4044b8c5239dbf/wedding-poses-and-pre-wedding-photography-poses-Indian-couple8.jpg',
+          },
+        ]}
+        // data={images}
         activeIndicatorStyle={{
           width: 20,
           height: 9,

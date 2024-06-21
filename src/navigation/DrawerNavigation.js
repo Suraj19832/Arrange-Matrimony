@@ -137,6 +137,6 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 10,
-    backgroundColor: color.notification,
+    backgroundColor: color.yellowSecondary,
   },
 });

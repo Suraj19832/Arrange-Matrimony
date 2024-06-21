@@ -5,7 +5,7 @@ import {color, fontFamilyDamion, fontFamilyRob} from '../../../theme';
 import {Image} from '@rneui/themed';
 import LinearGradient from 'react-native-linear-gradient';
 
-export const LatestStoriesCard = () => {
+export const LatestStoriesCard = ({index,data}) => {
   return (
     <View style={styles.container}>
       <View style={styles.cardContainer}>
@@ -15,7 +15,7 @@ export const LatestStoriesCard = () => {
             resizeMode="contain"
             style={styles.imageStyle}
             source={{
-              uri: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ5a5uCP-n4teeW2SApcIqUrcQApev8ZVCJkA&usqp=CAU',
+              uri: 'https://imagevars.gulfnews.com/2019/02/01/RDS_190201-wedding-1549018149958_16a4a156b09_large.jpg',
             }}
           />
         </View>
@@ -24,13 +24,13 @@ export const LatestStoriesCard = () => {
           colors={['#D3215B', '#F25888']}>
           <View>
             <RNText size={18} style={styles.textStyle}>
-              Sougata Mukherjee
+            {data?.bride_first_name} {data?.bride_middle_name} {data?.bride_first_name}
             </RNText>
             <RNText style={[styles.textStyle, {color: color.yellow}]}>
               Weds
             </RNText>
             <RNText size={18} style={styles.textStyle}>
-              Debolina Bhattacharjee
+            {data?.groom_first_name} {data?.groom_middle_name} {data?.groom_last_name}
             </RNText>
           </View>
         </LinearGradient>

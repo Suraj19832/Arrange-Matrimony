@@ -1,5 +1,5 @@
 import { appConfig } from "../config/Config";
-import { sendAuthorizeGetRequest, sendPostFormData } from "./CommonHelper";
+import { sendAuthPostFormData, sendAuthorizeGetRequest, sendPostFormData } from "./CommonHelper";
 
 const mainApi = {
     register: function (data) {
@@ -25,6 +25,38 @@ const mainApi = {
     membershipPlan: function () {
         const url = `${appConfig.BASE_URL}user/membership-plan`;
         return sendAuthorizeGetRequest(url);
+    },
+    succesStories: function (page) {
+        const url = `${appConfig.BASE_URL}user/success-stories`;
+        return sendAuthorizeGetRequest(url, page);
+    },
+    latestStories: function (page) {
+        const url = `${appConfig.BASE_URL}user/latest-stories`;
+        return sendAuthorizeGetRequest(url, page);
+    },
+    youLikeSomeone: function (page) {
+        const url = `${appConfig.BASE_URL}user/you-like-someone`;
+        return sendAuthorizeGetRequest(url, page);
+    },
+    someoneLikeYou: function (page) {
+        const url = `${appConfig.BASE_URL}user/someone-like-you`;
+        return sendAuthorizeGetRequest(url, page);
+    },
+    gothramListing: function () {
+        const url = `${appConfig.BASE_URL}master/gothram`;
+        return sendAuthorizeGetRequest(url);
+    },
+    religionListing: function () {
+        const url = `${appConfig.BASE_URL}master/religion`;
+        return sendAuthorizeGetRequest(url);
+    },
+    shortList: function (page) {
+        const url = `${appConfig.BASE_URL}user/shortlist-list`;
+        return sendAuthorizeGetRequest(url, page);
+    },
+    singleProfileDetails: function (data) {
+        const url = `${appConfig.BASE_URL}user/profile-details`;
+        return sendAuthPostFormData(url, data);
     }
 };
 export default mainApi;

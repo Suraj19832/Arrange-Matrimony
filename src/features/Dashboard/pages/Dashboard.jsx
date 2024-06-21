@@ -82,7 +82,7 @@ export const Dashboard = () => {
             <RecentProfile data={profileRecentData} />
             <ProfileSuggestion data={profileSuggestionData} />
             <PromotionVideo />
-            <RecentVisitors />
+            {/* <RecentVisitors /> */}
           </View>
         )}
       />

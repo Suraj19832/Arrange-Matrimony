@@ -1,17 +1,32 @@
-import {FlatList, StyleSheet, View} from 'react-native';
-import React from 'react';
-import {color} from '../../../theme';
-import {PlanCard, PlanHeader} from '../components';
+import { FlatList, StyleSheet, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { color } from '../../../theme';
+import { PlanCard, PlanHeader } from '../components';
+import mainApi from '../../../utils/MainApi';
 
 export const PlanPage = () => {
+  const [plan, setPlan] = useState([]);
+
+  useEffect(() => {
+    mainApi.membershipPlan()
+      .then((res) => {
+        if (res?.status) {
+          setPlan(res?.data)
+        }
+      })
+      .catch((err) => {
+
+      })
+  }, [])
+
   return (
     <View style={styles.container}>
       <PlanHeader />
       <FlatList
         showsVerticalScrollIndicator
-        data={[1, 2, 3, 4, 5]}
+        data={plan}
         keyExtractor={item => item}
-        renderItem={({item, index}) => <PlanCard />}
+        renderItem={({ item, index }) => <PlanCard data={item} />}
       />
     </View>
   );

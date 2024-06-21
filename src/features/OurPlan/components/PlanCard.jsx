@@ -1,23 +1,23 @@
-import {Image, StyleSheet, View} from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import React from 'react';
-import {RNButton, RNCard, RNText} from '../../../components';
-import {IMAGE_URL} from '../../../utils/urls';
-import {color, fontFamilyAbel} from '../../../theme';
-import {Icon} from '@rneui/themed';
+import { RNButton, RNCard, RNText } from '../../../components';
+import { IMAGE_URL } from '../../../utils/urls';
+import { color, fontFamilyAbel } from '../../../theme';
+import { Icon } from '@rneui/themed';
 import WeddingPlan from '../../../assets/images/indian_wedding_amico1.png';
 import HeartShape from '../../../assets/images/heart_shape.png';
 
-export const PlanCard = () => {
+export const PlanCard = ({ data }) => {
   return (
     <View style={styles.container}>
-      <RNCard style={{borderRadius: 20}}>
+      <RNCard style={{ borderRadius: 20 }}>
         <View style={styles.innerContainer}>
           <Image
             source={WeddingPlan}
             width={156}
             height={156}
             resizeMethod="contain"
-            style={{alignSelf: 'center'}}
+            style={{ alignSelf: 'center' }}
           />
           <RNText
             size={20}
@@ -26,7 +26,7 @@ export const PlanCard = () => {
               paddingVertical: 10,
               textAlign: 'center',
             }}>
-            First Marriage
+            {data?.plan_name}
           </RNText>
           <View
             style={{
@@ -37,21 +37,21 @@ export const PlanCard = () => {
             }}>
             <RNText
               size={14}
-              style={{fontFamily: fontFamilyAbel[400], color: color.dotColor}}>
+              style={{ fontFamily: fontFamilyAbel[400], color: color.dotColor }}>
               Registration Fees
             </RNText>
-            <View style={{flexDirection: 'row', alignItems: 'center'}}>
+            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <RNText
                 fontWeight={600}
                 size={14}
-                style={{color: color.dotColor}}>
+                style={{ color: color.dotColor }}>
                 Rs.
               </RNText>
               <RNText
                 size={18}
                 fontWeight={600}
-                style={{color: color.dotColor}}>
-                500/-
+                style={{ color: color.dotColor }}>
+                {data?.amount}/-
               </RNText>
             </View>
           </View>
@@ -59,7 +59,7 @@ export const PlanCard = () => {
             <Icon
               name="check-circle"
               color={color.green}
-              style={{paddingRight: 10}}
+              style={{ paddingRight: 10 }}
             />
             <RNText fontWeight={700} size={12}>
               Validity :{'  '}
@@ -67,7 +67,7 @@ export const PlanCard = () => {
             <RNText
               fontWeight={400}
               size={12}
-              style={{color: color.textTertiaryColor}}>
+              style={{ color: color.textTertiaryColor }}>
               Lifetime
             </RNText>
           </View>
@@ -75,7 +75,7 @@ export const PlanCard = () => {
             <Icon
               name="check-circle"
               color={color.green}
-              style={{paddingRight: 10}}
+              style={{ paddingRight: 10 }}
             />
             <RNText fontWeight={700} size={12}>
               Profile :{'  '}
@@ -83,7 +83,7 @@ export const PlanCard = () => {
             <RNText
               fontWeight={400}
               size={12}
-              style={{color: color.textTertiaryColor}}>
+              style={{ color: color.textTertiaryColor }}>
               Arrange Matrimony Website Ads
             </RNText>
           </View>
@@ -91,7 +91,7 @@ export const PlanCard = () => {
             <Icon
               name="check-circle"
               color={color.green}
-              style={{paddingRight: 10}}
+              style={{ paddingRight: 10 }}
             />
             <RNText fontWeight={700} size={12}>
               App Access :{'  '}
@@ -99,7 +99,7 @@ export const PlanCard = () => {
             <RNText
               fontWeight={400}
               size={12}
-              style={{color: color.textTertiaryColor}}>
+              style={{ color: color.textTertiaryColor }}>
               N/A
             </RNText>
           </View>
@@ -110,10 +110,10 @@ export const PlanCard = () => {
               marginBottom: 4,
             }}>
             <RNButton>
-              <View style={{flexDirection: 'row', alignItems: 'center'}}>
+              <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <RNText
                   fontWeight={500}
-                  style={{color: color.bgColor, paddingRight: 8}}>
+                  style={{ color: color.bgColor, paddingRight: 8 }}>
                   Pay Now
                 </RNText>
                 <Image source={HeartShape} />

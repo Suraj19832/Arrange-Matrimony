@@ -1,11 +1,12 @@
 import { Dimensions, FlatList, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
 import { Header, NormalButton, RNButton } from '../../../components';
 import { useNavigation } from '@react-navigation/native';
 import RangeSlider from 'rn-range-slider';
 import { Search } from '../components';
 import AntDesign from 'react-native-vector-icons/AntDesign';
+import mainApi from '../../../utils/MainApi';
 
 
 const Height = Dimensions.get('screen').height;
@@ -25,74 +26,8 @@ export const SearchPage = () => {
   const [showReligionDropdown, setShowReligionDropdown] = useState(false);
   const [selectedCaste, setSelectedCaste] = useState("");
   const [selectedReligion, setSelectedReligion] = useState("");
-  const [casteList, setCasteList] = useState([
-    {
-      "id": "1",
-      "name": "Mahayana"
-    },
-    {
-      "id": "2",
-      "name": "Nichiren Buddhism"
-    },
-    {
-      "id": "3",
-      "name": "Pure Land Buddhism"
-    },
-    {
-      "id": "4",
-      "name": "Tantrayana (Vajrayana Tibetan)"
-    },
-    {
-      "id": "5",
-      "name": "Theravada (Hinayana)"
-    },
-    {
-      "id": "6",
-      "name": "Tendai Buddhism (Japanese)"
-    },
-    {
-      "id": "7",
-      "name": "Zen Buddhism (China)"
-    },
-    {
-      "id": "8",
-      "name": "Others"
-    }
-  ]);
-  const [religionList, setReligionList] = useState([
-    {
-      "id": "7",
-      "name": "Hindu"
-    },
-    {
-      "id": "1",
-      "name": "Mormonism"
-    },
-    {
-      "id": "2",
-      "name": "Christianity"
-    },
-    {
-      "id": "3",
-      "name": "Catholicism"
-    },
-    {
-      "id": "4",
-      "name": "Judaism"
-    },
-    {
-      "id": "5",
-      "name": "Islam"
-    },
-    {
-      "id": "6",
-      "name": "Buddhism"
-    },
-    {
-      "id": "8",
-      "name": "Others"
-    }
-  ]);
+  const [casteList, setCasteList] = useState();
+  const [religionList, setReligionList] = useState([]);
   const [selectedItems, setSelectedItems] = useState([]);
 
   const handleSelectItem = (id) => {
@@ -113,9 +48,43 @@ export const SearchPage = () => {
     navigation.navigate('SearchResultPage');
   }
 
+
+  useEffect(() => {
+    gotramListing();
+    religionListing();
+  },[])
+
+  const gotramListing = () => {
+    mainApi.gothramListing()
+    .then((res) => {
+      setCasteList(res?.data)
+    })
+    .catch((err) => {
+      console.log(err);
+    })
+  }
+
+  const religionListing = () => {
+    mainApi.religionListing()
+    .then((res) => {
+      setReligionList(res?.data)
+    })
+    .catch((err) => {
+      console.log(err);
+    })
+  }
+
+  const HandleDashboard = () => {
+    navigation.navigate('Dashboard')
+  }
+
   return (
     <View style={styles.container}>
-      <Header title={'Search'} isBorderLine />
+      <Header 
+      title={'Search'} 
+      isBorderLine
+      onPress={HandleDashboard}
+       />
       <Search />
       <View style={styles?.mainSecondDiv}>
         <View style={styles.cardMainDiv}>
@@ -186,13 +155,13 @@ export const SearchPage = () => {
                 return (
                   <Text
                     onPress={() => {
-                      setSelectedCaste(item?.name);
+                      setSelectedCaste(item?.gothram_name);
                       setShowCastDropdown(false)
                     }}
                     style={{
                       color: color.textBlackColor,
                       padding: 10
-                    }}>{item?.name}</Text>
+                    }}>{item?.gothram_name}</Text>
                 )
               }}
             />
@@ -243,19 +212,21 @@ export const SearchPage = () => {
                   return (
                     <Text
                       onPress={() => {
-                        setSelectedReligion(item?.name);
+                        setSelectedReligion(item?.religion_name);
                         setShowReligionDropdown(false)
                       }}
                       style={{
                         color: color.textBlackColor,
                         padding: 10
-                      }}>{item?.name}</Text>
+                      }}>{item?.religion_name}</Text>
                   )
                 }}
               />
             </View>
           ) : null}
         </View>
+
+        
 
 
 

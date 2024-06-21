@@ -1,29 +1,87 @@
-import { StyleSheet, Text, View } from 'react-native';
-import React from 'react';
+import { StyleSheet, Image, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
-import { Header, NormalButton, RNButton } from '../../../components';
+import { Header, NormalButton, RNButton, RNText } from '../../../components';
 import { LikeSomeoneCard } from '../components';
 import { FlatList } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
+import mainApi from '../../../utils/MainApi';
+import { TouchableOpacity } from 'react-native';
+import TwoHeart from '../../../assets/images/two_heart.png';
+
 
 export const YouLikeSomeonePage = () => {
   const navigation = useNavigation();
+  const [youLikeSomeone, setYouLikeSomeone] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+
+  const handleLoadMore = () => {
+    const nextPage = currentPage + 1;
+    setCurrentPage(nextPage);
+    YouLikeSomeOne(nextPage);
+  };
+
+  useEffect(() => {
+    YouLikeSomeOne(1);
+  }, [])
+
+  const renderLoadMoreButton = () => {
+    return (
+      <TouchableOpacity
+        onPress={handleLoadMore}
+        style={{ alignItems: 'center' }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            borderWidth: 2,
+            paddingHorizontal: 8,
+            paddingVertical: 2,
+            borderRadius: 2,
+            borderColor: color.dotColor,
+          }}>
+          <RNText style={{ color: color.dotColor, marginRight: 10 }}>
+            View More
+          </RNText>
+          <Image source={TwoHeart} />
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  const YouLikeSomeOne = (page) => {
+    mainApi.youLikeSomeone({
+      page: page
+    })
+      .then((res) => {
+        if (res?.status) {
+          if (page === 1) {
+            setYouLikeSomeone(res?.data);
+          } else {
+            setYouLikeSomeone((prevStories) => [...prevStories, ...res?.data]);
+          }
+        }
+      })
+      .catch((err) => {
+        console.log(err, "<== errr");
+      })
+  }
 
 
-  const handleShowDetails = () => {
-    navigation.navigate('ProfileDetailsPage');
+  const handleShowDetails = (id) => {
+    navigation.navigate('ProfileDetailsPage', { profileId: id });
   }
   return (
     <View style={styles.container}>
-    <Header title={'You Like Someone'} isBorderLine />
+      <Header title={'You Like Someone'} isBorderLine />
       <FlatList
-      data={[1,2,3,4,5]}
-        renderItem={() => {
+        data={youLikeSomeone}
+        renderItem={({ item }) => {
           return (
             <View style={{
-              marginBottom:10
+              marginBottom: 10
             }}>
-              <LikeSomeoneCard />
+              <LikeSomeoneCard data={item} />
               <View
                 style={{
                   flexDirection: 'row',
@@ -31,7 +89,9 @@ export const YouLikeSomeonePage = () => {
                   marginVertical: 10,
                 }}>
                 <View style={{ flex: 1 }}>
-                  <NormalButton onPress={handleShowDetails}>Full Details</NormalButton>
+                  <NormalButton onPress={() => {
+                    handleShowDetails(item?.profile_id)
+                  }}>Full Details</NormalButton>
                 </View>
                 <View style={{ flex: 1 }}>
                   <RNButton>Send Response</RNButton>
@@ -40,6 +100,7 @@ export const YouLikeSomeonePage = () => {
             </View>
           )
         }}
+        ListFooterComponent={renderLoadMoreButton}
       />
     </View>
   );

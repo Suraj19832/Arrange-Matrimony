@@ -70,12 +70,12 @@ export async function sendGetRequest(url, params = {}) {
 
 export async function sendAuthorizeGetRequest(url, params = {}) {
     const token = await readData("token");
-    // console.log(token, "==token");
 
     if (Object.keys(params).length != 0) {
         let queryString = new URLSearchParams(params);
         url += "?" + queryString.toString();
     }
+
     let response = await fetch(url, {
         method: "GET",
         cache: "no-cache",
@@ -83,7 +83,7 @@ export async function sendAuthorizeGetRequest(url, params = {}) {
             Authorization: `Bearer ${token}`,
         },
     });
-
+    console.log(url, "==url");
     let data = await response.json();
 
     if (!response.ok) {
@@ -174,6 +174,7 @@ export async function sendPostURLencoded(url, obj) {
 }
 
 export async function sendAuthPostFormData(url, obj) {
+    console.log(url,obj,"<//////////");
     const token = await readData("token");
     let response = await fetch(url, {
         method: "POST",
