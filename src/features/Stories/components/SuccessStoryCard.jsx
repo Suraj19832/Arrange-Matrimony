@@ -23,7 +23,7 @@ export const SuccessStoryCard = ({index, dataLength, data}) => {
           left: -100,
           right: 0,
           zIndex: 1,
-          top: -6,
+          top: -2,
         }}
       />
       <LinearGradient
@@ -34,7 +34,7 @@ export const SuccessStoryCard = ({index, dataLength, data}) => {
         <View style={styles.innerContainer}>
           <Image
             //   height={200}
-            resizeMode="contain"
+            resizeMode="cover"
             style={{
               aspectRatio: 16 / 9,
               borderTopLeftRadius: 10,

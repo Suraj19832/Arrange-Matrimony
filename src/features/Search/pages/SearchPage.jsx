@@ -235,6 +235,7 @@ export const SearchPage = () => {
 
           <FlatList
             data={professions}
+            horizontal
             renderItem={({ item }) => {
               const isSelected = selectedItems.includes(item.id);
               return (
@@ -253,8 +254,11 @@ export const SearchPage = () => {
           />
         </View>
 
-        <View>
-          <RNButton onPress={handleSearch}>Send Response</RNButton>
+        <View style={{
+          width:"40%",
+          marginLeft:"30%"
+        }}>
+          <RNButton onPress={handleSearch}>Search</RNButton>
         </View>
 
       </View>
@@ -338,7 +342,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 15,
     paddingVertical: 10,
     borderRadius: 10,
-    fontSize: 16
+    fontSize: 16,
+    marginRight:20
   },
   activeTagText: {
     backgroundColor: color.dotColor,

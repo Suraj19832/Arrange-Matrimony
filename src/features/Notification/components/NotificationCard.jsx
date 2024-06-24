@@ -43,7 +43,7 @@ const styles = StyleSheet.create({
     backgroundColor: color.lightPink,
     borderRadius: 20,
     paddingVertical: 10,
-    marginVertical: 10,
+    marginVertical: 5,
     marginHorizontal: 10,
   },
   innerContainer: {

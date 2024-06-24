@@ -39,7 +39,8 @@ export const Dashboard = () => {
     mainApi.profileSuggestion()
     .then((res) => {
       if (res?.status) {
-        setProfileSuggestionData(res?.data);
+        setProfileSuggestionData(res?.data?.item);
+        console.log(res?.data?.item.length,"<================LENGTH");
       }
     })
     .catch((err) => {
@@ -80,7 +81,7 @@ export const Dashboard = () => {
         renderItem={item => (
           <View>
             <RecentProfile data={profileRecentData} />
-            <ProfileSuggestion data={profileSuggestionData} />
+            <ProfileSuggestion suggestionData={profileSuggestionData} />
             <PromotionVideo />
             {/* <RecentVisitors /> */}
           </View>

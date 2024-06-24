@@ -73,7 +73,7 @@ export const YouLikeSomeonePage = () => {
   }
   return (
     <View style={styles.container}>
-      <Header title={'You Like Someone'} isBorderLine />
+      <Header title={'You Like Someone'} isBorderLine rightIcon/>
       <FlatList
         data={youLikeSomeone}
         renderItem={({ item }) => {

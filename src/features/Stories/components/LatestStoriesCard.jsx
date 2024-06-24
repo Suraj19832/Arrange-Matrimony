@@ -4,6 +4,7 @@ import {RNText} from '../../../components';
 import {color, fontFamilyDamion, fontFamilyRob} from '../../../theme';
 import {Image} from '@rneui/themed';
 import LinearGradient from 'react-native-linear-gradient';
+import { FirstLetterUppercase } from '../../../utils/utils';
 
 export const LatestStoriesCard = ({index,data}) => {
   return (
@@ -24,13 +25,13 @@ export const LatestStoriesCard = ({index,data}) => {
           colors={['#D3215B', '#F25888']}>
           <View>
             <RNText size={18} style={styles.textStyle}>
-            {data?.bride_first_name} {data?.bride_middle_name} {data?.bride_first_name}
+            {FirstLetterUppercase(data?.bride_first_name)} {FirstLetterUppercase(data?.bride_middle_name)} {FirstLetterUppercase(data?.bride_first_name)}
             </RNText>
             <RNText style={[styles.textStyle, {color: color.yellow}]}>
               Weds
             </RNText>
             <RNText size={18} style={styles.textStyle}>
-            {data?.groom_first_name} {data?.groom_middle_name} {data?.groom_last_name}
+            {FirstLetterUppercase(data?.groom_first_name)} {FirstLetterUppercase(data?.groom_middle_name)} {FirstLetterUppercase(data?.groom_last_name)}
             </RNText>
           </View>
         </LinearGradient>

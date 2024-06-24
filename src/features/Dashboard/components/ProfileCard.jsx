@@ -18,14 +18,14 @@ export const ProfileCard = ({ data }) => {
         }}
       //   colors={[color.dotColor, color.dotColor2]}
       >
-        <View style={{ padding: 8, backgroundColor: color.bgColor }}>
+        <View style={{ padding: 8, backgroundColor: color.bgColor, borderTopRightRadius: 10, borderTopLeftRadius: 10 }}>
           <Image
             source={{
               uri: data?.picture1,
             }}
             style={{
               height: 160,
-              objectFit:"contain",
+              objectFit: "contain",
               aspectRatio: 12 / 9,
               borderTopRightRadius: 10,
               borderTopLeftRadius: 10,
@@ -56,7 +56,6 @@ export const ProfileCard = ({ data }) => {
             textAlign: 'center',
             paddingHorizontal: 10,
             backgroundColor: color.bgColor,
-
             flex: 1,
           }}>
           {data?.age} Years,{data?.city_name},{data?.state_name}
@@ -64,7 +63,12 @@ export const ProfileCard = ({ data }) => {
         <RNText
           size={10}
           fontWeight={500}
-          style={{ textAlign: 'center', backgroundColor: color.bgColor }}>
+          style={{
+            textAlign: 'center',
+            backgroundColor: color.bgColor,
+            borderBottomRightRadius: 10,
+            borderBottomLeftRadius: 10,
+          }}>
           {data?.religion_name},{data?.mother_tongue}
         </RNText>
       </LinearGradient>

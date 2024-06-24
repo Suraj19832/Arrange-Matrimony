@@ -5,7 +5,7 @@ import { color, fontFamilyRob } from '../../../theme';
 import { ProfileCard } from './ProfileCard';
 import { cardStyles } from '../utils/cardStyle';
 
-export const ProfileSuggestion = ({ data }) => {
+export const ProfileSuggestion = ({ suggestionData }) => {
   return (
     <View>
       <View style={[cardStyles.container, { marginTop: 14 }]}>
@@ -27,7 +27,7 @@ export const ProfileSuggestion = ({ data }) => {
         horizontal={true}
         showsHorizontalScrollIndicator={false}
         keyExtractor={keyRecent => keyRecent}
-        data={data}
+        data={suggestionData}
         renderItem={({ item }) => {
           return (
             <View>

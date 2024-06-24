@@ -52,7 +52,6 @@ export const ShortListPage = () => {
       page: page
     })
       .then((res) => {
-        console.log(res,"<------short liating")
         if (res?.status) {
           if (page == 1) {
             setShortList(res?.data);

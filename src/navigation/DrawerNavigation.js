@@ -125,7 +125,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     justifyContent: 'space-between',
     marginHorizontal: 10,
-    paddingVertical: 4,
+    paddingVertical: 10,
     alignItems: 'center',
   },
   iconContainer: {

@@ -83,7 +83,7 @@ export const OtpVerify = ({ route }) => {
             fontWeight={700}
             size={14}
             style={{marginVertical: 20, color: color.dotColor}}>
-            Resend Otp
+            Resend OTP
           </RNText>
           <View style={{marginBottom: 10}}>
             <RNButton
