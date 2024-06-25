@@ -1,12 +1,15 @@
 import { useNavigation } from '@react-navigation/native';
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import mainApi from '../../../../utils/MainApi';
 import { writeData } from '../../../../utils/utils';
+import { AppContext } from '../../../../config/AppContext';
 
 const useLoginWithPass = () => {
   const navigation = useNavigation();
   const [mobileNumber, setMobileNumber] = useState(null);
   const [password, setPassword] = useState(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const { setIsLoggedIn } = useContext(AppContext);
 
   const handleMobileInput = e => {
     setMobileNumber(e);
@@ -19,17 +22,33 @@ const useLoginWithPass = () => {
       mobile: mobileNumber,
       password: password
     }
+    setIsLoading(true);
     mainApi.login(obj)
       .then((res) => {
         if (res?.status) {
-          writeData("token", res?.data?.access_token)
-          navigation.navigate('BottomNavigation');
+          setIsLoading(false);
+          writeData("token", res?.data?.access_token);
+          setIsLoggedIn(true)
+          // navigation.navigate('BottomNavigation');
+        }
+        else {
+          if(res?.errors?.mobile){
+            alert(res?.errors?.mobile);
+          }
+          else if(res?.errors?.password){
+            alert(res?.errors?.password)
+          }
+          else{
+            alert("Something went wrong")
+          }
+          setIsLoading(false);
         }
       })
       .catch((err) => {
         console.log(err, "<--err")
+        alert(err?.errors);
+        setIsLoading(false);
       })
-    navigation.navigate('BottomNavigation');
   };
   const handleLoginViaMobile = () => {
     navigation.navigate('LoginWithOtp');
@@ -41,6 +60,7 @@ const useLoginWithPass = () => {
   return {
     mobileNumber,
     password,
+    isLoading,
     handleMobileInput,
     handleSignIn,
     handlePasswordInput,

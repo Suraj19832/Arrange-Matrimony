@@ -5,15 +5,17 @@ import {
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field';
 import auth from "@react-native-firebase/auth";
+import mainApi from '../../../../utils/MainApi';
 
 
 const useLoginWithOtp = () => {
   const navigation = useNavigation();
   const [mobileNumber, setMobileNumber] = useState("");
   const [validationError, setValidationError] = useState({});
+  const [isLoading, setIsLoading] = useState(false);
+  const errors = {};
 
   function validateData() {
-    const errors = {};
     if (mobileNumber == null) {
       errors.mobileNumber = "Mobile number is required";
     }
@@ -36,22 +38,42 @@ const useLoginWithOtp = () => {
 
     return true;
   }
-  
+
   const handleSignIn = () => {
     if (validateData() === false) {
       return;
     }
     else {
-      auth()
-        .signInWithPhoneNumber(`+91 ${mobileNumber}`)
-        .then((id) => {
-          if (id) {
-            navigation.navigate('OtpVerify', { verificationId: id });
+      setIsLoading(true);
+      mainApi.verifyLogin({
+        mobile: mobileNumber
+      })
+        .then((res) => {
+          setIsLoading(false);
+          console.log(res, "<===========");
+          if (res?.status) {
+            console.log(res, "<========ifffffffffff===");
+            auth()
+              .signInWithPhoneNumber(`+91 ${mobileNumber}`)
+              .then((id) => {
+                if (id) {
+                  setIsLoading(false);
+                  navigation.navigate('OtpVerify', { verificationId: id, login: true,mobile: mobileNumber });
+                }
+              })
+              .catch((error) => {
+                setIsLoading(false);
+                console.log(error, "<><><><>err")
+              });
+          }
+          else {
+            alert(res?.errors?.mobile);
           }
         })
-        .catch((error) => {
-          console.log(error, "<><><><>err")
-        });
+        .catch((err) => {
+          console.log(err);
+          setIsLoading(false);
+        })
     }
   };
   const handleNavigateToRegister = () => {
@@ -65,7 +87,8 @@ const useLoginWithOtp = () => {
     handleSignIn,
     handleMobileNumber,
     handleNavigateToRegister,
-    validationError
+    validationError,
+    isLoading
   };
 };
 export default useLoginWithOtp;

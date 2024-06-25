@@ -1,4 +1,4 @@
-import {Platform, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {ActivityIndicator, Platform, ScrollView, StyleSheet, Text, View} from 'react-native';
 import React from 'react';
 import OtpVerifyImage from '../../../../assets/images/otp_verify.png';
 import {Image} from '@rneui/themed';
@@ -8,6 +8,7 @@ import useLoginWithOtpVerify from '../hooks/useLoginWithOtpVerify';
 import {CodeField, Cursor} from 'react-native-confirmation-code-field';
 export const OtpVerify = ({ route }) => {
   const data = route.params;
+  console.log(data,"<===================DATAAAAAAAAAAAAAAA");
   const {
     codeFieldRef,
     CELL_COUNT,
@@ -16,6 +17,7 @@ export const OtpVerify = ({ route }) => {
     handleVerifyOtp,
     getCellOnLayoutHandler,
     props,
+    isLoading,
   } = useLoginWithOtpVerify(data);
 
   return (
@@ -48,7 +50,7 @@ export const OtpVerify = ({ route }) => {
                 textAlign: 'center',
                 // paddingTop: 10,
               }}>
-              Mobile +91 9876543210
+              Mobile +91 {data?.data?.mobile || data?.mobile} 
             </RNText>
           </View>
           <CodeField
@@ -89,7 +91,13 @@ export const OtpVerify = ({ route }) => {
             <RNButton
               disabled={otpValue === '' || otpValue.length < 4}
               onPress={handleVerifyOtp}>
-              Verify
+                 {isLoading == true ? (
+                  <ActivityIndicator size={25} color={color.bgColor} />
+                  // "Loading..."
+                ) : (
+                  "Verify"
+                )}
+              
             </RNButton>
           </View>
         </View>

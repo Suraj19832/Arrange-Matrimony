@@ -1,9 +1,9 @@
-import {Image, ImageBackground, StyleSheet, View} from 'react-native';
-import React, {useEffect, useState} from 'react';
+import { Image, ImageBackground, StyleSheet, View } from 'react-native';
+import React, { useContext, useEffect, useState } from 'react';
 
-import {RNText} from '../../../components';
-import {color, fontFamilyPoppins} from '../../../theme';
-import {Icon} from '@rneui/themed';
+import { RNText } from '../../../components';
+import { color, fontFamilyPoppins } from '../../../theme';
+import { Icon } from '@rneui/themed';
 import {
   DrawerContentScrollView,
   DrawerItem,
@@ -12,8 +12,10 @@ import {
 } from '@react-navigation/drawer';
 import Logo from '../../../assets/icons/logo.png';
 import LogoBg from '../../../assets/images/logo_bg.png';
-import {useNavigation} from '@react-navigation/native';
-import {LogoutModal} from '../components/LogoutModal';
+import { useNavigation } from '@react-navigation/native';
+import { LogoutModal } from '../components/LogoutModal';
+import { clearUserData } from '../../../utils/utils';
+import { AppContext } from '../../../config/AppContext';
 const DrawerItems = [
   {
     id: 1,
@@ -87,13 +89,20 @@ export const DrawerView = props => {
   const navigation = useNavigation();
   const [showLogoutModal, setLogoutModal] = useState(false);
   const [pressed, setPressed] = useState(-1);
+  const { setIsLoggedIn } = useContext(AppContext);
+
+
   const handlePressNo = () => {
     setLogoutModal(false);
     setPressed(0);
   };
   const handleLogout = () => {
     setLogoutModal(false);
-    navigation.navigate('AppIntroSlider');
+    clearUserData("token");
+    clearUserData("marital_status");
+    clearUserData("gender");
+    setIsLoggedIn(false);
+    // navigation.navigate('AppIntroSlider');
     setPressed(1);
   };
   useEffect(() => {
@@ -105,7 +114,7 @@ export const DrawerView = props => {
     <DrawerContentScrollView
       {...props}
       showsVerticalScrollIndicator={false}
-      contentContainerStyle={{paddingBottom: 100}}>
+      contentContainerStyle={{ paddingBottom: 100 }}>
       <View
         style={{
           backgroundColor: color.iconBG,
@@ -114,7 +123,7 @@ export const DrawerView = props => {
           borderTopRightRadius: 20,
         }}
         tintColor={color.iconBG}
-        // source={LogoBg}
+      // source={LogoBg}
       >
         <Image source={Logo} />
       </View>
@@ -135,7 +144,7 @@ export const DrawerView = props => {
             label={item.title}
             labelStyle={[
               styles.labelStyle,
-              {color: focused ? color.yellow : color.bgColor},
+              { color: focused ? color.yellow : color.bgColor },
             ]}
             style={styles.borderWidth}
             icon={() => (

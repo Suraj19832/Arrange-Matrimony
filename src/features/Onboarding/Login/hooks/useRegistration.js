@@ -13,6 +13,8 @@ const useRegistration = () => {
   const [isShowPassword, setIsShowPassword] = useState(false);
   const [validationError, setValidationError] = useState({});
   const [isDisabledButton, setIsDisabledButton] = useState(true); // TODO - handle proper validation
+  const [isLoading, setIsLoading] = useState(false);
+
   const handleFirstName = e => {
     setFirstName(e);
     setIsDisabledButton(false);
@@ -112,7 +114,7 @@ const useRegistration = () => {
       setIsDisabledButton(false);
       const martialStatus = await readData("marital_status");
       const gender = await readData("gender");
-
+      setIsLoading(true);
       let obj = {
         marital_status: martialStatus,
         gender: gender,
@@ -127,6 +129,7 @@ const useRegistration = () => {
         .signInWithPhoneNumber(`+91 ${mobile}`)
         .then((id) => {
           if (id) {
+            setIsLoading(false);
             navigation.navigate('OtpVerify', { verificationId: id, data: obj });
           }
         })
@@ -148,6 +151,7 @@ const useRegistration = () => {
     password,
     isShowPassword,
     isDisabledButton,
+    isLoading,
     handleFirstName,
     handleLastName,
     handleEmail,

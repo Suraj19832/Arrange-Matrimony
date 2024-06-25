@@ -5,6 +5,7 @@ import { color, fontFamilyRob } from '../../theme';
 import { useNavigation } from '@react-navigation/native';
 import { RNText } from '../Text/RNText';
 import hrtCart from '../../assets/images/cart_heart.png';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 
 export const Header = ({ onPress, title, isBorderLine = false, rightIcon }) => {
@@ -20,6 +21,7 @@ export const Header = ({ onPress, title, isBorderLine = false, rightIcon }) => {
         rightIcon && {
           flexDirection: "row",
           justifyContent: "space-between",
+          alignItems:"center"
         }
       ]}>
       <View style={style.innerContainer}>
@@ -34,14 +36,20 @@ export const Header = ({ onPress, title, isBorderLine = false, rightIcon }) => {
       </View>
       {rightIcon && (
         <View>
-          <Image
+          <MaterialCommunityIcons
+            name="bookmark-check"
+            size={30}
+            color={color.dotColor}
+            style={{ marginRight: 15 }}
+          />
+          {/* <Image
             source={hrtCart}
             style={{
               width: 30,
               height: 30,
               marginRight: 15
             }}
-          />
+          /> */}
         </View>
       )}
     </View>
@@ -58,7 +66,7 @@ const style = StyleSheet.create({
     alignItems: 'center',
   },
   textStyle: {
-    fontFamily: fontFamilyRob[400],
+    fontFamily: fontFamilyRob[500],
     fontSize: 18,
     color: color.dotColor,
   },

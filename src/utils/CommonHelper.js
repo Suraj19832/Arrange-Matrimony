@@ -147,12 +147,11 @@ export async function sendPostFormData(url, obj) {
 
     let data = await response.json();
 
-    if (!response.ok) {
-        const errorMessage = data.messages.message;
-        const errorDetails = data.messages.errors;
-        throw new ValidationError(errorMessage, errorDetails);
-    }
-
+    // if (!response.ok) {
+    //     const errorMessage = data.status;
+    //     const errorDetails = data.errors;
+    //     throw new ValidationError(errorMessage, errorDetails);
+    // }
     return data;
 }
 

@@ -5,12 +5,13 @@ import {
   useClearByFocusCell,
 } from 'react-native-confirmation-code-field';
 import mainApi from '../../../../utils/MainApi';
+import { writeData } from '../../../../utils/utils';
 
 const useLoginWithOtpVerify = (data) => {
   const CELL_COUNT = 6;
   const navigation = useNavigation();
-
   const [otpValue, setValue] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
   const codeFieldRef = useBlurOnFulfill({ otpValue, cellCount: CELL_COUNT });
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     otpValue,
@@ -25,7 +26,21 @@ const useLoginWithOtpVerify = (data) => {
 
   const handleVerifyOtp = async () => {
     try {
+      setIsLoading(true);
       const credential = await verificationId.confirm(otpValue);
+      if (data?.login) {
+        mainApi.verifyLogin({
+          mobile: data?.mobile
+        })
+          .then((res) => {
+            setIsLoading(false);
+            writeData("token", res?.data?.access_token);
+            navigation.navigate('OtpVerifiedPage');
+          })
+          .catch((err) => {
+            console.log(err);
+          })
+      }
       mainApi.register(data.data)
         .then((res) => {
           if (res?.status) {
@@ -36,7 +51,12 @@ const useLoginWithOtpVerify = (data) => {
             mainApi.login(obj)
               .then((res) => {
                 if (res?.status) {
+                  writeData("token", res?.data?.access_token);
+                  setIsLoading(false);
                   navigation.navigate('OtpVerifiedPage');
+                }
+                else {
+                  setIsLoading(false);
                 }
                 console.log(res, "<=====login response");
               })
@@ -44,17 +64,25 @@ const useLoginWithOtpVerify = (data) => {
                 console.log(err, "<=============ewrror");
               })
           }
+          else {
+            setIsLoading(false);
+            if (res?.errors?.mobile) {
+              alert(res?.errors?.mobile)
+            }
+            else {
+              alert("Something went wrong")
+            }
+            console.log(res?.errors?.mobile, "<============= Response ERROR")
+          }
         })
         .catch((error) => {
-          if (error?.messages?.mobile) {
-            alert("Mobile number already exist")
-          }
-          else {
-            alert(JSON.stringify(error?.messages))
-          }
+          setIsLoading(false);
+          console.log(error?.errors, "<=============ERROR")
         })
     } catch (err) {
       alert(err);
+      console.log(err, "<=============ERR")
+      setIsLoading(false);
     }
   };
   return {
@@ -65,6 +93,7 @@ const useLoginWithOtpVerify = (data) => {
     handleVerifyOtp,
     getCellOnLayoutHandler,
     props,
+    isLoading
   };
 };
 export default useLoginWithOtpVerify;

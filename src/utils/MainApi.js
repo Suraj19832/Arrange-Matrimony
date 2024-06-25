@@ -10,6 +10,10 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}auth/login`;
         return sendPostFormData(url, data);
     },
+    verifyLogin: function (data) {
+        const url = `${appConfig.BASE_URL}auth/verify-login`;
+        return sendPostFormData(url, data);
+    },
     profile: function () {
         const url = `${appConfig.BASE_URL}user/profile`;
         return sendAuthorizeGetRequest(url);

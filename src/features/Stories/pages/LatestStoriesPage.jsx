@@ -52,9 +52,9 @@ export const LatestStoriesPage = () => {
       .then((res) => {
         if (res?.status) {
           if (page === 1) {
-            setLatestStories(res?.data);
+            setLatestStories(res?.data?.item);
           } else {
-            setLatestStories((prevStories) => [...prevStories, ...res?.data]);
+            setLatestStories((prevStories) => [...prevStories, ...res?.data?.item]);
           }
         }
       })

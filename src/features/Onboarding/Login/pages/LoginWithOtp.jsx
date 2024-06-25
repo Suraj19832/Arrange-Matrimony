@@ -1,5 +1,5 @@
 /* eslint-disable react-native/no-inline-styles */
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import React from 'react';
 import { RNButton, RNCard, RNInput, RNText } from '../../../../components';
 import { color, fontFamilyAbel, fontFamilyPoppins } from '../../../../theme';
@@ -16,7 +16,8 @@ export const LoginWithOtp = () => {
     handleNavigateToRegister,
     handleSignIn,
     handleMobileNumber,
-    validationError
+    validationError,
+    isLoading
   } = useLoginWithOtp();
   return (
     <View style={style.container}>
@@ -63,7 +64,14 @@ export const LoginWithOtp = () => {
                 marginLeft: 20,
                 paddingBottom: 20,
               }}>
-              <RNButton onPress={handleSignIn}>Sign In</RNButton>
+              <RNButton onPress={handleSignIn}>
+              {isLoading == true ? (
+                  <ActivityIndicator size={25} color={color.bgColor} />
+                  // "Loading..."
+                ) : (
+                  "Sign In"
+                )}
+                </RNButton>
             </View>
           </RNCard>
         </View>

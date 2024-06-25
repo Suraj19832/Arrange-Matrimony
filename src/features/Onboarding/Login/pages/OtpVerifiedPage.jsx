@@ -1,11 +1,14 @@
 import {StyleSheet, Text, View} from 'react-native';
-import React from 'react';
+import React, { useContext } from 'react';
 import {color, fontFamilyAbel} from '../../../../theme';
 import {RNButton, RNText} from '../../../../components';
 import {useNavigation} from '@react-navigation/native';
+import { AppContext } from '../../../../config/AppContext';
 
 export const OtpVerifiedPage = () => {
   const navigation = useNavigation();
+  const { setIsLoggedIn } = useContext(AppContext);
+
   return (
     <View style={styles.container}>
       <RNText
@@ -25,7 +28,10 @@ export const OtpVerifiedPage = () => {
 
       <RNButton
         mainContainerStyle={{marginTop: 20}}
-        onPress={() => navigation.navigate('BottomNavigation')}>
+        onPress={() => {
+          setIsLoggedIn(true);
+          // navigation.navigate('BottomNavigation')
+        }}>
         Done
       </RNButton>
     </View>

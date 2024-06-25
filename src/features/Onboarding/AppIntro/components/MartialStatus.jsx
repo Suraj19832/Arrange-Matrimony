@@ -36,6 +36,7 @@ export const MartialStatus = ({onPressNext}) => {
                     checked={checkIsSelected(item.status)}
                     onPress={() => handleSelectedStatus(item.status)}
                     checkedColor={color.redColor}
+                    uncheckedColor={color.redColor}
                     containerStyle={{
                       padding: 0,
                       margin: 0,

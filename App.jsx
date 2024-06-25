@@ -5,18 +5,36 @@
  * @format
  */
 
-import React, {useEffect, useState} from 'react';
+import React, { useEffect, useState } from 'react';
 
-import {SafeAreaView, StyleSheet} from 'react-native';
+import { SafeAreaView, StyleSheet } from 'react-native';
 
-import {WithSplashScreen} from './SplashScreen';
-import {color} from './src/theme';
+import { WithSplashScreen } from './SplashScreen';
+import { color } from './src/theme';
 
-import {NavigationContainer} from '@react-navigation/native';
-import {StackNavigation} from './src/navigation/StackNavigation';
+import { NavigationContainer } from '@react-navigation/native';
+import { StackNavigation } from './src/navigation/StackNavigation';
+import { readData } from './src/utils/utils';
+import { AppContextProvider } from './src/config/AppContext';
 
 function App() {
   const [isAppReady, setIsAppReady] = useState(false);
+  const [login, setLogin] = useState("");
+
+  useEffect(() => {
+    readDataAsyc();
+  }, [])
+
+  const readDataAsyc = async () => {
+    let token = await readData("token");
+    console.log(token,"<========Token");
+    if (token) {
+      setLogin(true);
+    }
+    else {
+      setLogin(false);
+    }
+  }
 
   useEffect(() => {
     setIsAppReady(true);
@@ -25,9 +43,11 @@ function App() {
   return (
     <SafeAreaView style={styles.safeArea}>
       <WithSplashScreen isAppReady={isAppReady}>
-        <NavigationContainer>
-          <StackNavigation />
-        </NavigationContainer>
+        <AppContextProvider loggedIn={login}>
+          <NavigationContainer>
+            <StackNavigation />
+          </NavigationContainer>
+        </AppContextProvider>
       </WithSplashScreen>
     </SafeAreaView>
   );

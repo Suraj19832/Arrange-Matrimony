@@ -1,5 +1,5 @@
 import { createStackNavigator } from '@react-navigation/stack';
-import React, { useEffect, useState } from 'react';
+import React, { useContext, useEffect, useState } from 'react';
 import {
   Register,
   AppIntro,
@@ -27,6 +27,7 @@ import { ShortListPage } from '../features/ShortList';
 import { SearchPage } from '../features/Search';
 import { SearchResultPage } from '../features/SearchResult';
 import { readData } from '../utils/utils';
+import { AppContext } from '../config/AppContext';
 
 const Stack = createStackNavigator();
 // export const StackNavigation = () => {
@@ -98,6 +99,7 @@ const MainStack = () => (
 
 export const StackNavigation = () => {
   const [token, setToken] = useState("");
+  const { isLoggedIn } = useContext(AppContext);
   useEffect(() => {
     readDataAsyc();
   }, [])
@@ -110,7 +112,7 @@ export const StackNavigation = () => {
   return (
     <View style={{ flex: 1 }}>
       <StatusBar backgroundColor={color.bgColor} barStyle={'dark-content'} />
-      {token ? <MainStack /> : <LoginStack />}
+      {isLoggedIn ? <MainStack /> : <LoginStack />}
     </View>
   );
 };

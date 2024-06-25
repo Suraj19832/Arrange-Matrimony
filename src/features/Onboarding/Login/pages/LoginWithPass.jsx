@@ -1,4 +1,4 @@
-import {BackHandler, ScrollView, StyleSheet, View} from 'react-native';
+import {ActivityIndicator, BackHandler, ScrollView, StyleSheet, View} from 'react-native';
 import {RNButton, RNCard, RNInput, RNText} from '../../../../components';
 import {
   color,
@@ -21,6 +21,7 @@ export const LoginWithPass = () => {
     handleLoginViaMobile,
     handleSignIn,
     handleNavigateToRegister,
+    isLoading
   } = useLoginWithPass();
 
   return (
@@ -94,7 +95,15 @@ export const LoginWithPass = () => {
                 }}>
                 Login Via Mobile
               </RNText>
-              <RNButton onPress={handleSignIn}>Sign In</RNButton>
+              <RNButton onPress={handleSignIn}>
+              {isLoading == true ? (
+                  <ActivityIndicator size={25} color={color.bgColor} />
+                  // "Loading..."
+                ) : (
+                  "Sign In"
+                )}
+                
+                </RNButton>
             </View>
           </RNCard>
         </View>

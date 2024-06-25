@@ -58,9 +58,9 @@ export const SuccessStoriesPage = () => {
       .then((res) => {
         if (res?.status) {
           if (page === 1) {
-            setSuccesStories(res?.data);
+            setSuccesStories(res?.data?.item);
           } else {
-            setSuccesStories((prevStories) => [...prevStories, ...res?.data]);
+            setSuccesStories((prevStories) => [...prevStories, ...res?.data?.item]);
           }
         }
       })

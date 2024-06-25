@@ -56,9 +56,9 @@ export const YouLikeSomeonePage = () => {
       .then((res) => {
         if (res?.status) {
           if (page === 1) {
-            setYouLikeSomeone(res?.data);
+            setYouLikeSomeone(res?.data?.item);
           } else {
-            setYouLikeSomeone((prevStories) => [...prevStories, ...res?.data]);
+            setYouLikeSomeone((prevStories) => [...prevStories, ...res?.data?.item]);
           }
         }
       })

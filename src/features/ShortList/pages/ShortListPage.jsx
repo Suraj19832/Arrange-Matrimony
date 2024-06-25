@@ -54,9 +54,9 @@ export const ShortListPage = () => {
       .then((res) => {
         if (res?.status) {
           if (page == 1) {
-            setShortList(res?.data);
+            setShortList(res?.data?.item);
           } else {
-            setShortList((prevStories) => [...prevStories, ...res?.data]);
+            setShortList((prevStories) => [...prevStories, ...res?.data?.item]);
           }
         }
       })
