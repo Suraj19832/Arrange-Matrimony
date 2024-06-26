@@ -24,5 +24,7 @@ const style = StyleSheet.create({
     shadowOffset: {width: 0, height: 2},
     shadowOpacity: 1,
     shadowRadius: 4,
+    width:"92%",
+    marginLeft:"4%"
   },
 });

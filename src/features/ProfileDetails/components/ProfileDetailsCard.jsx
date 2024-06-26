@@ -8,12 +8,20 @@ import Logo from '../../../assets/icons/logo.png';
 import moment from 'moment';
 import * as Progress from 'react-native-progress';
 import mainApi from '../../../utils/MainApi';
+import Ionicons from 'react-native-vector-icons/Ionicons';
 
 export const ProfileDetailsCard = ({ profileId }) => {
   const [profileDetails, setProfileDetails] = useState([]);
+  const [shortList, setShortList] = useState(false);
+  const [like ,setLike] = useState(false);
+
+
   useEffect(() => {
     ProfileDetails();
   }, [])
+  const HandleToggleLike = () => {
+    setLike(!like)
+  }
 
   const ProfileDetails = () => {
     mainApi.singleProfileDetails({
@@ -22,7 +30,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
       .then((res) => {
         if (res?.status) {
           setProfileDetails(res?.data);
-          console.log(res,"<========");
+          console.log(res, "<========");
         }
       })
       .catch((err) => {
@@ -42,7 +50,14 @@ export const ProfileDetailsCard = ({ profileId }) => {
         />
 
         <Image source={Logo} style={styles.logoStyle} />
-
+        <View style={styles.likeView}>
+          <Ionicons
+            onPress={HandleToggleLike}
+            name={like ? "heart-sharp" : "heart-outline"}
+            size={25}
+            color={color.dotColor}
+          />
+        </View>
         <View style={styles.innerContainer}>
           <View style={{
             alignSelf: "flex-end"
@@ -72,7 +87,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
       <View>
         <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10, marginTop: 10 }}>
           <RNText size={18} fontWeight={600}>
-          {profileDetails?.first_name} {profileDetails?.middle_name} {profileDetails?.last_name}
+            {profileDetails?.first_name} {profileDetails?.middle_name} {profileDetails?.last_name}
           </RNText>
           <Icon
             type="material-community"
@@ -84,7 +99,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
         <RNText style={{
           marginBottom: 10
         }} size={14} fontWeight={600}>
-          {profileDetails?.business_type} {profileDetails?.service_department} {profileDetails?.servicetype} 
+          {profileDetails?.business_type} {profileDetails?.service_department} {profileDetails?.servicetype}
         </RNText>
         <RNText size={13} fontWeight={600}>
           Location : {profileDetails?.city_name}, {profileDetails?.state_name}
@@ -99,7 +114,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
           <RNText style={[styles.textStyle, {
             textAlign: "left"
           }]} size={12} fontWeight={700}>
-            {profileDetails?.age}
+            {profileDetails?.age} Years
           </RNText>
         </View>
 
@@ -110,7 +125,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
           <RNText style={[styles.textStyle, {
             textAlign: "center"
           }]} size={12} fontWeight={700}>
-           {profileDetails?.height}
+            {profileDetails?.height} ft
           </RNText>
         </View>
 
@@ -121,13 +136,17 @@ export const ProfileDetailsCard = ({ profileId }) => {
           <RNText style={[styles.textStyle, {
             textAlign: "right"
           }]} size={12} fontWeight={700}>
-           {profileDetails?.monthly_income}
+            {profileDetails?.monthly_income}
           </RNText>
         </View>
       </View>
 
       <View style={{ flex: 1 }}>
-        <RNButton>Send Response</RNButton>
+        <RNButton
+          onPress={() => {
+            setShortList(!shortList)
+          }}
+        >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
       </View>
 
     </View>
@@ -156,11 +175,23 @@ const styles = StyleSheet.create({
   },
   logoStyle: {
     position: 'absolute',
-    right: 4,
+    left: 10,
     top: 10,
     height: 60,
     width: 60,
     opacity: 0.5,
+  },
+  likeView: {
+    position: 'absolute',
+    right: 10,
+    top: 10,
+    height: 40,
+    width: 40,
+    borderRadius: 20,
+    backgroundColor: color.bgColor,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center"
   },
   mainYellowDiv: {
     backgroundColor: color?.yellow70,

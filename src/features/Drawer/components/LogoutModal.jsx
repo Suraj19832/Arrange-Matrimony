@@ -1,9 +1,9 @@
-import React, {useState} from 'react';
-import {Modal, Text, TouchableHighlight, View, StyleSheet} from 'react-native';
-import {RNButton, RNText} from '../../../components';
-import {color} from '../../../theme';
+import React, { useState } from 'react';
+import { Modal, Text, TouchableHighlight, View, StyleSheet } from 'react-native';
+import { RNButton, RNText } from '../../../components';
+import { color } from '../../../theme';
 
-export const LogoutModal = ({visible, onClose, onLogout}) => {
+export const LogoutModal = ({ visible, onClose, onLogout }) => {
   const [isPressedYes, setIsPressedYes] = useState(false);
   const [isPressedNo, setIsPressedNo] = useState(false);
 
@@ -33,13 +33,17 @@ export const LogoutModal = ({visible, onClose, onLogout}) => {
       <View style={styles.centeredView}>
         <View style={styles.modalView}>
           <RNText fontWeight={500} style={styles.modalText}>
-            Are You Sure You Want to Log Out?
+            Are You Sure You Want to
           </RNText>
+          <RNText fontWeight={500} style={[styles.modalText, { marginBottom: 10 }]}>
+            Log Out?
+          </RNText>
+
           <View style={styles.buttonContainer}>
-            <View style={{marginLeft: 12}} />
+            <View style={{ marginLeft: 12 }} />
             <TouchableHighlight
               underlayColor={color.dotColor}
-              style={{...styles.button}}
+              style={{ ...styles.button }}
               onShowUnderlay={handleShowUnderlayYes}
               onHideUnderlay={handleHideUnderlayYes}
               onPress={() => {
@@ -59,7 +63,7 @@ export const LogoutModal = ({visible, onClose, onLogout}) => {
             </TouchableHighlight>
             <TouchableHighlight
               underlayColor={color.dotColor}
-              style={{...styles.button}}
+              style={{ ...styles.button }}
               onShowUnderlay={handleShowUnderlayNo}
               onHideUnderlay={handleHideUnderlayNo}
               onPress={() => {
@@ -70,7 +74,7 @@ export const LogoutModal = ({visible, onClose, onLogout}) => {
                 fontWeight={500}
                 style={[
                   styles.textStyle,
-                  {color: isPressedNo ? color.bgColor : color.dotColor},
+                  { color: isPressedNo ? color.bgColor : color.dotColor },
                 ]}>
                 No
               </RNText>
@@ -125,7 +129,7 @@ const styles = StyleSheet.create({
     color: color.dotColor,
   },
   modalText: {
-    marginBottom: 15,
+    marginBottom: 2,
     textAlign: 'center',
   },
 });

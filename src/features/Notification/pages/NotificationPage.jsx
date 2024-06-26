@@ -4,6 +4,7 @@ import {color} from '../../../theme';
 import MarriageBro from '../../../assets/images/marriage_bg.png';
 import {Header, RNText} from '../../../components';
 import {NotificationCard} from '../components';
+import moment from 'moment';
 
 const getHeaderTitle = date => {
   const today = new Date().toDateString();
@@ -72,7 +73,8 @@ export const NotificationPage = ({}) => {
         renderItem={({item}) => (
           <View>
             <RNText fontWeight={600} size={13} style={{paddingLeft: 10}}>
-              {item.title}
+              {/* {item.title} */}
+              {moment(new Date()).format('MMMM D, YYYY')}
             </RNText>
             <FlatList
               data={item.data}

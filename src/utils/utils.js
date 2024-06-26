@@ -31,3 +31,7 @@ export const FirstLetterUppercase = (str) => {
         return index == 0 ? word.toUpperCase() : word.toLowerCase();
     }).replace(/\s+/g, '');
 }
+
+export const convertToUppercase = (str) => {
+    return str.split(' ').map(word => word.toUpperCase()).join(' ');
+  };

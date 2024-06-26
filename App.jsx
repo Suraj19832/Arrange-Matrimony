@@ -27,7 +27,6 @@ function App() {
 
   const readDataAsyc = async () => {
     let token = await readData("token");
-    console.log(token,"<========Token");
     if (token) {
       setLogin(true);
     }

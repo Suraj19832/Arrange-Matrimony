@@ -9,7 +9,6 @@ export const AppContextProvider = ({ children, loggedIn }) => {
 
     useEffect(() => {
         setIsLoggedIn(loggedIn);
-        console.log(loggedIn,"<===================LOFFFFFFFFFFF")
     }, [loggedIn]);
 
     return (

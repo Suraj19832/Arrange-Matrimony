@@ -20,10 +20,10 @@ export const SuccessStoryCard = ({index, dataLength, data}) => {
           height: 40,
           position: 'absolute',
           //   right: '60%',
-          left: -100,
+          left: -90,
           right: 0,
           zIndex: 1,
-          top: -2,
+          top: 0,
         }}
       />
       <LinearGradient
@@ -70,7 +70,8 @@ const styles = StyleSheet.create({
   },
   innerContainer: {
     backgroundColor: color.bgColor,
-    padding: 8,
+    padding: 5,
+    borderRadius:10
   },
   textStyle: {
     color: color.textColorStory,

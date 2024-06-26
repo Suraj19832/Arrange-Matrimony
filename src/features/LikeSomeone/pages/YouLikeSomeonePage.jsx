@@ -2,12 +2,12 @@ import { StyleSheet, Image, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
 import { Header, NormalButton, RNButton, RNText } from '../../../components';
-import { LikeSomeoneCard } from '../components';
 import { FlatList } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import mainApi from '../../../utils/MainApi';
 import { TouchableOpacity } from 'react-native';
 import TwoHeart from '../../../assets/images/two_heart.png';
+import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
 
 
 export const YouLikeSomeonePage = () => {
@@ -81,7 +81,7 @@ export const YouLikeSomeonePage = () => {
             <View style={{
               marginBottom: 10
             }}>
-              <LikeSomeoneCard data={item} />
+              <ProfileCard DataList={item} />
               <View
                 style={{
                   flexDirection: 'row',

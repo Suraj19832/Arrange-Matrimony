@@ -6,6 +6,7 @@ import { color, fontFamilyAbel } from '../../../theme';
 import { Icon } from '@rneui/themed';
 import WeddingPlan from '../../../assets/images/indian_wedding_amico1.png';
 import HeartShape from '../../../assets/images/heart_shape.png';
+import { convertToUppercase } from '../../../utils/utils';
 
 export const PlanCard = ({ data }) => {
   return (
@@ -26,7 +27,7 @@ export const PlanCard = ({ data }) => {
               paddingVertical: 10,
               textAlign: 'center',
             }}>
-            {data?.plan_name}
+            {convertToUppercase(data?.plan_name)}
           </RNText>
           <View
             style={{
@@ -48,7 +49,7 @@ export const PlanCard = ({ data }) => {
                 Rs.
               </RNText>
               <RNText
-                size={18}
+                size={25}
                 fontWeight={600}
                 style={{ color: color.dotColor }}>
                 {data?.amount}/-
@@ -143,7 +144,7 @@ const styles = StyleSheet.create({
     paddingBottom: 8,
     alignItems: 'center',
     marginVertical: 10,
-    borderBottomWidth: 0.5,
-    borderBottomColor: color.redColor,
+    borderBottomWidth: 0.7,
+    borderBottomColor: color.lightPink,
   },
 });

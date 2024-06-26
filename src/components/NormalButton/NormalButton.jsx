@@ -42,6 +42,7 @@ const style = StyleSheet.create({
   },
   buttonContainer: {
     backgroundColor: color.bgColor,
+    borderRadius:2
   },
   titleStyle: {
     textAlign: 'center',

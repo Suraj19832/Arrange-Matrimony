@@ -1,43 +1,71 @@
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
+import { StyleSheet, Image, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
-import { Header, NormalButton, RNButton } from '../../../components';
-import { SuggestionCard } from '../components';
+import { Header, NormalButton, RNButton, RNText } from '../../../components';
 import { FlatList } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
+import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
+import mainApi from '../../../utils/MainApi';
+import TwoHeart from '../../../assets/images/two_heart.png';
 
 export const SuggestionPage = () => {
   const navigation = useNavigation()
-  const [likeLists, setlikeLists] = useState([
-    {
-      percent: 95,
-      age: 25,
-      occupation: "Software Developer",
-      name: "Sougata Roy",
-      image: "https://st2.depositphotos.com/13166358/42123/i/450/depositphotos_421230578-stock-photo-smiling-young-indian-lady-looking.jpg"
-    },
-    {
-      percent: 85,
-      age: 27,
-      occupation: "Frontend Developer",
-      name: "Sougata Roy",
-      image: "https://images.pexels.com/photos/4307692/pexels-photo-4307692.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
-    },
-    {
-      percent: 95,
-      age: 29,
-      occupation: "Backend Developer",
-      name: "Sougata Roy",
-      image: "https://farm4.staticflickr.com/3224/3081748027_0ee3d59fea_z_d.jpg"
-    },
-    {
-      percent: 95,
-      age: 35,
-      occupation: "Fullstack Developer",
-      name: "Sougata Roy",
-      image: "https://s3-alpha-sig.figma.com/img/99f6/ae53/c4480d7195a70b34741ab27e1b06e267?Expires=1719187200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=ihadxlKOfyjaSdlQhEaOkNeT0trlxZEOyXetk4VCF-P8OqzXLundcofMfSdIvd~6ebin9vFcN7EzwSeVCWGI5JwSJRlqDPbSPMc5tnOecFvwmwcs5WJnEz7oFFJggXjQ5GHRzdy1OO-Ok-jG-FUD0NDUiJ-9Q~1tdwyaHYkUhvhq~AeDjKi2xVSicz8HCcOs1WirkVIlDhYpeaOAUyBy5nk4DS9wGjOsGCY1c46pfleOpAsthoTuCpuoVshkDnRisBNt5HAVgiCq~k-OJcOvH58c7OHMy4nIWRaO015OeS-uKItvPdTwhbrZCP8Aw1ZbuhnfjoWA6WmN038Dfca3yg__"
-    }
-  ]);
+  const [profileSuggestion, setProfileSuggestion] = useState([]);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [shortList, setShortList] = useState(false);
+
+  const handleLoadMore = () => {
+    const nextPage = currentPage + 1;
+    setCurrentPage(nextPage);
+    ProfileSuggestion(nextPage);
+    console.log(nextPage,"<---------")
+  };
+
+  useEffect(() => {
+    ProfileSuggestion(1);
+  }, [])
+
+  const renderLoadMoreButton = () => {
+    return (
+      <TouchableOpacity
+        onPress={handleLoadMore}
+        style={{ alignItems: 'center' }}>
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            borderWidth: 2,
+            paddingHorizontal: 8,
+            paddingVertical: 2,
+            borderRadius: 2,
+            borderColor: color.dotColor,
+          }}>
+          <RNText style={{ color: color.dotColor, marginRight: 10 }}>
+            View More
+          </RNText>
+          <Image source={TwoHeart} />
+        </View>
+      </TouchableOpacity>
+    );
+  };
+
+  const ProfileSuggestion = (page) => {
+    mainApi.profileSuggestion({
+      page: page
+    })
+      .then((res) => {
+        if (res?.status) {
+          if (page == 1) {
+            setProfileSuggestion(res?.data?.item);
+          } else {
+            setProfileSuggestion((prevStories) => [...prevStories, ...res?.data?.item]);
+          }
+        }
+      })
+      .catch((err) => {
+        console.log(err, "<== errr");
+      })
+  }
 
   const handleShowDetails = (id) => {
     navigation.navigate('ProfileDetailsPage', { profileId: id });
@@ -45,37 +73,53 @@ export const SuggestionPage = () => {
 
   return (
     <View style={styles.container}>
-    <Header title={'Suggestion'} isBorderLine />
-      <FlatList
-        data={likeLists}
-        renderItem={({ item }) => {
-          return (
-            <View style={{
-              marginBottom:10
-            }}>
-              <SuggestionCard
-                DataList={item}
-              />
-              <View
-                style={{
-                  flexDirection: 'row',
-                  marginHorizontal: 10,
-                  marginVertical: 10,
-                }}>
-                <View style={{ flex: 1 }}>
-                  <NormalButton onPress={() => {
-                    handleShowDetails(item?.profile_id)
-                  }}>Full Details</NormalButton>
-                </View>
-                <View style={{ flex: 1 }}>
-                  <RNButton>Send Response</RNButton>
-                </View>
+    <Header title={'Suggestion'} isBorderLine rightIcon />
+    <FlatList
+      style={{
+        paddingHorizontal: 5
+      }}
+      data={profileSuggestion}
+      renderItem={({ item }) => {
+        return (
+          <View style={{
+            marginBottom: 10
+          }}>
+            <ProfileCard
+              DataList={item}
+            />
+            <View
+              style={{
+                flexDirection: 'row',
+                marginHorizontal: 10,
+                marginVertical: 10,
+                justifyContent: "space-between"
+              }}>
+              <View style={{
+                // flex: 1 
+                width: "40%"
+              }}>
+                <NormalButton onPress={() => {
+                  handleShowDetails(item?.profile_id)
+                }}>Full Details</NormalButton>
+              </View>
+              <View style={{
+                //  flex: 1
+                width: "60%"
+              }}>
+                <RNButton
+                  onPress={() => {
+                    setShortList(!shortList)
+                  }}
+                >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
               </View>
             </View>
-          )
-        }}
-      />
-    </View>
+          </View>
+        )
+      }}
+      ListFooterComponent={renderLoadMoreButton}
+
+    />
+  </View>
   );
 };
 

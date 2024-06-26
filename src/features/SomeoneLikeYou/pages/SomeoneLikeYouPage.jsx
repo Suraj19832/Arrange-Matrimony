@@ -2,17 +2,18 @@ import { StyleSheet, Image, TouchableOpacity, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
 import { Header, NormalButton, RNButton, RNText } from '../../../components';
-import { SomeoneLikeYouCard } from '../components';
 import { FlatList } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import mainApi from '../../../utils/MainApi';
+import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
 
 
 export const SomeoneLikeYouPage = () => {
   const navigation = useNavigation()
   const [someoneLikeYou, setSomeoneLikeYou] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const [shortList, setShortList] = useState(false);
 
   const handleLoadMore = () => {
     const nextPage = currentPage + 1;
@@ -80,7 +81,7 @@ export const SomeoneLikeYouPage = () => {
             <View style={{
               marginBottom:10
             }}>
-              <SomeoneLikeYouCard
+              <ProfileCard
                 DataList={item}
               />
               <View
@@ -88,14 +89,25 @@ export const SomeoneLikeYouPage = () => {
                   flexDirection: 'row',
                   marginHorizontal: 10,
                   marginVertical: 10,
+                  justifyContent:"space-between"
                 }}>
-                <View style={{ flex: 1 }}>
+                <View style={{ 
+                  // flex: 1 
+                  width:"40%"
+                  }}>
                   <NormalButton onPress={() => {
                     handleShowDetails(item?.profile_id)
                   }}>Full Details</NormalButton>
                 </View>
-                <View style={{ flex: 1 }}>
-                  <RNButton>Send Response</RNButton>
+                <View style={{
+                  //  flex: 1
+                  width:"60%"
+                    }}>
+                  <RNButton
+                  onPress={() => {
+                    setShortList(!shortList)
+                  }}
+                  >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
                 </View>
               </View>
             </View>

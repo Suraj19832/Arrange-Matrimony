@@ -55,6 +55,8 @@ export const MyProfilePage = () => {
             caroselImageStyle={{
               borderRadius: 1000,
               resizeMode: 'cover',
+              height:250,
+              marginTop:20
             }}
             containerStyle={{ aspectRatio: 16 / 12 }}
             images={profileData?.pictures}

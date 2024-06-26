@@ -52,26 +52,26 @@ export const SearchPage = () => {
   useEffect(() => {
     gotramListing();
     religionListing();
-  },[])
+  }, [])
 
   const gotramListing = () => {
     mainApi.gothramListing()
-    .then((res) => {
-      setCasteList(res?.data)
-    })
-    .catch((err) => {
-      console.log(err);
-    })
+      .then((res) => {
+        setCasteList(res?.data)
+      })
+      .catch((err) => {
+        console.log(err);
+      })
   }
 
   const religionListing = () => {
     mainApi.religionListing()
-    .then((res) => {
-      setReligionList(res?.data)
-    })
-    .catch((err) => {
-      console.log(err);
-    })
+      .then((res) => {
+        setReligionList(res?.data)
+      })
+      .catch((err) => {
+        console.log(err);
+      })
   }
 
   const HandleDashboard = () => {
@@ -80,188 +80,190 @@ export const SearchPage = () => {
 
   return (
     <View style={styles.container}>
-      <Header 
-      title={'Search'} 
-      isBorderLine
-      onPress={HandleDashboard}
-       />
-      <Search />
-      <View style={styles?.mainSecondDiv}>
-        <View style={styles.cardMainDiv}>
-          <Text style={styles.textLabel}>Age</Text>
-          <View style={styles.minMaxAge}>
-            <Text style={styles.textDesp}>Min {low} Yrs</Text>
-            <Text style={styles.textDesp}>Max {high} Yrs</Text>
-          </View>
+      <Header
+        title={'Search'}
+        isBorderLine
+        onPress={HandleDashboard}
+      />
+      {/* <Search /> */}
+      <ScrollView>
+        <View style={styles?.mainSecondDiv}>
+          <View style={styles.cardMainDiv}>
+            <Text style={styles.textLabel}>Age</Text>
+            <View style={styles.minMaxAge}>
+              <Text style={styles.textDesp}>Min {low} Yrs</Text>
+              <Text style={styles.textDesp}>Max {high} Yrs</Text>
+            </View>
 
-          <RangeSlider
-            min={0}
-            max={100}
-            step={1}
-            floatingLabel
-            low={low}
-            high={high}
-            renderThumb={renderThumb}
-            renderRail={renderRail}
-            renderRailSelected={renderRailSelected}
-            renderLabel={renderLabel}
-            renderNotch={renderNotch}
-            onValueChanged={(low, high) => {
-              setLow(low);
-              setHigh(high);
-            }}
-          />
-        </View>
-
-        <View style={[styles.cardMainDiv, { marginBottom: 5, marginTop: 20 }]}>
-          <Text style={styles.textLabel}>Caste</Text>
-          <TouchableOpacity style={styles.dropDowmMainDiv}
-            onPress={() => {
-              setShowCastDropdown(!showCastDropdown)
-            }}
-          >
-            <Text style={[styles.textDesp, {
-              marginBottom: 0
-            }]}>{selectedCaste != "" ? selectedCaste : "-- Select --"}</Text>
-            {showCastDropdown ? (
-              <AntDesign
-                name="caretup"
-                size={20}
-                color={color.redColor}
-                style={{ paddingLeft: 10 }}
-              />
-            ) : (
-              <AntDesign
-                name="caretdown"
-                size={20}
-                color={color.redColor}
-                style={{ paddingLeft: 10 }}
-              />
-            )}
-          </TouchableOpacity>
-        </View>
-        {showCastDropdown ? (
-          <View style={{
-            backgroundColor: color.bgColor,
-            shadowColor: color.grey,
-            elevation: 4,
-            borderRadius: 10,
-            padding: 10,
-            height: 200
-          }}>
-            <FlatList
-              data={casteList}
-              renderItem={({ item }) => {
-                return (
-                  <Text
-                    onPress={() => {
-                      setSelectedCaste(item?.gothram_name);
-                      setShowCastDropdown(false)
-                    }}
-                    style={{
-                      color: color.textBlackColor,
-                      padding: 10
-                    }}>{item?.gothram_name}</Text>
-                )
+            <RangeSlider
+              min={0}
+              max={100}
+              step={1}
+              floatingLabel
+              low={low}
+              high={high}
+              renderThumb={renderThumb}
+              renderRail={renderRail}
+              renderRailSelected={renderRailSelected}
+              renderLabel={renderLabel}
+              renderNotch={renderNotch}
+              onValueChanged={(low, high) => {
+                setLow(low);
+                setHigh(high);
               }}
             />
           </View>
-        ) : null}
 
-        <View style={[styles.cardMainDiv, { marginBottom: 5, marginTop: 20 }]}>
-          <Text style={styles.textLabel}>Religion</Text>
-
-          <TouchableOpacity
-            onPress={() => {
-              setShowReligionDropdown(!showReligionDropdown)
-            }}
-            style={styles.dropDowmMainDiv}>
-            <Text style={[styles.textDesp, {
-              marginBottom: 0
-            }]}>{selectedReligion != "" ? selectedReligion : "-- Select --"}</Text>
-            {showReligionDropdown ? (
-              <AntDesign
-                name="caretup"
-                size={20}
-                color={color.redColor}
-                style={{ paddingLeft: 10 }}
-              />
-            ) : (
-              <AntDesign
-                name="caretdown"
-                size={20}
-                color={color.redColor}
-                style={{ paddingLeft: 10 }}
-              />
-            )}
-          </TouchableOpacity>
-          {showReligionDropdown ? (
+          <View style={[styles.cardMainDiv, { marginBottom: 5, marginTop: 20 }]}>
+            <Text style={styles.textLabel}>Caste</Text>
+            <TouchableOpacity style={styles.dropDowmMainDiv}
+              onPress={() => {
+                setShowCastDropdown(!showCastDropdown)
+              }}
+            >
+              <Text style={[styles.textDesp, {
+                marginBottom: 0
+              }]}>{selectedCaste != "" ? selectedCaste : "-- Select --"}</Text>
+              {showCastDropdown ? (
+                <AntDesign
+                  name="caretup"
+                  size={20}
+                  color={color.redColor}
+                  style={{ paddingLeft: 10 }}
+                />
+              ) : (
+                <AntDesign
+                  name="caretdown"
+                  size={20}
+                  color={color.redColor}
+                  style={{ paddingLeft: 10 }}
+                />
+              )}
+            </TouchableOpacity>
+          </View>
+          {showCastDropdown ? (
             <View style={{
               backgroundColor: color.bgColor,
               shadowColor: color.grey,
               elevation: 4,
               borderRadius: 10,
               padding: 10,
+              height: 200
             }}>
               <FlatList
-                style={{
-                  height: 200
-                }}
-                data={religionList}
+                data={casteList}
                 renderItem={({ item }) => {
                   return (
                     <Text
                       onPress={() => {
-                        setSelectedReligion(item?.religion_name);
-                        setShowReligionDropdown(false)
+                        setSelectedCaste(item?.gothram_name);
+                        setShowCastDropdown(false)
                       }}
                       style={{
                         color: color.textBlackColor,
                         padding: 10
-                      }}>{item?.religion_name}</Text>
+                      }}>{item?.gothram_name}</Text>
                   )
                 }}
               />
             </View>
           ) : null}
+
+          <View style={[styles.cardMainDiv, { marginBottom: 5, marginTop: 20 }]}>
+            <Text style={styles.textLabel}>Religion</Text>
+
+            <TouchableOpacity
+              onPress={() => {
+                setShowReligionDropdown(!showReligionDropdown)
+              }}
+              style={styles.dropDowmMainDiv}>
+              <Text style={[styles.textDesp, {
+                marginBottom: 0
+              }]}>{selectedReligion != "" ? selectedReligion : "-- Select --"}</Text>
+              {showReligionDropdown ? (
+                <AntDesign
+                  name="caretup"
+                  size={20}
+                  color={color.redColor}
+                  style={{ paddingLeft: 10 }}
+                />
+              ) : (
+                <AntDesign
+                  name="caretdown"
+                  size={20}
+                  color={color.redColor}
+                  style={{ paddingLeft: 10 }}
+                />
+              )}
+            </TouchableOpacity>
+            {showReligionDropdown ? (
+              <View style={{
+                backgroundColor: color.bgColor,
+                shadowColor: color.grey,
+                elevation: 4,
+                borderRadius: 10,
+                padding: 10,
+              }}>
+                <FlatList
+                  style={{
+                    height: 200
+                  }}
+                  data={religionList}
+                  renderItem={({ item }) => {
+                    return (
+                      <Text
+                        onPress={() => {
+                          setSelectedReligion(item?.religion_name);
+                          setShowReligionDropdown(false)
+                        }}
+                        style={{
+                          color: color.textBlackColor,
+                          padding: 10
+                        }}>{item?.religion_name}</Text>
+                    )
+                  }}
+                />
+              </View>
+            ) : null}
+          </View>
+
+
+
+
+
+          <View style={[styles.cardMainDiv, { marginTop: 20 }]}>
+            <Text style={styles.textLabel}>Profession</Text>
+
+            <FlatList
+              data={professions}
+              horizontal
+              renderItem={({ item }) => {
+                const isSelected = selectedItems.includes(item.id);
+                return (
+                  <TouchableOpacity
+                    onPress={() => handleSelectItem(item.id)}
+                  >
+                    <Text style={[styles.tagText, isSelected && styles.activeTagText]}>{item.label}</Text>
+                  </TouchableOpacity>
+                )
+              }}
+              keyExtractor={(item) => item.id}
+              contentContainerStyle={{
+                flexDirection: "row",
+                justifyContent: "space-between"
+              }}
+            />
+          </View>
+
+          <View style={{
+            width: "40%",
+            marginLeft: "30%"
+          }}>
+            <RNButton onPress={handleSearch}>Search</RNButton>
+          </View>
+
         </View>
-
-        
-
-
-
-        <View style={[styles.cardMainDiv, { marginTop: 20 }]}>
-          <Text style={styles.textLabel}>Profession</Text>
-
-          <FlatList
-            data={professions}
-            horizontal
-            renderItem={({ item }) => {
-              const isSelected = selectedItems.includes(item.id);
-              return (
-                <TouchableOpacity
-                  onPress={() => handleSelectItem(item.id)}
-                >
-                  <Text style={[styles.tagText, isSelected && styles.activeTagText]}>{item.label}</Text>
-                </TouchableOpacity>
-              )
-            }}
-            keyExtractor={(item) => item.id}
-            contentContainerStyle={{
-              flexDirection: "row",
-              justifyContent: "space-between"
-            }}
-          />
-        </View>
-
-        <View style={{
-          width:"40%",
-          marginLeft:"30%"
-        }}>
-          <RNButton onPress={handleSearch}>Search</RNButton>
-        </View>
-
-      </View>
+      </ScrollView>
     </View>
   );
 };
@@ -343,7 +345,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 10,
     fontSize: 16,
-    marginRight:20
+    marginRight: 20
   },
   activeTagText: {
     backgroundColor: color.dotColor,

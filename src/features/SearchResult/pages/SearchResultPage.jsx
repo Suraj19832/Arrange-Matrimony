@@ -68,7 +68,7 @@ export const SearchResultPage = () => {
                   }}>Full Details</NormalButton>
                 </View>
                 <View style={{ flex: 1 }}>
-                  <RNButton>Send Response</RNButton>
+                  <RNButton>Search</RNButton>
                 </View>
               </View>
             </View>

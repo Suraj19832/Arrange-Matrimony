@@ -10,7 +10,38 @@ const useLoginWithPass = () => {
   const [password, setPassword] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const { setIsLoggedIn } = useContext(AppContext);
+  const [validationError, setValidationError] = useState({});
+  const errors = {};
 
+  function validateData() {
+    if (mobileNumber == null) {
+      errors.mobileNumber = "Mobile number is required";
+    }
+    if (mobileNumber == "") {
+      errors.mobileNumber = "Mobile number is required";
+    }
+    if (mobileNumber != "") {
+      if (mobileNumber?.length < 10) {
+        errors.mobileNumber = "Mobile number should be 10 digit";
+      }
+    }
+    if (password == null) {
+      errors.password = "Password is required";
+    }
+    if (password == "") {
+      errors.password = "Password is required";
+    }
+
+    setValidationError({});
+
+    if (Object.keys(errors)?.length > 0) {
+      setValidationError(errors);
+
+      return false;
+    }
+
+    return true;
+  }
   const handleMobileInput = e => {
     setMobileNumber(e);
   };

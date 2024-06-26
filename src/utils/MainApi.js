@@ -18,9 +18,9 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}user/profile`;
         return sendAuthorizeGetRequest(url);
     },
-    profileSuggestion: function () {
+    profileSuggestion: function (page) {
         const url = `${appConfig.BASE_URL}user/profile-suggestion`;
-        return sendAuthorizeGetRequest(url);
+        return sendAuthorizeGetRequest(url,page);
     },
     recentProfileSuggestion: function () {
         const url = `${appConfig.BASE_URL}user/recent-profile`;

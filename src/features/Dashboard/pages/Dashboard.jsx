@@ -75,7 +75,13 @@ export const Dashboard = () => {
             {showProfile && (
               <MyProfileCard profileUrl={profileData?.pictures[0]} userId={profileData?.profile_id} name={`${profileData?.first_name} ${profileData?.last_name}`} />
             )}
-            <ImageSliderDash />
+            <ImageSliderDash
+             caroselImageStyle={{
+              resizeMode: 'cover',
+              height:180,
+              marginTop:20
+            }}
+             />
           </>
         }
         renderItem={item => (

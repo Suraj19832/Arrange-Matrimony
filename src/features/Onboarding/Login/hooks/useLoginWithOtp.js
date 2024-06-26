@@ -71,7 +71,7 @@ const useLoginWithOtp = () => {
           }
         })
         .catch((err) => {
-          console.log(err);
+          console.log(err,"<============ERRORRRR");
           setIsLoading(false);
         })
     }

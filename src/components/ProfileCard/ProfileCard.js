@@ -1,20 +1,19 @@
 import { Image, ImageBackground, StyleSheet, Text, View } from 'react-native';
 import React, { useState } from 'react';
-import { RNText } from '../../../components';
-import { IMAGE_URL } from '../../../utils/urls';
-import { color } from '../../../theme';
+import { RNText } from '../../components';
+import { IMAGE_URL } from '../../utils/urls';
+import { color } from '../../theme';
 import { Icon } from '@rneui/themed';
-import Logo from '../../../assets/icons/logo.png';
+import Logo from '../../assets/icons/logo.png';
 import moment from 'moment';
 import * as Progress from 'react-native-progress';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 
 
-export const ShortListCard = ({ DataList }) => {
-
-  const [like, setLike] = useState(false);
-  const [shortList, setShortList] = useState(false);
+export const ProfileCard = ({ DataList }) => {
+  const [like ,setLike] = useState(false);
+  const [shortList ,setShortList] = useState(false);
 
 
   const HandleToggleLike = () => {
@@ -24,7 +23,6 @@ export const ShortListCard = ({ DataList }) => {
   const HandleToggleShortList = () => {
     setShortList(!shortList)
   }
-
 
   return (
     <View style={styles.container}>
@@ -39,16 +37,8 @@ export const ShortListCard = ({ DataList }) => {
       <Image source={Logo} style={styles.logoStyle} />
       <View style={styles.likeView}>
         <Ionicons
-          onPress={HandleToggleLike}
+        onPress={HandleToggleLike}
           name={like ? "heart-sharp" : "heart-outline"}
-          size={25}
-          color={color.dotColor}
-        />
-      </View>
-      <View style={styles.shortlistView}>
-        <MaterialCommunityIcons
-          onPress={HandleToggleShortList}
-          name={shortList ? "bookmark-check" : "bookmark-check-outline"}
           size={25}
           color={color.dotColor}
         />
@@ -73,12 +63,12 @@ export const ShortListCard = ({ DataList }) => {
               {DataList?.servicetype} {DataList?.business_type}
             </RNText>
             <RNText size={13} fontWeight={600}>
-              Age : {DataList?.age}
+              Age : {DataList?.age} Years
             </RNText>
           </View>
           <View style={{}}>
             <RNText style={{ textAlign: 'right', marginBottom: 10 }} fontWeight={600} size={12}>
-              {moment(DataList?.add_date).format('DD.MM.YYYY')}
+           { DataList?.add_date ? moment(DataList?.add_date).format('DD.MM.YYYY') : ""}
             </RNText>
 
             <View
@@ -88,6 +78,7 @@ export const ShortListCard = ({ DataList }) => {
                 paddingHorizontal: 8,
                 marginTop: 8,
                 alignItems: 'center',
+                borderRadius:5
               }}>
               <RNText size={10}>Probablity 95%</RNText>
               <Progress.Bar

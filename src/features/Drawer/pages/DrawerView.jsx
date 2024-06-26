@@ -45,6 +45,7 @@ const DrawerItems = [
     id: 5,
     icon: require('../../../assets/icons/office_tag_icon.png'),
     title: 'Office Tag ',
+    screenName: 'BottomNavigation',
   },
   {
     id: 6,
@@ -68,6 +69,7 @@ const DrawerItems = [
     id: 9,
     icon: require('../../../assets/icons/profile_off_icon.png'),
     title: 'Profile Off Request',
+    screenName: 'BottomNavigation',
   },
   {
     id: 10,
@@ -137,7 +139,7 @@ export const DrawerView = props => {
                 setSelectedIndex(index);
                 return;
               }
-              navigation.navigate(item.screenName);
+              navigation.navigate(item.screenName, { screenName: item.screenName });
               setSelectedIndex(index);
             }}
             key={item.id}
