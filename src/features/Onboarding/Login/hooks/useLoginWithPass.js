@@ -85,7 +85,7 @@ const useLoginWithPass = () => {
     navigation.navigate('LoginWithOtp');
   };
   const handleNavigateToRegister = () => {
-    navigation.navigate('Register');
+    navigation.navigate('AppIntroSlider');
   };
 
   return {

@@ -17,7 +17,8 @@ export const ProfileCard = ({ DataList }) => {
 
 
   const HandleToggleLike = () => {
-    setLike(!like)
+    setLike(!like);
+    console.log(encodeURI(DataList?.picture1),"<=======");
   }
 
   const HandleToggleShortList = () => {
@@ -29,7 +30,7 @@ export const ProfileCard = ({ DataList }) => {
       <Image
         // resizeMode="stretch"
         source={{
-          uri: DataList?.picture1,
+          uri: encodeURI(DataList?.picture1),
         }}
         style={styles.imageStyle}
       />

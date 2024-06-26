@@ -28,6 +28,7 @@ import { SearchPage } from '../features/Search';
 import { SearchResultPage } from '../features/SearchResult';
 import { readData } from '../utils/utils';
 import { AppContext } from '../config/AppContext';
+import { UserOption } from '../features/Onboarding/AppIntro/components/UserOption';
 
 const Stack = createStackNavigator();
 // export const StackNavigation = () => {
@@ -65,8 +66,9 @@ const Stack = createStackNavigator();
 // };
 
 const LoginStack = () => (
-  <Stack.Navigator initialRouteName="AppIntroSlider" screenOptions={{ headerShown: false }}>
+  <Stack.Navigator initialRouteName="UserOption" screenOptions={{ headerShown: false }}>
     <Stack.Screen name="AppIntroSlider" component={AppIntro} />
+    <Stack.Screen name="UserOption" component={UserOption} />
     <Stack.Screen name="Register" component={Register} />
     <Stack.Screen name="LoginWithPassword" component={LoginWithPass} />
     <Stack.Screen name="LoginWithOtp" component={LoginWithOtp} />

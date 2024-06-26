@@ -77,7 +77,7 @@ const useLoginWithOtp = () => {
     }
   };
   const handleNavigateToRegister = () => {
-    navigation.navigate('Register');
+    navigation.navigate('AppIntroSlider');
   };
   const handleMobileNumber = e => {
     setMobileNumber(e);

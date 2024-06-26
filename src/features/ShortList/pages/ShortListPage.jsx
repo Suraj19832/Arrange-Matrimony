@@ -74,7 +74,7 @@ export const ShortListPage = () => {
 
   return (
     <View style={styles.container}>
-      <Header title={'Someone Like You'} isBorderLine rightIcon />
+      <Header title={'Shortlist'} isBorderLine rightIcon />
       <FlatList
         style={{
           paddingHorizontal: 5

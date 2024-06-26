@@ -1,12 +1,13 @@
-import {Image as RNImage, StyleSheet, View} from 'react-native';
+import { Dimensions, Image as RNImage, StyleSheet, View } from 'react-native';
 import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
-import {RNText} from '../../../components';
-import {color} from '../../../theme';
-import {Image} from '@rneui/themed';
-import {IMAGE_URL} from '../../../utils/urls';
+import { RNText } from '../../../components';
+import { color } from '../../../theme';
+import { Image } from '@rneui/themed';
+import { IMAGE_URL } from '../../../utils/urls';
 import HeartIcon from '../../../assets/images/red_heart.png';
-export const SuccessStoryCard = ({index, dataLength, data}) => {
+export const SuccessStoryCard = ({ index, dataLength, data }) => {
+  
   return (
     <View
       style={{
@@ -28,21 +29,48 @@ export const SuccessStoryCard = ({index, dataLength, data}) => {
       />
       <LinearGradient
         colors={[color.linPink1, color.linPink2]}
-        start={{x: 0.0, y: 0.0}}
-        end={{x: 1.0, y: 1.0}}
+        start={{ x: 0.0, y: 0.0 }}
+        end={{ x: 1.0, y: 1.0 }}
         style={styles.container}>
         <View style={styles.innerContainer}>
-          <Image
-            //   height={200}
-            resizeMode="cover"
-            style={{
-              aspectRatio: 16 / 9,
-              borderTopLeftRadius: 10,
-              borderTopRightRadius: 10,
-            }}
-            source={{uri: "https://cdn0.weddingwire.in/article/1790/3_2/1280/jpg/40971-married-couple-qoutes-thelightsmiths-kiss.jpeg"}}
-          />
-          <View style={{justifyContent: 'center', alignItems: 'center'}}>
+          <View style={{
+            flexDirection: "row",
+            justifyContent: "space-between"
+          }}>
+            <Image
+              //   height={200}
+              // resizeMode="cover"
+              style={{
+                // aspectRatio: 16 / 9,
+                height: 100,
+                width: Dimensions.get("window").width * 0.17,
+                borderTopLeftRadius: 10,
+                borderTopRightRadius: 10,
+                objectFit: "contain"
+              }}
+              source={{
+                uri: data?.bride_photo
+                // uri: "https://cdn0.weddingwire.in/article/1790/3_2/1280/jpg/40971-married-couple-qoutes-thelightsmiths-kiss.jpeg"
+              }}
+            />
+            <Image
+              //   height={200}
+              // resizeMode="cover"
+              style={{
+                height: 100,
+                width: Dimensions.get("window").width * 0.17,
+                // aspectRatio: 16 / 9,
+                borderTopLeftRadius: 10,
+                borderTopRightRadius: 10,
+                objectFit: "contain"
+              }}
+              source={{
+                //  uri: "https://cdn0.weddingwire.in/article/1790/3_2/1280/jpg/40971-married-couple-qoutes-thelightsmiths-kiss.jpeg"
+                uri: data?.groom_photo
+              }}
+            />
+          </View>
+          <View style={{ justifyContent: 'center', alignItems: 'center' }}>
             <RNText fontWeight={600} size={12} style={styles.textStyle}>
               {data?.bride_first_name} {data?.bride_middle_name} {data?.bride_first_name}
             </RNText>
@@ -50,7 +78,7 @@ export const SuccessStoryCard = ({index, dataLength, data}) => {
               weds
             </RNText>
             <RNText fontWeight={600} size={12} style={styles.textStyle}>
-            {data?.groom_first_name} {data?.groom_middle_name} {data?.groom_last_name}
+              {data?.groom_first_name} {data?.groom_middle_name} {data?.groom_last_name}
             </RNText>
           </View>
         </View>
@@ -71,7 +99,7 @@ const styles = StyleSheet.create({
   innerContainer: {
     backgroundColor: color.bgColor,
     padding: 5,
-    borderRadius:10
+    borderRadius: 10
   },
   textStyle: {
     color: color.textColorStory,

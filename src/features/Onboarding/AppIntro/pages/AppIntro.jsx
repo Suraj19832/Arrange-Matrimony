@@ -1,4 +1,4 @@
-import {ScrollView, StatusBar, View} from 'react-native';
+import {ScrollView, StatusBar, Text, View} from 'react-native';
 import React from 'react';
 import WeddingImage from '../../../../assets/images/wedding_image.png';
 import AppIntroSlider from 'react-native-app-intro-slider';
@@ -6,7 +6,7 @@ import {color} from '../../../../theme';
 import {MartialStatus, SelectGender} from '../components';
 import {useRef, useState} from 'react';
 import {Icon} from '@rneui/themed';
-import {RNText} from '../../../../components';
+import {Header, RNText} from '../../../../components';
 
 export const AppIntro = () => {
   const [pageNo, setPageNo] = useState(1);
@@ -44,14 +44,16 @@ export const AppIntro = () => {
       contentContainerStyle={{flexGrow: 1}}>
       <View style={{flex: 1, backgroundColor: color.bgColor}}>
         <StatusBar backgroundColor={color.bgColor} barStyle={'dark-content'} />
+        <Header />
         <View
           style={{
             flexDirection: 'row',
             justifyContent: 'space-between',
             alignItems: 'center',
             alignSelf: pageNo == 1 ? 'flex-end' : null,
-            marginTop: 10,
+            // marginTop: 10,
           }}>
+            
           {pageNo == 2 && (
             <Icon
               name="chevron-left"
