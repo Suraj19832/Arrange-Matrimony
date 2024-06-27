@@ -31,7 +31,7 @@ function DrawerHeader({
     navigation,
     setIsDrawerOpen,
     setIsDrawerCloseButton,
-  ]);
+  ],[]);
   return (
     <ImageBackground width={'100%'} source={BgImage} style={{}}>
       <View style={styles.headerContainer}>

@@ -19,43 +19,69 @@ const renderLabel = value => <Text style={styles.label}>{value}</Text>;
 const renderNotch = () => <View style={styles.notch} />;
 
 export const SearchPage = () => {
-  const navigation = useNavigation()
+  const navigation = useNavigation();
   const [low, setLow] = useState(0);
   const [high, setHigh] = useState(100);
   const [showCastDropdown, setShowCastDropdown] = useState(false);
   const [showReligionDropdown, setShowReligionDropdown] = useState(false);
   const [selectedCaste, setSelectedCaste] = useState("");
+  const [selectedCasteId, setSelectedCasteId] = useState("");
   const [selectedReligion, setSelectedReligion] = useState("");
+  const [selectedReligionId, setSelectedReligionId] = useState("");
   const [casteList, setCasteList] = useState();
   const [religionList, setReligionList] = useState([]);
   const [selectedItems, setSelectedItems] = useState([]);
 
-  const handleSelectItem = (id) => {
+
+  const handleSelectItem = (label) => {
     setSelectedItems((prevSelectedItems) => {
-      if (prevSelectedItems.includes(id)) {
-        return prevSelectedItems.filter((itemId) => itemId !== id);
+      if (prevSelectedItems.includes(label)) {
+        return prevSelectedItems.filter((item) => item !== label);
       } else {
-        return [...prevSelectedItems, id];
+        return [...prevSelectedItems, label];
       }
     });
   };
+
+
   const professions = [
     { id: '1', label: 'Business' },
     { id: '2', label: 'Private' },
     { id: '3', label: 'Government' },
   ];
+
+  
   const handleSearch = () => {
-    navigation.navigate('SearchResultPage');
+
+    navigation.navigate('SearchResultPage', {
+      data: {
+        religion_id: selectedReligionId,
+        caste_id: selectedCasteId,
+        min_age: low,
+        max_age: high,
+        profession: selectedItems
+      }
+    });
   }
 
 
   useEffect(() => {
-    gotramListing();
+    casteListing();
     religionListing();
   }, [])
 
-  const gotramListing = () => {
-    mainApi.gothramListing()
+  // const gotramListing = () => {
+  //   mainApi.gothramListing()
+  //     .then((res) => {
+  //       setCasteList(res?.data)
+  //     })
+  //     .catch((err) => {
+  //       console.log(err);
+  //     })
+  // }
+
+  const casteListing = () => {
+    mainApi.casteListing()
       .then((res) => {
         setCasteList(res?.data)
       })
@@ -156,13 +182,14 @@ export const SearchPage = () => {
                   return (
                     <Text
                       onPress={() => {
-                        setSelectedCaste(item?.gothram_name);
+                        setSelectedCaste(item?.caste_name);
+                        setSelectedCasteId(item?.caste_id)
                         setShowCastDropdown(false)
                       }}
                       style={{
                         color: color.textBlackColor,
                         padding: 10
-                      }}>{item?.gothram_name}</Text>
+                      }}>{item?.caste_name}</Text>
                   )
                 }}
               />
@@ -196,36 +223,38 @@ export const SearchPage = () => {
                 />
               )}
             </TouchableOpacity>
-            {showReligionDropdown ? (
-              <View style={{
-                backgroundColor: color.bgColor,
-                shadowColor: color.grey,
-                elevation: 4,
-                borderRadius: 10,
-                padding: 10,
-              }}>
-                <FlatList
-                  style={{
-                    height: 200
-                  }}
-                  data={religionList}
-                  renderItem={({ item }) => {
-                    return (
-                      <Text
-                        onPress={() => {
-                          setSelectedReligion(item?.religion_name);
-                          setShowReligionDropdown(false)
-                        }}
-                        style={{
-                          color: color.textBlackColor,
-                          padding: 10
-                        }}>{item?.religion_name}</Text>
-                    )
-                  }}
-                />
-              </View>
-            ) : null}
           </View>
+
+          {showReligionDropdown ? (
+            <View style={{
+              backgroundColor: color.bgColor,
+              shadowColor: color.grey,
+              elevation: 4,
+              borderRadius: 10,
+              padding: 10,
+            }}>
+              <FlatList
+                style={{
+                  height: 200
+                }}
+                data={religionList}
+                renderItem={({ item }) => {
+                  return (
+                    <Text
+                      onPress={() => {
+                        setSelectedReligion(item?.religion_name);
+                        setSelectedReligionId(item?.religion_id);
+                        setShowReligionDropdown(false)
+                      }}
+                      style={{
+                        color: color.textBlackColor,
+                        padding: 10
+                      }}>{item?.religion_name}</Text>
+                  )
+                }}
+              />
+            </View>
+          ) : null}
 
 
 
@@ -238,16 +267,16 @@ export const SearchPage = () => {
               data={professions}
               horizontal
               renderItem={({ item }) => {
-                const isSelected = selectedItems.includes(item.id);
+                const isSelected = selectedItems.includes(item.label);
                 return (
                   <TouchableOpacity
-                    onPress={() => handleSelectItem(item.id)}
+                    onPress={() => handleSelectItem(item.label)}
                   >
                     <Text style={[styles.tagText, isSelected && styles.activeTagText]}>{item.label}</Text>
                   </TouchableOpacity>
                 )
               }}
-              keyExtractor={(item) => item.id}
+              // keyExtractor={(item) => item.id}
               contentContainerStyle={{
                 flexDirection: "row",
                 justifyContent: "space-between"
@@ -257,7 +286,8 @@ export const SearchPage = () => {
 
           <View style={{
             width: "40%",
-            marginLeft: "30%"
+            marginLeft: "30%",
+            marginBottom: "20%"
           }}>
             <RNButton onPress={handleSearch}>Search</RNButton>
           </View>
@@ -345,7 +375,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 10,
     fontSize: 16,
-    marginRight: 20
+    marginRight: 10
   },
   activeTagText: {
     backgroundColor: color.dotColor,

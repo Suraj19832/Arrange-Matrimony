@@ -8,12 +8,18 @@ import mainApi from '../../../utils/MainApi';
 import { TouchableOpacity } from 'react-native';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
+import { Loader } from '../../../components/Loader/Loader';
 
 
 export const YouLikeSomeonePage = () => {
   const navigation = useNavigation();
   const [youLikeSomeone, setYouLikeSomeone] = useState([]);
+  const [batchCount, setBatchCount] = useState(null);
+  const [totalCount, setTotalCount] = useState(null);
+  const [totalDataPrensent, setTotalDataPrensent] = useState(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [shortList, setShortList] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const handleLoadMore = () => {
     const nextPage = currentPage + 1;
@@ -27,43 +33,63 @@ export const YouLikeSomeonePage = () => {
 
   const renderLoadMoreButton = () => {
     return (
-      <TouchableOpacity
-        onPress={handleLoadMore}
-        style={{ alignItems: 'center' }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            borderWidth: 2,
-            paddingHorizontal: 8,
-            paddingVertical: 2,
-            borderRadius: 2,
-            borderColor: color.dotColor,
-          }}>
-          <RNText style={{ color: color.dotColor, marginRight: 10 }}>
-            View More
-          </RNText>
-          <Image source={TwoHeart} />
-        </View>
-      </TouchableOpacity>
+      <>
+        {totalDataPrensent < totalCount ? (
+          <TouchableOpacity
+            onPress={handleLoadMore}
+            style={{ alignItems: 'center' }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                borderWidth: 2,
+                paddingHorizontal: 8,
+                paddingVertical: 2,
+                borderRadius: 2,
+                borderColor: color.dotColor,
+              }}>
+              <RNText style={{ color: color.dotColor, marginRight: 10 }}>
+                View More
+              </RNText>
+              <Image source={TwoHeart} />
+            </View>
+          </TouchableOpacity>
+        ) : null}
+      </>
     );
   };
 
   const YouLikeSomeOne = (page) => {
+    setLoading(true);
     mainApi.youLikeSomeone({
       page: page
     })
       .then((res) => {
         if (res?.status) {
+          setTotalCount(res?.data?.total_count)
+          setBatchCount(res?.data?.batch_count)
           if (page === 1) {
             setYouLikeSomeone(res?.data?.item);
+            setTotalDataPrensent(res?.data?.item.length)
           } else {
-            setYouLikeSomeone((prevStories) => [...prevStories, ...res?.data?.item]);
+            setYouLikeSomeone(prevStories => {
+              if (page === 1) {
+                return res?.data?.item;
+              } else {
+                const updatedData = [...prevStories, ...res?.data?.item];
+                setTotalDataPrensent(updatedData.length);
+                console.log(updatedData.length,"updatedData.length");
+                return updatedData;
+              }
+            });
+            // setYouLikeSomeone((prevStories) => [...prevStories, ...res?.data?.item]);
           }
         }
+        setLoading(false);
       })
       .catch((err) => {
         console.log(err, "<== errr");
+        setLoading(false);
       })
   }
 
@@ -71,37 +97,56 @@ export const YouLikeSomeonePage = () => {
   const handleShowDetails = (id) => {
     navigation.navigate('ProfileDetailsPage', { profileId: id });
   }
+
   return (
     <View style={styles.container}>
-      <Header title={'You Like Someone'} isBorderLine rightIcon/>
-      <FlatList
-        data={youLikeSomeone}
-        renderItem={({ item }) => {
-          return (
-            <View style={{
-              marginBottom: 10
-            }}>
-              <ProfileCard DataList={item} />
-              <View
-                style={{
-                  flexDirection: 'row',
-                  marginHorizontal: 10,
-                  marginVertical: 10,
-                }}>
-                <View style={{ flex: 1 }}>
-                  <NormalButton onPress={() => {
-                    handleShowDetails(item?.profile_id)
-                  }}>Full Details</NormalButton>
-                </View>
-                <View style={{ flex: 1 }}>
-                  <RNButton>Send Response</RNButton>
+      <Header title={'You Like Someone'} isBorderLine rightIcon />
+      {loading == true ? (
+        <Loader />
+      ) : (
+        <FlatList
+          data={youLikeSomeone}
+          renderItem={({ item }) => {
+            return (
+              <View style={{
+                marginBottom: 10
+              }}>
+                <ProfileCard DataList={item} />
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    marginHorizontal: 10,
+                    marginVertical: 10,
+                    justifyContent: "space-between"
+                  }}>
+                  <View style={{
+                    // flex: 1 
+                    width: "40%"
+                  }}>
+                    <NormalButton onPress={() => {
+                      handleShowDetails(item?.profile_id)
+                    }}>Full Details</NormalButton>
+                  </View>
+                  <View style={{
+                    // flex: 1 
+                    width: "60%"
+                  }}>
+                    <RNButton
+                      onPress={() => {
+                        setShortList(!shortList)
+                      }}
+                    >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                  </View>
                 </View>
               </View>
-            </View>
-          )
-        }}
-        ListFooterComponent={renderLoadMoreButton}
-      />
+            )
+          }}
+          ListFooterComponent={
+            renderLoadMoreButton
+          }
+        />
+      )}
+
     </View>
   );
 };

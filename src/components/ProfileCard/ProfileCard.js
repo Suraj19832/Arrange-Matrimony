@@ -1,5 +1,5 @@
 import { Image, ImageBackground, StyleSheet, Text, View } from 'react-native';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { RNText } from '../../components';
 import { IMAGE_URL } from '../../utils/urls';
 import { color } from '../../theme';
@@ -9,17 +9,48 @@ import moment from 'moment';
 import * as Progress from 'react-native-progress';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import mainApi from '../../utils/MainApi';
 
 
-export const ProfileCard = ({ DataList }) => {
-  const [like ,setLike] = useState(false);
-  const [shortList ,setShortList] = useState(false);
+export const ProfileCard = ({ DataList, onToggleLike }) => {
+  const [like, setLike] = useState(false);
+  const [shortList, setShortList] = useState(false);
 
+  // useEffect(() => {
+  //   if (DataList?.profile_liked == 1) {
+  //     setLike(true)
+  //   }
+  //   else {
+  //     setLike(false)
+  //   }
+  //   setLike
+  // }, [])
+
+  // const HandleToggleLike = () => {
+  //   setLike(!like);
+  //   mainApi.profileLike({
+  //     receiver_customer_id: DataList?.customer_id
+  //   })
+  //     .then((res) => {
+  //       console.log(res,"<========res")
+  //       if (res?.status) {
+  //         if (res?.data == "like") {
+  //           setLike(true);
+  //         }
+  //         else {
+  //           setLike(false)
+  //         }
+  //       }
+  //     })
+  //     .catch((err) => {
+  //       console.log(err, "<-----err");
+  //     })
+  //   console.log(encodeURI(DataList?.picture1), "<=======");
+  // }
 
   const HandleToggleLike = () => {
-    setLike(!like);
-    console.log(encodeURI(DataList?.picture1),"<=======");
-  }
+    onToggleLike(DataList?.customer_id, DataList?.profile_liked === "0");
+  };
 
   const HandleToggleShortList = () => {
     setShortList(!shortList)
@@ -38,8 +69,8 @@ export const ProfileCard = ({ DataList }) => {
       <Image source={Logo} style={styles.logoStyle} />
       <View style={styles.likeView}>
         <Ionicons
-        onPress={HandleToggleLike}
-          name={like ? "heart-sharp" : "heart-outline"}
+          onPress={HandleToggleLike}
+          name={DataList?.profile_liked == 1 ? "heart-sharp" : "heart-outline"}
           size={25}
           color={color.dotColor}
         />
@@ -47,8 +78,11 @@ export const ProfileCard = ({ DataList }) => {
 
       <View style={styles.innerContainer}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <View>
-            <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+          <View style={{
+            width: "60%",
+            flexWrap: "wrap",
+          }}>
+            <View style={{ flexDirection: 'row' }}>
               <RNText size={18} fontWeight={600}>
                 {DataList?.first_name} {DataList?.middle_name} {DataList?.last_name}
               </RNText>
@@ -67,9 +101,11 @@ export const ProfileCard = ({ DataList }) => {
               Age : {DataList?.age} Years
             </RNText>
           </View>
-          <View style={{}}>
+          <View style={{
+            width: "35%"
+          }}>
             <RNText style={{ textAlign: 'right', marginBottom: 10 }} fontWeight={600} size={12}>
-           { DataList?.add_date ? moment(DataList?.add_date).format('DD.MM.YYYY') : ""}
+              {DataList?.add_date ? moment(DataList?.add_date).format('DD.MM.YYYY') : ""}
             </RNText>
 
             <View
@@ -79,7 +115,7 @@ export const ProfileCard = ({ DataList }) => {
                 paddingHorizontal: 8,
                 marginTop: 8,
                 alignItems: 'center',
-                borderRadius:5
+                borderRadius: 5
               }}>
               <RNText size={10}>Probablity 95%</RNText>
               <Progress.Bar

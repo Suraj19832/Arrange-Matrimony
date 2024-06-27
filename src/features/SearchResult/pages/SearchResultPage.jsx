@@ -1,43 +1,123 @@
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import React, { useState } from 'react';
+import { StyleSheet, Image, TouchableOpacity, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
-import { Header, NormalButton, RNButton } from '../../../components';
+import { Header, NormalButton, RNButton, RNText } from '../../../components';
 import { SearchResultCard } from '../components';
 import { FlatList } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
+import mainApi from '../../../utils/MainApi';
+import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
 
-export const SearchResultPage = () => {
+export const SearchResultPage = ({ route }) => {
+  let searchResult = route?.params
   const navigation = useNavigation()
-  const [likeLists, setlikeLists] = useState([
-    {
-      percent: 95,
-      age: 25,
-      occupation: "Software Developer",
-      name: "Sougata Roy",
-      image: "https://st2.depositphotos.com/13166358/42123/i/450/depositphotos_421230578-stock-photo-smiling-young-indian-lady-looking.jpg"
-    },
-    {
-      percent: 85,
-      age: 27,
-      occupation: "Frontend Developer",
-      name: "Sougata Roy",
-      image: "https://images.pexels.com/photos/4307692/pexels-photo-4307692.jpeg?auto=compress&cs=tinysrgb&dpr=1&w=500"
-    },
-    {
-      percent: 95,
-      age: 29,
-      occupation: "Backend Developer",
-      name: "Sougata Roy",
-      image: "https://farm4.staticflickr.com/3224/3081748027_0ee3d59fea_z_d.jpg"
-    },
-    {
-      percent: 95,
-      age: 35,
-      occupation: "Fullstack Developer",
-      name: "Sougata Roy",
-      image: "https://s3-alpha-sig.figma.com/img/99f6/ae53/c4480d7195a70b34741ab27e1b06e267?Expires=1719187200&Key-Pair-Id=APKAQ4GOSFWCVNEHN3O4&Signature=ihadxlKOfyjaSdlQhEaOkNeT0trlxZEOyXetk4VCF-P8OqzXLundcofMfSdIvd~6ebin9vFcN7EzwSeVCWGI5JwSJRlqDPbSPMc5tnOecFvwmwcs5WJnEz7oFFJggXjQ5GHRzdy1OO-Ok-jG-FUD0NDUiJ-9Q~1tdwyaHYkUhvhq~AeDjKi2xVSicz8HCcOs1WirkVIlDhYpeaOAUyBy5nk4DS9wGjOsGCY1c46pfleOpAsthoTuCpuoVshkDnRisBNt5HAVgiCq~k-OJcOvH58c7OHMy4nIWRaO015OeS-uKItvPdTwhbrZCP8Aw1ZbuhnfjoWA6WmN038Dfca3yg__"
-    }
-  ]);
+  const [searchResults, setSearchResults] = useState([]);
+  const [batchCount, setBatchCount] = useState(null);
+  const [totalCount, setTotalCount] = useState(null);
+  const [totalDataPrensent, setTotalDataPrensent] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [shortList, setShortList] = useState(false);
+
+
+  const handleLoadMore = () => {
+    const nextPage = currentPage + 1;
+    setCurrentPage(nextPage);
+    SearchResultsListing(nextPage);
+  };
+
+  useEffect(() => {
+    SearchResultsListing(1);
+  }, [])
+
+  const SearchResultsListing = (page) => {
+    mainApi.searchProfileList({
+      page:1,      
+      caste_id: searchResult?.data?.caste_id,
+      max_age: searchResult?.data?.max_age,
+      min_age: searchResult?.data?.min_age,
+      profession: searchResult?.data?.profession,
+      religion_id: searchResult?.data?.religion_id
+    })
+      .then((res) => {
+        console.log(res,"<==========RES");
+        if (res?.status) {
+          setTotalCount(res?.data?.total_count)
+          setBatchCount(res?.data?.batch_count)
+          if (page === 1) {
+            setSearchResults(res?.data?.item);
+            setTotalDataPrensent(res?.data?.item?.length)
+          } else {
+            setSearchResults(prevStories => {
+              if (page === 1) {
+                return res?.data?.item;
+              } else {
+                const updatedData = [...prevStories, ...res?.data?.item];
+                setTotalDataPrensent(updatedData?.length);
+                console.log(updatedData?.length,"updatedData.length");
+                return updatedData;
+              }
+            });
+            // setSomeoneLikeYou((prevStories) => [...prevStories, ...res?.data?.item]);
+          }
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log(err, "<--err");
+      })
+  }
+
+  const handleToggleLike = (customerId, isLiked) => {
+    mainApi.profileLike({
+      receiver_customer_id: customerId
+    })
+      .then((res) => {
+        if (res?.status) {
+          const likedStatus = res?.data; // "like" or "dislike" from API response
+          const updatedDataList = someoneLikeYou.map(item => {
+            if (item.customer_id === customerId) {
+              // Update the liked status in the item
+              return { ...item, profile_liked: likedStatus === "like" ? 1 : 0 };
+            }
+            return item;
+          });
+          setSearchResults(updatedDataList);
+        }
+      })
+      .catch((err) => {
+        console.log(err, "<-----err");
+      });
+  };
+
+
+  const renderLoadMoreButton = () => {
+    return (
+      <>
+        {totalDataPrensent < totalCount ? (
+          <TouchableOpacity
+            onPress={handleLoadMore}
+            style={{ alignItems: 'center' }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                borderWidth: 2,
+                paddingHorizontal: 8,
+                paddingVertical: 2,
+                borderRadius: 2,
+                borderColor: color.dotColor,
+              }}>
+              <RNText style={{ color: color.dotColor, marginRight: 10 }}>
+                View More
+              </RNText>
+              <Image source={TwoHeart} />
+            </View>
+          </TouchableOpacity>
+        ) : null}
+      </>
+    );
+  };
 
   const handleShowDetails = (id) => {
     navigation.navigate('ProfileDetailsPage', { profileId: id });
@@ -47,33 +127,48 @@ export const SearchResultPage = () => {
     <View style={styles.container}>
       <Header title={'Search Result'} isBorderLine />
       <FlatList
-        data={likeLists}
+        data={searchResults}
         renderItem={({ item }) => {
           return (
             <View style={{
               marginBottom: 10
             }}>
-              <SearchResultCard
+              <ProfileCard
                 DataList={item}
+                onToggleLike={handleToggleLike}
               />
-              <View
-                style={{
-                  flexDirection: 'row',
-                  marginHorizontal: 10,
-                  marginVertical: 10,
-                }}>
-                <View style={{ flex: 1 }}>
-                  <NormalButton onPress={() => {
-                    handleShowDetails(item?.profile_id)
-                  }}>Full Details</NormalButton>
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    marginHorizontal: 10,
+                    marginVertical: 10,
+                    justifyContent: "space-between",
+                    alignItems:"center"
+                  }}>
+                  <View style={{
+                    // flex: 1 
+                    width: "40%"
+                  }}>
+                    <NormalButton onPress={() => {
+                      handleShowDetails(item?.profile_id)
+                    }}>Full Details</NormalButton>
+                  </View>
+                  <View style={{
+                    //  flex: 1
+                    width: "60%"
+                  }}>
+                    <RNButton
+                      onPress={() => {
+                        setShortList(!shortList)
+                      }}
+                    >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                  </View>
                 </View>
-                <View style={{ flex: 1 }}>
-                  <RNButton>Search</RNButton>
-                </View>
-              </View>
             </View>
           )
         }}
+
+        ListFooterComponent={renderLoadMoreButton}
       />
     </View>
   );

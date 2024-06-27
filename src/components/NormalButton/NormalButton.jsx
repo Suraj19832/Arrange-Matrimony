@@ -36,17 +36,21 @@ const style = StyleSheet.create({
     marginHorizontal: 10,
     borderRadius: 10,
     backgroundColor: color.bgColor,
-    height: 44,
     // paddingHorizontal: 10,
     minWidth: '36%',
   },
   buttonContainer: {
     backgroundColor: color.bgColor,
-    borderRadius:2
+    borderRadius:2,
+    height: 46,
+    flexDirection:"row",
+    alignItems:"center",
+    justifyContent:"center"
   },
   titleStyle: {
     textAlign: 'center',
     color: color.dotColor,
     paddingVertical: 10,
+    fontSize:12
   },
 });

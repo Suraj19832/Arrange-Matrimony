@@ -7,18 +7,23 @@ import { useNavigation } from '@react-navigation/native';
 import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
 import mainApi from '../../../utils/MainApi';
 import TwoHeart from '../../../assets/images/two_heart.png';
+import { Loader } from '../../../components/Loader/Loader';
 
 export const SuggestionPage = () => {
   const navigation = useNavigation()
   const [profileSuggestion, setProfileSuggestion] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [shortList, setShortList] = useState(false);
+  const [batchCount, setBatchCount] = useState(null);
+  const [totalCount, setTotalCount] = useState(null);
+  const [totalDataPrensent, setTotalDataPrensent] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const handleLoadMore = () => {
     const nextPage = currentPage + 1;
     setCurrentPage(nextPage);
     ProfileSuggestion(nextPage);
-    console.log(nextPage,"<---------")
+    console.log(nextPage, "<---------")
   };
 
   useEffect(() => {
@@ -27,43 +32,64 @@ export const SuggestionPage = () => {
 
   const renderLoadMoreButton = () => {
     return (
-      <TouchableOpacity
-        onPress={handleLoadMore}
-        style={{ alignItems: 'center' }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            borderWidth: 2,
-            paddingHorizontal: 8,
-            paddingVertical: 2,
-            borderRadius: 2,
-            borderColor: color.dotColor,
-          }}>
-          <RNText style={{ color: color.dotColor, marginRight: 10 }}>
-            View More
-          </RNText>
-          <Image source={TwoHeart} />
-        </View>
-      </TouchableOpacity>
+      <>
+        {totalDataPrensent < totalCount ? (
+          <TouchableOpacity
+            onPress={handleLoadMore}
+            style={{ alignItems: 'center' }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                borderWidth: 2,
+                paddingHorizontal: 8,
+                paddingVertical: 2,
+                borderRadius: 2,
+                borderColor: color.dotColor,
+              }}>
+              <RNText style={{ color: color.dotColor, marginRight: 10 }}>
+                View More
+              </RNText>
+              <Image source={TwoHeart} />
+            </View>
+          </TouchableOpacity>
+        ) : null}
+      </>
+
     );
   };
 
   const ProfileSuggestion = (page) => {
+    setLoading(true);
     mainApi.profileSuggestion({
       page: page
     })
       .then((res) => {
         if (res?.status) {
+          setTotalCount(res?.data?.total_count);
+          setBatchCount(res?.data?.batch_count);
           if (page == 1) {
             setProfileSuggestion(res?.data?.item);
+            setTotalDataPrensent(res?.data?.item.length);
           } else {
-            setProfileSuggestion((prevStories) => [...prevStories, ...res?.data?.item]);
+            setProfileSuggestion(prevStories => {
+              if (page === 1) {
+                return res?.data?.item;
+              } else {
+                const updatedData = [...prevStories, ...res?.data?.item];
+                setTotalDataPrensent(updatedData.length);
+                console.log(updatedData.length,"updatedData.length");
+                return updatedData;
+              }
+            });
+            
           }
         }
+        setLoading(false);
       })
       .catch((err) => {
         console.log(err, "<== errr");
+        setLoading(false);
       })
   }
 
@@ -73,53 +99,57 @@ export const SuggestionPage = () => {
 
   return (
     <View style={styles.container}>
-    <Header title={'Suggestion'} isBorderLine rightIcon />
-    <FlatList
-      style={{
-        paddingHorizontal: 5
-      }}
-      data={profileSuggestion}
-      renderItem={({ item }) => {
-        return (
-          <View style={{
-            marginBottom: 10
-          }}>
-            <ProfileCard
-              DataList={item}
-            />
-            <View
-              style={{
-                flexDirection: 'row',
-                marginHorizontal: 10,
-                marginVertical: 10,
-                justifyContent: "space-between"
-              }}>
+      <Header title={'Suggestion'} isBorderLine rightIcon />
+      {loading == true ? (
+        <Loader />
+      ) : (
+        <FlatList
+          style={{
+            paddingHorizontal: 5
+          }}
+          data={profileSuggestion}
+          renderItem={({ item }) => {
+            return (
               <View style={{
-                // flex: 1 
-                width: "40%"
+                marginBottom: 10
               }}>
-                <NormalButton onPress={() => {
-                  handleShowDetails(item?.profile_id)
-                }}>Full Details</NormalButton>
+                <ProfileCard
+                  DataList={item}
+                />
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    marginHorizontal: 10,
+                    marginVertical: 10,
+                    justifyContent: "space-between"
+                  }}>
+                  <View style={{
+                    // flex: 1 
+                    width: "40%"
+                  }}>
+                    <NormalButton onPress={() => {
+                      handleShowDetails(item?.profile_id)
+                    }}>Full Details</NormalButton>
+                  </View>
+                  <View style={{
+                    //  flex: 1
+                    width: "60%"
+                  }}>
+                    <RNButton
+                      onPress={() => {
+                        setShortList(!shortList)
+                      }}
+                    >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                  </View>
+                </View>
               </View>
-              <View style={{
-                //  flex: 1
-                width: "60%"
-              }}>
-                <RNButton
-                  onPress={() => {
-                    setShortList(!shortList)
-                  }}
-                >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
-              </View>
-            </View>
-          </View>
-        )
-      }}
-      ListFooterComponent={renderLoadMoreButton}
+            )
+          }}
+          ListFooterComponent={renderLoadMoreButton}
 
-    />
-  </View>
+        />
+      )}
+    </View>
   );
 };
 

@@ -1,4 +1,5 @@
 import { appConfig } from "../config/Config";
+import { ContactUs } from "../features";
 import { sendAuthPostFormData, sendAuthorizeGetRequest, sendPostFormData } from "./CommonHelper";
 
 const mainApi = {
@@ -50,6 +51,10 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}master/gothram`;
         return sendAuthorizeGetRequest(url);
     },
+    casteListing: function () {
+        const url = `${appConfig.BASE_URL}master/caste`;
+        return sendAuthorizeGetRequest(url);
+    },
     religionListing: function () {
         const url = `${appConfig.BASE_URL}master/religion`;
         return sendAuthorizeGetRequest(url);
@@ -61,6 +66,26 @@ const mainApi = {
     singleProfileDetails: function (data) {
         const url = `${appConfig.BASE_URL}user/profile-details`;
         return sendAuthPostFormData(url, data);
-    }
+    },
+    dashboardBanners: function () {
+        const url = `${appConfig.BASE_URL}master/dashboard_banners`;
+        return sendAuthorizeGetRequest(url);
+    },
+    dashboardVideos: function () {
+        const url = `${appConfig.BASE_URL}master/dashboard-video`;
+        return sendAuthorizeGetRequest(url);
+    },
+    profileLike: function (data) {
+        const url = `${appConfig.BASE_URL}user/like`;
+        return sendAuthPostFormData(url, data);
+    },
+    searchProfileList: function (data) {
+        const url = `${appConfig.BASE_URL}user/search`;
+        return sendAuthPostFormData(url, data);
+    },
+    contactUs: function (data) {
+        const url = `${appConfig.BASE_URL}user/contact-us`;
+        return sendAuthPostFormData(url, data);
+    },
 };
 export default mainApi;

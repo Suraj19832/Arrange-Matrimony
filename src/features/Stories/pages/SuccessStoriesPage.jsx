@@ -12,10 +12,15 @@ import { Header, RNButton, RNText } from '../../../components';
 import { color } from '../../../theme';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import mainApi from '../../../utils/MainApi';
+import { Loader } from '../../../components/Loader/Loader';
 
 export const SuccessStoriesPage = () => {
   const [succesStories, setSuccesStories] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
+  const [batchCount, setBatchCount] = useState(null);
+  const [totalCount, setTotalCount] = useState(null);
+  const [totalDataPrensent, setTotalDataPrensent] = useState(null);
+  const [loading, setLoading] = useState(false);
 
   const handleLoadMore = () => {
     const nextPage = currentPage + 1;
@@ -29,43 +34,63 @@ export const SuccessStoriesPage = () => {
 
   const renderLoadMoreButton = () => {
     return (
-      <TouchableOpacity
-        onPress={handleLoadMore}
-        style={{ alignItems: 'center' }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            borderWidth: 2,
-            paddingHorizontal: 8,
-            paddingVertical: 2,
-            borderRadius: 2,
-            borderColor: color.dotColor,
-          }}>
-          <RNText style={{ color: color.dotColor, marginRight: 10 }}>
-            View More
-          </RNText>
-          <Image source={TwoHeart} />
-        </View>
-      </TouchableOpacity>
+      <>
+        {totalDataPrensent < totalCount ? (
+          <TouchableOpacity
+            onPress={handleLoadMore}
+            style={{ alignItems: 'center' }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                borderWidth: 2,
+                paddingHorizontal: 8,
+                paddingVertical: 2,
+                borderRadius: 2,
+                borderColor: color.dotColor,
+              }}>
+              <RNText style={{ color: color.dotColor, marginRight: 10 }}>
+                View More
+              </RNText>
+              <Image source={TwoHeart} />
+            </View>
+          </TouchableOpacity>
+        ) : null}
+      </>
     );
   };
 
   const SuccessStoriesList = (page) => {
+    setLoading(true);
     mainApi.succesStories({
       page: page
     })
       .then((res) => {
         if (res?.status) {
+          setTotalCount(res?.data?.total_count);
+          setBatchCount(res?.data?.batch_count);
           if (page === 1) {
             setSuccesStories(res?.data?.item);
+            setTotalDataPrensent(res?.data?.item.length)
           } else {
-            setSuccesStories((prevStories) => [...prevStories, ...res?.data?.item]);
+            setSuccesStories(prevStories => {
+              if (page === 1) {
+                return res?.data?.item;
+              } else {
+                const updatedData = [...prevStories, ...res?.data?.item];
+                setTotalDataPrensent(updatedData.length);
+                console.log(updatedData.length,"updatedData.length");
+                return updatedData;
+              }
+            });
+            // setSuccesStories((prevStories) => [...prevStories, ...res?.data?.item]);
           }
         }
+        setLoading(false);
       })
       .catch((err) => {
         console.log(err, "<== errr");
+        setLoading(false);
       })
   }
 
@@ -73,7 +98,9 @@ export const SuccessStoriesPage = () => {
   return (
     <View style={styles.container}>
       <Header />
-
+      {loading == true ? (
+        <Loader />
+      ) : (
       <FlatList
         data={succesStories}
         keyExtractor={item => item}
@@ -94,6 +121,7 @@ export const SuccessStoriesPage = () => {
         )}
         ListFooterComponent={renderLoadMoreButton}
       />
+      )}
     </View>
   );
 };

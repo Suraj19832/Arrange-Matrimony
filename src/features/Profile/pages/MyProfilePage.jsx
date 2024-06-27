@@ -6,6 +6,7 @@ import { IMAGE_URL } from '../../../utils/urls';
 import { ImageSliderDash } from '../../Dashboard/components';
 import { ProfileTextComponent } from '../components';
 import mainApi from '../../../utils/MainApi';
+import { Loader } from '../../../components/Loader/Loader';
 
 // const profileData = [
 //   {id: 1, text1: 'Profile Status', text2: 'Paid 1500'},
@@ -28,18 +29,25 @@ import mainApi from '../../../utils/MainApi';
 
 export const MyProfilePage = () => {
   const [profileData, setProfileData] = useState([]);
+  const [image, setImage] = useState([]);
   const [showProfile, setShowProfile] = useState(false);
+  const [loading, setLoading] = useState(false);
+
 
   useEffect(() => {
+    setLoading(true);
     mainApi.profile()
       .then((res) => {
         if (res?.status) {
           setProfileData(res?.data);
+          setImage(res?.data?.pictures.map(url => ({ img: url })))
           setShowProfile(true)
         }
+        setLoading(false);
       })
       .catch((err) => {
         console.log(err);
+        setLoading(false);
       })
   }, [])
 
@@ -47,6 +55,9 @@ export const MyProfilePage = () => {
   return (
     <View style={styles.container}>
       <Header title={'My Profile'} />
+      {loading == true ? (
+        <Loader />
+      ) : (
       <ScrollView
         showsVerticalScrollIndicator
         contentContainerStyle={{ paddingBottom: 100 }}>
@@ -55,17 +66,18 @@ export const MyProfilePage = () => {
             caroselImageStyle={{
               borderRadius: 1000,
               resizeMode: 'cover',
-              height:250,
-              marginTop:20
+              height: 250,
+              marginTop: 20
             }}
             containerStyle={{ aspectRatio: 16 / 12 }}
-            images={profileData?.pictures}
+            images={image}
           />
           <ProfileTextComponent
             data={profileData}
           />
         </View>
       </ScrollView>
+      )}
     </View>
   );
 };

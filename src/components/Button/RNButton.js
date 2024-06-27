@@ -32,7 +32,7 @@ export const RNButton = props => {
       style={[
         {
           borderRadius: 5,
-          height: 44,
+          height: 50,
           minWidth: '36%',
           paddingHorizontal: 10,
           elevation: 4,
@@ -48,7 +48,10 @@ export const RNButton = props => {
         loading={loading}
         loadingProps={loadingStyle}
         titleStyle={[
-          {fontFamily: fontFamilyPoppins[500], color: color.bgColor},
+          {fontFamily: fontFamilyPoppins[500],
+             color: color.bgColor,
+             fontSize:12
+            },
           titleStyle,
         ]}
         buttonStyle={[

@@ -173,7 +173,6 @@ export async function sendPostURLencoded(url, obj) {
 }
 
 export async function sendAuthPostFormData(url, obj) {
-    console.log(url,obj,"<//////////");
     const token = await readData("token");
     let response = await fetch(url, {
         method: "POST",

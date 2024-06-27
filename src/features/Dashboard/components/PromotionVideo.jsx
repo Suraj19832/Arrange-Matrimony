@@ -1,13 +1,16 @@
-import {StyleSheet, Text, View} from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import React from 'react';
-import {RNText} from '../../../components';
-import {color, fontFamilyRob} from '../../../theme';
+import { RNText } from '../../../components';
+import { color, fontFamilyRob } from '../../../theme';
 import YoutubePlayer from 'react-native-youtube-iframe';
-import {cardStyles} from '../utils/cardStyle';
+import { cardStyles } from '../utils/cardStyle';
+import Video from 'react-native-video';
+
+
 export const PromotionVideo = () => {
   return (
     <View>
-      <View style={[cardStyles.container, {marginTop: 14}]}>
+      <View style={[cardStyles.container, { marginTop: 14 }]}>
         <RNText
           size={30}
           style={{
@@ -18,11 +21,19 @@ export const PromotionVideo = () => {
         </RNText>
         <RNText
           size={30}
-          style={{fontFamily: fontFamilyRob[700], color: color.dotColor}}>
+          style={{ fontFamily: fontFamilyRob[700], color: color.dotColor }}>
           Video{' '}
         </RNText>
       </View>
-      <View style={{marginHorizontal: 10}}>
+      <View style={{ marginHorizontal: 10 }}>
+        {/* <Video
+          source={{ uri: "http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" }}   // Video URL from API
+          // style={{
+          //   height:220
+          // }}
+          controls={true}  
+          height={220}// To show video controls
+        /> */}
         <YoutubePlayer
           height={220}
           // play={playing}

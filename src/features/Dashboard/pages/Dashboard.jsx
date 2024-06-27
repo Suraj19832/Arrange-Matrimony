@@ -1,5 +1,5 @@
-import { View, Text, FlatList } from 'react-native';
-import React, { useEffect, useState } from 'react';
+import { View, Text, FlatList, Dimensions } from 'react-native';
+import React, { useContext, useEffect, useState } from 'react';
 import { RNText } from '../../../components';
 import {
   ImageSliderDash,
@@ -15,84 +15,143 @@ import YoutubePlayer from 'react-native-youtube-iframe';
 import { Icon } from '@rneui/themed';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import mainApi from '../../../utils/MainApi';
+import IMAGE_URL from '../../../assets/images/exist_user.png';
+import { Loader } from '../../../components/Loader/Loader';
+import { AppContext } from '../../../config/AppContext';
+
 
 export const Dashboard = () => {
   const [profileData, setProfileData] = useState([]);
   const [profileSuggestionData, setProfileSuggestionData] = useState([]);
   const [profileRecentData, setProfileRecentData] = useState([]);
+  const [dashboardBannerData, setDashboardBannerData] = useState([]);
+  const [dashboardVideosData, setDashboardVideosData] = useState([]);
   const [showProfile, setShowProfile] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const { setUserData } = useContext(AppContext);
+
 
   useEffect(() => {
+    setLoading(true);
     mainApi.profile()
       .then((res) => {
         if (res?.status) {
           setProfileData(res?.data);
-          setShowProfile(true)
+          setUserData(res?.data);
+          setShowProfile(true);
         }
+        setLoading(false);
       })
       .catch((err) => {
         console.log(err);
+        setLoading(false);
       })
   }, [])
 
   useEffect(() => {
-    mainApi.profileSuggestion()
-    .then((res) => {
-      if (res?.status) {
-        setProfileSuggestionData(res?.data?.item);
-        console.log(res?.data?.item.length,"<================LENGTH");
-      }
-    })
-    .catch((err) => {
-      console.log(err);
-    })
-  },[])
+    setLoading(true);
+    mainApi.dashboardBanners()
+      .then((res) => {
+        if (res?.status) {
+          setDashboardBannerData(res?.data?.map(item => ({ img: item.banner })));
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setLoading(false);
+      })
+  }, [])
 
   useEffect(() => {
+    setLoading(true);
+    mainApi.profileSuggestion()
+      .then((res) => {
+        if (res?.status) {
+          setProfileSuggestionData(res?.data?.item);
+          console.log(res?.data?.item.length, "<================LENGTH");
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setLoading(false);
+      })
+  }, [])
+
+  useEffect(() => {
+    setLoading(true);
     mainApi.recentProfileSuggestion()
-    .then((res) => {
-      if (res?.status) {
-        setProfileRecentData(res?.data);
-      }
-    })
-    .catch((err) => {
-      console.log(err);
-    })
-  },[])
+      .then((res) => {
+        if (res?.status) {
+          setProfileRecentData(res?.data);
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setLoading(false);
+      })
+  }, [])
+
+  useEffect(() => {
+    setLoading(false);
+    mainApi.dashboardBanners()
+      .then((res) => {
+        if (res?.status) {
+          setDashboardVideosData(res?.data?.map(item => ({ img: item.video_url })));
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log(err);
+        setLoading(false);
+      })
+  }, [])
 
   return (
     <>
-      <FlatList
-        data={[{ key: 'Dashboard' }]}
-        showsVerticalScrollIndicator={false}
-        keyExtractor={item => item.key}
-        contentContainerStyle={{
-          backgroundColor: color.bgColor,
-          paddingBottom: 120,
-        }}
-        ListHeaderComponent={
-          <>
-            {showProfile && (
-              <MyProfileCard profileUrl={profileData?.pictures[0]} userId={profileData?.profile_id} name={`${profileData?.first_name} ${profileData?.last_name}`} />
-            )}
-            <ImageSliderDash
-             caroselImageStyle={{
-              resizeMode: 'cover',
-              height:180,
-              marginTop:20
-            }}
-             />
-          </>
-        }
-        renderItem={item => (
-          <View>
-            <RecentProfile data={profileRecentData} />
-            <ProfileSuggestion suggestionData={profileSuggestionData} />
-            <PromotionVideo />
-            {/* <RecentVisitors /> */}
-          </View>
-        )}
-      />
+      {loading == true ? (
+        <View style={{
+          backgroundColor:color.bgColor,
+          height: Dimensions.get("window").height * 1
+        }}>
+          <Loader />
+        </View>
+      ) : (
+        <FlatList
+          data={[{ key: 'Dashboard' }]}
+          showsVerticalScrollIndicator={false}
+          keyExtractor={item => item.key}
+          contentContainerStyle={{
+            backgroundColor: color.bgColor,
+            paddingBottom: 120,
+          }}
+          ListHeaderComponent={
+            <>
+              {showProfile && (
+                <MyProfileCard profileUrl={profileData?.pictures.length > 0 ? profileData?.pictures[0] : IMAGE_URL} userId={profileData?.profile_id} name={`${profileData?.first_name} ${profileData?.last_name}`} />
+              )}
+              <ImageSliderDash
+                caroselImageStyle={{
+                  resizeMode: 'cover',
+                  height: 180,
+                  marginTop: 20
+                }}
+                images={dashboardBannerData}
+              />
+            </>
+          }
+          renderItem={item => (
+            <View>
+              <RecentProfile data={profileRecentData} />
+              <ProfileSuggestion suggestionData={profileSuggestionData} />
+              <PromotionVideo />
+              {/* <RecentVisitors /> */}
+            </View>
+          )}
+        />
+      )}
     </>
   );
 };

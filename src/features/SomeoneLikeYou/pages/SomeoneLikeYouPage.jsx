@@ -7,6 +7,8 @@ import { useNavigation } from '@react-navigation/native';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import mainApi from '../../../utils/MainApi';
 import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
+import { Loader } from '../../../components/Loader/Loader';
+import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 
 
 export const SomeoneLikeYouPage = () => {
@@ -14,6 +16,11 @@ export const SomeoneLikeYouPage = () => {
   const [someoneLikeYou, setSomeoneLikeYou] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [shortList, setShortList] = useState(false);
+  const [batchCount, setBatchCount] = useState(null);
+  const [totalCount, setTotalCount] = useState(null);
+  const [totalDataPrensent, setTotalDataPrensent] = useState(null);
+  const [loading, setLoading] = useState(false);
+
 
   const handleLoadMore = () => {
     const nextPage = currentPage + 1;
@@ -25,45 +32,89 @@ export const SomeoneLikeYouPage = () => {
     SomeoneLikeYou(1);
   }, [])
 
+  const handleToggleLike = (customerId, isLiked) => {
+    mainApi.profileLike({
+      receiver_customer_id: customerId
+    })
+      .then((res) => {
+        if (res?.status) {
+          const likedStatus = res?.data; // "like" or "dislike" from API response
+          const updatedDataList = someoneLikeYou.map(item => {
+            if (item.customer_id === customerId) {
+              // Update the liked status in the item
+              return { ...item, profile_liked: likedStatus === "like" ? 1 : 0 };
+            }
+            return item;
+          });
+          setSomeoneLikeYou(updatedDataList);
+        }
+      })
+      .catch((err) => {
+        console.log(err, "<-----err");
+      });
+  };
+
   const renderLoadMoreButton = () => {
+    console.log(totalDataPrensent, "<=========totalDataPrensent");
+    console.log(totalCount, "<=========totalCount");
     return (
-      <TouchableOpacity
-        onPress={handleLoadMore}
-        style={{ alignItems: 'center' }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            borderWidth: 2,
-            paddingHorizontal: 8,
-            paddingVertical: 2,
-            borderRadius: 2,
-            borderColor: color.dotColor,
-          }}>
-          <RNText style={{ color: color.dotColor, marginRight: 10 }}>
-            View More
-          </RNText>
-          <Image source={TwoHeart} />
-        </View>
-      </TouchableOpacity>
+      <>
+        {totalDataPrensent < totalCount ? (
+          <TouchableOpacity
+            onPress={handleLoadMore}
+            style={{ alignItems: 'center' }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                borderWidth: 2,
+                paddingHorizontal: 8,
+                paddingVertical: 2,
+                borderRadius: 2,
+                borderColor: color.dotColor,
+              }}>
+              <RNText style={{ color: color.dotColor, marginRight: 10 }}>
+                View More
+              </RNText>
+              <Image source={TwoHeart} />
+            </View>
+          </TouchableOpacity>
+        ) : null}
+      </>
     );
   };
 
   const SomeoneLikeYou = (page) => {
+    setLoading(true);
     mainApi.someoneLikeYou({
       page: page
     })
       .then((res) => {
         if (res?.status) {
+          setTotalCount(res?.data?.total_count)
+          setBatchCount(res?.data?.batch_count)
           if (page === 1) {
             setSomeoneLikeYou(res?.data?.item);
+            setTotalDataPrensent(res?.data?.item.length)
           } else {
-            setSomeoneLikeYou((prevStories) => [...prevStories, ...res?.data?.item]);
+            setSomeoneLikeYou(prevStories => {
+              if (page === 1) {
+                return res?.data?.item;
+              } else {
+                const updatedData = [...prevStories, ...res?.data?.item];
+                setTotalDataPrensent(updatedData.length);
+                console.log(updatedData.length, "updatedData.length");
+                return updatedData;
+              }
+            });
+            // setSomeoneLikeYou((prevStories) => [...prevStories, ...res?.data?.item]);
           }
         }
+        setLoading(false);
       })
       .catch((err) => {
         console.log(err, "<== errr");
+        setLoading(false);
       })
   }
 
@@ -73,49 +124,60 @@ export const SomeoneLikeYouPage = () => {
 
   return (
     <View style={styles.container}>
-    <Header title={'Someone Like You'} isBorderLine rightIcon />
-      <FlatList
-        data={someoneLikeYou}
-        renderItem={({ item }) => {
-          return (
-            <View style={{
-              marginBottom:10
-            }}>
-              <ProfileCard
-                DataList={item}
-              />
-              <View
-                style={{
-                  flexDirection: 'row',
-                  marginHorizontal: 10,
-                  marginVertical: 10,
-                  justifyContent:"space-between"
-                }}>
-                <View style={{ 
-                  // flex: 1 
-                  width:"40%"
+      <Header title={'Someone Like You'} isBorderLine rightIcon />
+      {loading == true ? (
+        <Loader />
+      ) : (
+        <>
+          {someoneLikeYou.length < 0 ? (
+            <FlatList
+              data={someoneLikeYou}
+              renderItem={({ item }) => {
+                return (
+                  <View style={{
+                    marginBottom: 10
                   }}>
-                  <NormalButton onPress={() => {
-                    handleShowDetails(item?.profile_id)
-                  }}>Full Details</NormalButton>
-                </View>
-                <View style={{
-                  //  flex: 1
-                  width:"60%"
-                    }}>
-                  <RNButton
-                  onPress={() => {
-                    setShortList(!shortList)
-                  }}
-                  >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
-                </View>
-              </View>
-            </View>
-          )
-        }}
-        ListFooterComponent={renderLoadMoreButton}
-
-      />
+                    <ProfileCard
+                      DataList={item}
+                      onToggleLike={handleToggleLike}
+                    />
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        marginHorizontal: 10,
+                        marginVertical: 10,
+                        justifyContent: "space-between",
+                        alignItems: "center"
+                      }}>
+                      <View style={{
+                        // flex: 1 
+                        width: "40%"
+                      }}>
+                        <NormalButton onPress={() => {
+                          handleShowDetails(item?.profile_id)
+                        }}>Full Details</NormalButton>
+                      </View>
+                      <View style={{
+                        //  flex: 1
+                        width: "60%"
+                      }}>
+                        <RNButton
+                          onPress={() => {
+                            setShortList(!shortList)
+                          }}
+                        >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                      </View>
+                    </View>
+                  </View>
+                )
+              }}
+              ListFooterComponent={renderLoadMoreButton}
+            />
+          ) : (
+            <NoDataFound message={"bzkaccadcdscds"} />
+          )}
+        </>
+      )}
     </View>
   );
 };

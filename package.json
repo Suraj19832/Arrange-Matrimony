@@ -35,6 +35,7 @@
     "react-native-screens": "^3.31.1",
     "react-native-svg": "^15.3.0",
     "react-native-vector-icons": "^10.1.0",
+    "react-native-video": "^6.3.0",
     "react-native-webview": "^13.10.2",
     "react-native-youtube-iframe": "^2.3.0",
     "rn-range-slider": "^2.2.2"

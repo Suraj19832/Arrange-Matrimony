@@ -10,7 +10,7 @@ export const ProfileCard = ({ data }) => {
     <View style={style.container}>
       <LinearGradient
         colors={[color.linPink1, color.linPink2]}
-        start={{ x: 0.0, y: 1.0 }}
+        start={{ x: 0.0, y: 0.0 }}
         end={{ x: 1.0, y: 1.0 }}
         style={{
           padding: 6,

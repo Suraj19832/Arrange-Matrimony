@@ -7,12 +7,17 @@ import { useNavigation } from '@react-navigation/native';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import mainApi from '../../../utils/MainApi';
 import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
+import { Loader } from '../../../components/Loader/Loader';
 
 export const ShortListPage = () => {
   const navigation = useNavigation()
   const [shortList, setShortList] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [shortListRemove, setShortListRemove] = useState(false);
+  const [batchCount, setBatchCount] = useState(null);
+  const [totalCount, setTotalCount] = useState(null);
+  const [loading, setLoading] = useState(false);
+  const [totalDataPrensent, setTotalDataPrensent] = useState(null);
 
   const handleLoadMore = () => {
     const nextPage = currentPage + 1;
@@ -26,43 +31,64 @@ export const ShortListPage = () => {
 
   const renderLoadMoreButton = () => {
     return (
-      <TouchableOpacity
-        onPress={handleLoadMore}
-        style={{ alignItems: 'center' }}>
-        <View
-          style={{
-            flexDirection: 'row',
-            alignItems: 'center',
-            borderWidth: 2,
-            paddingHorizontal: 8,
-            paddingVertical: 2,
-            borderRadius: 2,
-            borderColor: color.dotColor,
-          }}>
-          <RNText style={{ color: color.dotColor, marginRight: 10 }}>
-            View More
-          </RNText>
-          <Image source={TwoHeart} />
-        </View>
-      </TouchableOpacity>
+      <>
+        {totalDataPrensent < totalCount ? (
+          <TouchableOpacity
+            onPress={handleLoadMore}
+            style={{ alignItems: 'center' }}>
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                borderWidth: 2,
+                paddingHorizontal: 8,
+                paddingVertical: 2,
+                borderRadius: 2,
+                borderColor: color.dotColor,
+              }}>
+              <RNText style={{ color: color.dotColor, marginRight: 10 }}>
+                View More
+              </RNText>
+              <Image source={TwoHeart} />
+            </View>
+          </TouchableOpacity>
+        ) : null}
+      </>
+
     );
   };
 
   const ShortList = (page) => {
+    setLoading(true);
     mainApi.shortList({
       page: page
     })
       .then((res) => {
         if (res?.status) {
+          setTotalCount(res?.data?.total_count)
+          setBatchCount(res?.data?.batch_count)
           if (page == 1) {
             setShortList(res?.data?.item);
+            setTotalDataPrensent(res?.data?.item.length)
           } else {
-            setShortList((prevStories) => [...prevStories, ...res?.data?.item]);
+            setShortList(prevStories => {
+              if (page === 1) {
+                return res?.data?.item;
+              } else {
+                const updatedData = [...prevStories, ...res?.data?.item];
+                setTotalDataPrensent(updatedData.length);
+                console.log(updatedData.length,"updatedData.length");
+                return updatedData;
+              }
+            });
+            // setShortList((prevStories) => [...prevStories, ...res?.data?.item]);
           }
         }
+        setLoading(false);
       })
       .catch((err) => {
         console.log(err, "<== errr");
+        setLoading(false);
       })
   }
 
@@ -75,49 +101,53 @@ export const ShortListPage = () => {
   return (
     <View style={styles.container}>
       <Header title={'Shortlist'} isBorderLine rightIcon />
-      <FlatList
-        style={{
-          paddingHorizontal: 5
-        }}
-        data={shortList}
-        renderItem={({ item }) => {
-          return (
-            <View style={{
-              marginBottom: 10
-            }}>
-              <ProfileCard DataList={item} />
-              <View
-                style={{
-                  flexDirection: 'row',
-                  marginHorizontal: 10,
-                  marginVertical: 10,
-                  justifyContent: "space-between"
-                }}>
-                <View style={{
-                  // flex: 1 
-                  width: "40%"
-                }}>
-                  <NormalButton onPress={() => {
-                    handleShowDetails(item?.profile_id)
-                  }}>Full Details</NormalButton>
-                </View>
-                <View style={{
-                  //  flex: 1
-                  width: "60%"
-                }}>
-                  <RNButton
-                    onPress={() => {
-                      setShortListRemove(!shortListRemove)
-                    }}
-                  >{shortListRemove ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+      {loading == true ? (
+        <Loader />
+      ) : (
+        <FlatList
+          style={{
+            paddingHorizontal: 5
+          }}
+          data={shortList}
+          renderItem={({ item }) => {
+            return (
+              <View style={{
+                marginBottom: 10
+              }}>
+                <ProfileCard DataList={item} />
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    marginHorizontal: 10,
+                    marginVertical: 10,
+                    justifyContent: "space-between"
+                  }}>
+                  <View style={{
+                    // flex: 1 
+                    width: "40%"
+                  }}>
+                    <NormalButton onPress={() => {
+                      handleShowDetails(item?.profile_id)
+                    }}>Full Details</NormalButton>
+                  </View>
+                  <View style={{
+                    //  flex: 1
+                    width: "60%"
+                  }}>
+                    <RNButton
+                      onPress={() => {
+                        setShortListRemove(!shortListRemove)
+                      }}
+                    >{shortListRemove ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                  </View>
                 </View>
               </View>
-            </View>
-          )
-        }}
-        ListFooterComponent={renderLoadMoreButton}
+            )
+          }}
+          ListFooterComponent={renderLoadMoreButton}
 
-      />
+        />
+      )}
     </View>
   );
 };
