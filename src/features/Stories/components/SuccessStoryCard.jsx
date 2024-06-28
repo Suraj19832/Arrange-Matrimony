@@ -2,10 +2,11 @@ import { Dimensions, Image as RNImage, StyleSheet, View } from 'react-native';
 import React from 'react';
 import LinearGradient from 'react-native-linear-gradient';
 import { RNText } from '../../../components';
-import { color } from '../../../theme';
+import { color, fontFamilyPoppins } from '../../../theme';
 import { Image } from '@rneui/themed';
 import { IMAGE_URL } from '../../../utils/urls';
 import HeartIcon from '../../../assets/images/red_heart.png';
+import { FirstLetterUppercase } from '../../../utils/utils';
 export const SuccessStoryCard = ({ index, dataLength, data }) => {
   
   return (
@@ -72,13 +73,13 @@ export const SuccessStoryCard = ({ index, dataLength, data }) => {
           </View>
           <View style={{ justifyContent: 'center', alignItems: 'center' }}>
             <RNText fontWeight={600} size={12} style={styles.textStyle}>
-              {data?.bride_first_name} {data?.bride_middle_name} {data?.bride_first_name}
+              {FirstLetterUppercase(data?.bride_first_name)} {FirstLetterUppercase(data?.bride_middle_name)} {FirstLetterUppercase(data?.bride_first_name)}
             </RNText>
             <RNText fontWeight={400} size={12} style={styles.textStyle}>
               weds
             </RNText>
             <RNText fontWeight={600} size={12} style={styles.textStyle}>
-              {data?.groom_first_name} {data?.groom_middle_name} {data?.groom_last_name}
+              {FirstLetterUppercase(data?.groom_first_name)} {FirstLetterUppercase(data?.groom_middle_name)} {FirstLetterUppercase(data?.groom_last_name)}
             </RNText>
           </View>
         </View>
@@ -104,5 +105,6 @@ const styles = StyleSheet.create({
   textStyle: {
     color: color.textColorStory,
     textAlign: 'center',
+    fontStyle: fontFamilyPoppins[400]
   },
 });

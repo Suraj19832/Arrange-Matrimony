@@ -17,6 +17,7 @@ import { useDrawerStatus } from '@react-navigation/drawer';
 import mainApi from '../../../utils/MainApi';
 import { Loader } from '../../../components/Loader/Loader';
 import { AppContext } from '../../../config/AppContext';
+import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 
 
 export const Dashboard = () => {
@@ -112,7 +113,7 @@ export const Dashboard = () => {
     <>
       {loading == true ? (
         <View style={{
-          backgroundColor:color.bgColor,
+          backgroundColor: color.bgColor,
           height: Dimensions.get("window").height * 1
         }}>
           <Loader />
@@ -131,20 +132,33 @@ export const Dashboard = () => {
               {showProfile && (
                 <MyProfileCard profileUrl={profileData?.pictures[0]} userId={profileData?.profile_id} name={`${profileData?.first_name} ${profileData?.last_name}`} />
               )}
-              <ImageSliderDash
-                caroselImageStyle={{
-                  resizeMode: 'cover',
-                  height: 180,
-                  marginTop: 20
-                }}
-                images={dashboardBannerData}
-              />
+              <View style={{
+                marginTop: 20
+              }}>
+                <ImageSliderDash
+                  caroselImageStyle={{
+                    resizeMode: 'cover',
+                    height: 180,
+                    marginTop: 5
+                  }}
+                  images={dashboardBannerData}
+                />
+              </View>
             </>
           }
           renderItem={item => (
             <View>
-              <RecentProfile data={profileRecentData} />
-              <ProfileSuggestion suggestionData={profileSuggestionData} />
+              {profileRecentData?.length > 0 ? (
+                <RecentProfile data={profileRecentData} />
+              ) : (
+                null
+              )}
+
+              {profileSuggestionData?.length > 0 ? (
+                <ProfileSuggestion suggestionData={profileSuggestionData} />
+              ) : (
+                null
+              )}
               <PromotionVideo />
               {/* <RecentVisitors /> */}
             </View>

@@ -7,6 +7,7 @@ import { FlatList } from 'react-native-gesture-handler';
 import { useNavigation } from '@react-navigation/native';
 import mainApi from '../../../utils/MainApi';
 import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
+import TwoHeart from '../../../assets/images/two_heart.png';
 
 export const SearchResultPage = ({ route }) => {
   let searchResult = route?.params
@@ -31,7 +32,7 @@ export const SearchResultPage = ({ route }) => {
   }, [])
 
   const SearchResultsListing = (page) => {
-    mainApi.searchProfileList({
+    console.log({
       page:1,      
       caste_id: searchResult?.data?.caste_id,
       max_age: searchResult?.data?.max_age,
@@ -39,20 +40,28 @@ export const SearchResultPage = ({ route }) => {
       profession: searchResult?.data?.profession,
       religion_id: searchResult?.data?.religion_id
     })
+    mainApi.searchProfileList({
+      page:1,      
+      caste_id: searchResult?.data?.caste_id,
+      max_age: searchResult?.data?.max_age,
+      min_age: searchResult?.data?.min_age,
+      profession: JSON.stringify(searchResult?.data?.profession),
+      religion_id: searchResult?.data?.religion_id
+    })
       .then((res) => {
-        console.log(res,"<==========RES");
+        console.log(res?.data?.items,"<==========RES");
         if (res?.status) {
           setTotalCount(res?.data?.total_count)
           setBatchCount(res?.data?.batch_count)
           if (page === 1) {
-            setSearchResults(res?.data?.item);
-            setTotalDataPrensent(res?.data?.item?.length)
+            setSearchResults(res?.data?.items);
+            setTotalDataPrensent(res?.data?.items?.length)
           } else {
             setSearchResults(prevStories => {
               if (page === 1) {
-                return res?.data?.item;
+                return res?.data?.items;
               } else {
-                const updatedData = [...prevStories, ...res?.data?.item];
+                const updatedData = [...prevStories, ...res?.data?.items];
                 setTotalDataPrensent(updatedData?.length);
                 console.log(updatedData?.length,"updatedData.length");
                 return updatedData;

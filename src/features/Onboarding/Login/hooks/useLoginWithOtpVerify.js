@@ -92,17 +92,26 @@ const useLoginWithOtpVerify = (data) => {
   const HandleResendOtp = () => {
     // setValue("");
     setIsLoadingResend(true);
+    console.log(
+      data?.login ? 
+      data?.mobile : data?.data?.mobile
+    )
     try {
       auth()
-        .signInWithPhoneNumber(`+91 ${data?.mobile}`)
+        .signInWithPhoneNumber(`+91 ${
+          data?.login ? 
+          data?.mobile : data?.data?.mobile
+        }`)
         .then((id) => {
           if (id) {
+            console.log(id,"<==========ID FIREBASE");
             setIsLoadingResend(false);
           }
         })
         .catch((error) => {
           setIsLoadingResend(false);
           console.log(error, "<><><><>err")
+          alert(error)
         });
     } catch (error) {
       alert(error);

@@ -21,7 +21,7 @@ const mainApi = {
     },
     profileSuggestion: function (page) {
         const url = `${appConfig.BASE_URL}user/profile-suggestion`;
-        return sendAuthorizeGetRequest(url,page);
+        return sendAuthorizeGetRequest(url, page);
     },
     recentProfileSuggestion: function () {
         const url = `${appConfig.BASE_URL}user/recent-profile`;
@@ -85,11 +85,15 @@ const mainApi = {
     },
     searchProfileList: function (data) {
         const url = `${appConfig.BASE_URL}user/search`;
-        return sendAuthPostFormData(url, data);
+       return sendAuthPostFormData(url, data);
     },
     contactUs: function (data) {
         const url = `${appConfig.BASE_URL}user/contact-us`;
         return sendAuthPostFormData(url, data);
+    },
+    notioficationListing: function (data) {
+        const url = `${appConfig.BASE_URL}user/notifications`;
+        return sendAuthorizeGetRequest(url, data);
     },
 };
 export default mainApi;

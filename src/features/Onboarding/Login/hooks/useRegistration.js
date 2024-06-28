@@ -2,6 +2,7 @@ import { useNavigation } from '@react-navigation/native';
 import { useState } from 'react';
 import auth from "@react-native-firebase/auth";
 import { readData } from '../../../../utils/utils';
+import { Alert } from 'react-native';
 
 const useRegistration = () => {
   const navigation = useNavigation();
@@ -131,6 +132,7 @@ const useRegistration = () => {
         })
         .catch((error) => {
           console.log(error, "<><><><>err")
+          alert(error)
         });
       // navigation.navigate('LoginWithPassword', { data: obj });
     }
@@ -145,7 +147,6 @@ const useRegistration = () => {
     mobile,
     email,
     password,
-    isShowPassword,
     isDisabledButton,
     isLoading,
     handleFirstName,

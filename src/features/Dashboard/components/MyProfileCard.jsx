@@ -23,7 +23,8 @@ export const MyProfileCard = ({ profileUrl, userId, name }) => {
               marginRight: 12,
               height: 60,
               width:60,
-              objectFit:"contain"
+              objectFit:"contain",
+              borderWidth:0.5
             }}
             source={
               profileUrl
@@ -62,12 +63,12 @@ export const MyProfileCard = ({ profileUrl, userId, name }) => {
 };
 const styles = StyleSheet.create({
   container: {
-    width: '85%',
-    alignSelf: 'center',
+    width: '84%',
+    marginLeft:"8%",
     borderRadius: 30,
     paddingHorizontal: 10,
     minHeight: 80,
-    marginTop: 12,
+    marginTop: 25,
     paddingVertical: 10,
   },
   premiumContainer: {

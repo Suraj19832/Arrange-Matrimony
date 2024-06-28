@@ -8,6 +8,7 @@ import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
 import mainApi from '../../../utils/MainApi';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import { Loader } from '../../../components/Loader/Loader';
+import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 
 export const SuggestionPage = () => {
   const navigation = useNavigation()
@@ -78,11 +79,11 @@ export const SuggestionPage = () => {
               } else {
                 const updatedData = [...prevStories, ...res?.data?.item];
                 setTotalDataPrensent(updatedData.length);
-                console.log(updatedData.length,"updatedData.length");
+                console.log(updatedData.length, "updatedData.length");
                 return updatedData;
               }
             });
-            
+
           }
         }
         setLoading(false);
@@ -102,7 +103,7 @@ export const SuggestionPage = () => {
       shortlist_customer_id: custId
     })
       .then((res) => {
-        if(res?.status){
+        if (res?.status) {
           ProfileSuggestion(currentPage);
         }
       })
@@ -131,53 +132,58 @@ export const SuggestionPage = () => {
       {loading == true ? (
         <Loader />
       ) : (
-        <FlatList
-          style={{
-            paddingHorizontal: 5
-          }}
-          data={profileSuggestion}
-          renderItem={({ item }) => {
-            return (
-              <View style={{
-                marginBottom: 10
-              }}>
-                <ProfileCard
-                  DataList={item}
-                  onToggleLike={handleToggleLike}
-                />
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    marginHorizontal: 10,
-                    marginVertical: 10,
-                    justifyContent: "space-between"
-                  }}>
+        <>
+          {profileSuggestion?.length > 0 ? (
+            <FlatList
+              style={{
+                paddingHorizontal: 5
+              }}
+              data={profileSuggestion}
+              renderItem={({ item }) => {
+                return (
                   <View style={{
-                    // flex: 1 
-                    width: "40%"
+                    marginBottom: 10
                   }}>
-                    <NormalButton onPress={() => {
-                      handleShowDetails(item?.profile_id)
-                    }}>Full Details</NormalButton>
+                    <ProfileCard
+                      DataList={item}
+                      onToggleLike={handleToggleLike}
+                    />
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        marginHorizontal: 10,
+                        marginVertical: 10,
+                        justifyContent: "space-between"
+                      }}>
+                      <View style={{
+                        // flex: 1 
+                        width: "40%"
+                      }}>
+                        <NormalButton onPress={() => {
+                          handleShowDetails(item?.profile_id)
+                        }}>Full Details</NormalButton>
+                      </View>
+                      <View style={{
+                        //  flex: 1
+                        width: "60%"
+                      }}>
+                        <RNButton
+                          onPress={() => {
+                            // setShortList(!shortList)
+                            HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
+                          }}
+                        >{item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                      </View>
+                    </View>
                   </View>
-                  <View style={{
-                    //  flex: 1
-                    width: "60%"
-                  }}>
-                    <RNButton
-                      onPress={() => {
-                        // setShortList(!shortList)
-                        HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
-                      }}
-                    >{item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
-                  </View>
-                </View>
-              </View>
-            )
-          }}
-          ListFooterComponent={renderLoadMoreButton}
-
-        />
+                )
+              }}
+              ListFooterComponent={renderLoadMoreButton}
+            />
+          ) : (
+            <NoDataFound message={"No Suggestions Found"}/>
+          )}
+        </>
       )}
     </View>
   );

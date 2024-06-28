@@ -1,10 +1,11 @@
-import {FlatList, ImageBackground, StyleSheet, Text, View} from 'react-native';
-import React from 'react';
-import {color} from '../../../theme';
+import { FlatList, ImageBackground, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { color } from '../../../theme';
 import MarriageBro from '../../../assets/images/marriage_bg.png';
-import {Header, RNText} from '../../../components';
-import {NotificationCard} from '../components';
+import { Header, RNText } from '../../../components';
+import { NotificationCard } from '../components';
 import moment from 'moment';
+import mainApi from '../../../utils/MainApi';
 
 const getHeaderTitle = date => {
   const today = new Date().toDateString();
@@ -18,9 +19,9 @@ const getHeaderTitle = date => {
   }
 };
 const notifications = [
-  {id: 1, title: 'Notification 1', date: new Date()},
-  {id: 2, title: 'Notification 2', date: new Date()},
-  {id: 3, title: 'Notification 2', date: new Date()},
+  { id: 1, title: 'Notification 1', date: new Date() },
+  { id: 2, title: 'Notification 2', date: new Date() },
+  { id: 3, title: 'Notification 2', date: new Date() },
   {
     id: 4,
     title: 'Notification 3',
@@ -48,7 +49,7 @@ const notifications = [
   },
   // Add more notifications with different dates here
 ];
-export const NotificationPage = ({}) => {
+export const NotificationPage = ({ }) => {
   const groupedNotifications = notifications.reduce((acc, notification) => {
     const date = notification.date.toDateString();
     if (!acc[date]) {
@@ -62,24 +63,43 @@ export const NotificationPage = ({}) => {
     title: getHeaderTitle(date),
     data: groupedNotifications[date],
   }));
+
+  useEffect(() => {
+    console.log({
+      page: 1,
+      date: moment(new Date()).format('DD-MM-YYYY')
+    });
+    mainApi.notioficationListing({
+      page: 1,
+      date: "2024-06-26"
+    })
+      .then((res) => {
+        console.log(res);
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+  }, [])
+
+
   return (
     <ImageBackground
       source={MarriageBro}
-      style={{height: '100%', backgroundColor: color.bgColor}}>
+      style={{ height: '100%', backgroundColor: color.bgColor }}>
       <Header title={'Notifications'} isBorderLine />
       <FlatList
         data={notificationData}
         keyExtractor={(item, index) => index.toString()}
-        renderItem={({item}) => (
+        renderItem={({ item }) => (
           <View>
-            <RNText fontWeight={600} size={13} style={{paddingLeft: 10}}>
+            <RNText fontWeight={600} size={13} style={{ paddingLeft: 10 }}>
               {/* {item.title} */}
               {moment(new Date()).format('MMMM D, YYYY')}
             </RNText>
             <FlatList
               data={item.data}
               keyExtractor={(notification, index) => notification.id.toString()}
-              renderItem={({notification}) => (
+              renderItem={({ notification }) => (
                 // <NotificationItem title={notification.title} />
                 <NotificationCard />
               )}
@@ -92,5 +112,5 @@ export const NotificationPage = ({}) => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: color.bgColor},
+  container: { flex: 1, backgroundColor: color.bgColor },
 });

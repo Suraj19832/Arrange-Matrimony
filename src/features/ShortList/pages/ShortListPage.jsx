@@ -8,6 +8,7 @@ import TwoHeart from '../../../assets/images/two_heart.png';
 import mainApi from '../../../utils/MainApi';
 import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
 import { Loader } from '../../../components/Loader/Loader';
+import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 
 export const ShortListPage = () => {
   const navigation = useNavigation()
@@ -77,7 +78,7 @@ export const ShortListPage = () => {
               } else {
                 const updatedData = [...prevStories, ...res?.data?.item];
                 setTotalDataPrensent(updatedData.length);
-                console.log(updatedData.length,"updatedData.length");
+                console.log(updatedData.length, "updatedData.length");
                 return updatedData;
               }
             });
@@ -104,49 +105,54 @@ export const ShortListPage = () => {
       {loading == true ? (
         <Loader />
       ) : (
-        <FlatList
-          style={{
-            paddingHorizontal: 5
-          }}
-          data={shortList}
-          renderItem={({ item }) => {
-            return (
-              <View style={{
-                marginBottom: 10
-              }}>
-                <ProfileCard DataList={item} />
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    marginHorizontal: 10,
-                    marginVertical: 10,
-                    justifyContent: "space-between"
-                  }}>
+        <>
+          {shortList?.length > 0 ? (
+            <FlatList
+              style={{
+                paddingHorizontal: 5
+              }}
+              data={shortList}
+              renderItem={({ item }) => {
+                return (
                   <View style={{
-                    // flex: 1 
-                    width: "40%"
+                    marginBottom: 10
                   }}>
-                    <NormalButton onPress={() => {
-                      handleShowDetails(item?.profile_id)
-                    }}>Full Details</NormalButton>
+                    <ProfileCard DataList={item} />
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        marginHorizontal: 10,
+                        marginVertical: 10,
+                        justifyContent: "space-between"
+                      }}>
+                      <View style={{
+                        // flex: 1 
+                        width: "40%"
+                      }}>
+                        <NormalButton onPress={() => {
+                          handleShowDetails(item?.profile_id)
+                        }}>Full Details</NormalButton>
+                      </View>
+                      <View style={{
+                        //  flex: 1
+                        width: "60%"
+                      }}>
+                        <RNButton
+                          onPress={() => {
+                            setShortListRemove(!shortListRemove)
+                          }}
+                        >{shortListRemove ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                      </View>
+                    </View>
                   </View>
-                  <View style={{
-                    //  flex: 1
-                    width: "60%"
-                  }}>
-                    <RNButton
-                      onPress={() => {
-                        setShortListRemove(!shortListRemove)
-                      }}
-                    >{shortListRemove ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
-                  </View>
-                </View>
-              </View>
-            )
-          }}
-          ListFooterComponent={renderLoadMoreButton}
-
-        />
+                )
+              }}
+              ListFooterComponent={renderLoadMoreButton}
+            />
+          ) : (
+            <NoDataFound message={"No Shortlists Found"} />
+          )}
+        </>
       )}
     </View>
   );
