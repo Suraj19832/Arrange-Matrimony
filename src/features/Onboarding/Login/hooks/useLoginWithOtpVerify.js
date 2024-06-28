@@ -6,12 +6,15 @@ import {
 } from 'react-native-confirmation-code-field';
 import mainApi from '../../../../utils/MainApi';
 import { writeData } from '../../../../utils/utils';
+import auth from "@react-native-firebase/auth";
+
 
 const useLoginWithOtpVerify = (data) => {
   const CELL_COUNT = 6;
   const navigation = useNavigation();
   const [otpValue, setValue] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingResend, setIsLoadingResend] = useState(false);
   const codeFieldRef = useBlurOnFulfill({ otpValue, cellCount: CELL_COUNT });
   const [props, getCellOnLayoutHandler] = useClearByFocusCell({
     otpValue,
@@ -85,6 +88,27 @@ const useLoginWithOtpVerify = (data) => {
       setIsLoading(false);
     }
   };
+
+  const HandleResendOtp = () => {
+    // setValue("");
+    setIsLoadingResend(true);
+    try {
+      auth()
+        .signInWithPhoneNumber(`+91 ${data?.mobile}`)
+        .then((id) => {
+          if (id) {
+            setIsLoadingResend(false);
+          }
+        })
+        .catch((error) => {
+          setIsLoadingResend(false);
+          console.log(error, "<><><><>err")
+        });
+    } catch (error) {
+      alert(error);
+      setIsLoadingResend(false);
+    }
+  };
   return {
     otpValue,
     setValue,
@@ -93,7 +117,9 @@ const useLoginWithOtpVerify = (data) => {
     handleVerifyOtp,
     getCellOnLayoutHandler,
     props,
-    isLoading
+    isLoading,
+    HandleResendOtp,
+    isLoadingResend
   };
 };
 export default useLoginWithOtpVerify;

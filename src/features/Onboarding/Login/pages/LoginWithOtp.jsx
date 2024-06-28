@@ -2,7 +2,7 @@
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import React from 'react';
 import { RNButton, RNCard, RNInput, RNText } from '../../../../components';
-import { color, fontFamilyAbel, fontFamilyPoppins } from '../../../../theme';
+import { color, fontFamilyAbel, fontFamilyPoppins, fontFamilyRob } from '../../../../theme';
 import { Icon, Image } from '@rneui/themed';
 import { useState } from 'react';
 import WeddingIcon from '../../../../assets/images/wedding_image.png';
@@ -17,7 +17,8 @@ export const LoginWithOtp = () => {
     handleSignIn,
     handleMobileNumber,
     validationError,
-    isLoading
+    isLoading,
+    handleLoginViaPassword
   } = useLoginWithOtp();
   return (
     <View style={style.container}>
@@ -60,6 +61,34 @@ export const LoginWithOtp = () => {
             </View>
             <View
               style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                marginHorizontal: 20,
+                marginLeft: 20,
+                paddingBottom: 20,
+              }}>
+              <RNText
+                onPress={handleLoginViaPassword}
+                style={{
+                  color: color.redColor,
+                  fontFamily: fontFamilyRob[700],
+                  fontSize: 12,
+                }}>
+                Login Via Password
+              </RNText>
+              <RNButton onPress={handleSignIn}>
+              {isLoading == true ? (
+                  <ActivityIndicator size={25} color={color.bgColor} />
+                  // "Loading..."
+                ) : (
+                  "Sign In"
+                )}
+                
+                </RNButton>
+            </View>
+            {/* <View
+              style={{
                 alignItems: 'center',
                 marginLeft: 20,
                 paddingBottom: 20,
@@ -72,7 +101,7 @@ export const LoginWithOtp = () => {
                   "Sign In"
                 )}
                 </RNButton>
-            </View>
+            </View> */}
           </RNCard>
         </View>
         <View style={{ alignItems: 'center', marginTop: '20%' }}>

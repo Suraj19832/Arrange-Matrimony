@@ -3,6 +3,7 @@ import React from 'react';
 import { RNCard, RNText } from '../../../components';
 import { Icon, Image } from '@rneui/themed';
 import { color } from '../../../theme';
+import IMAGE_URL from '../../../assets/images/exist_user.png';
 
 export const MyProfileCard = ({ profileUrl, userId, name }) => {
   return (
@@ -18,16 +19,18 @@ export const MyProfileCard = ({ profileUrl, userId, name }) => {
             PlaceholderContent={<ActivityIndicator />}
             style={{
               borderRadius: 1000,
-              aspectRatio: 1 / 1,
+              // aspectRatio: 1 / 1,
               marginRight: 12,
               height: 60,
+              width:60,
+              objectFit:"contain"
             }}
             source={
               profileUrl
                 ? {
                   uri: profileUrl,
                 }
-                : null
+                : IMAGE_URL
             }
           />
           <View style={{ flex: 1 }}>

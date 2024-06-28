@@ -58,7 +58,7 @@ const useLoginWithOtp = () => {
               .then((id) => {
                 if (id) {
                   setIsLoading(false);
-                  navigation.navigate('OtpVerify', { verificationId: id, login: true,mobile: mobileNumber });
+                  navigation.navigate('OtpVerify', { verificationId: id, login: true, mobile: mobileNumber });
                 }
               })
               .catch((error) => {
@@ -71,11 +71,17 @@ const useLoginWithOtp = () => {
           }
         })
         .catch((err) => {
-          console.log(err,"<============ERRORRRR");
+          console.log(err, "<============ERRORRRR");
           setIsLoading(false);
         })
     }
   };
+
+  const handleLoginViaPassword = () => {
+    navigation.navigate('LoginWithPassword');
+  };
+
+
   const handleNavigateToRegister = () => {
     navigation.navigate('AppIntroSlider');
   };
@@ -88,7 +94,8 @@ const useLoginWithOtp = () => {
     handleMobileNumber,
     handleNavigateToRegister,
     validationError,
-    isLoading
+    isLoading,
+    handleLoginViaPassword
   };
 };
 export default useLoginWithOtp;

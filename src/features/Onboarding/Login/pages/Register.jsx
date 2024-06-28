@@ -14,6 +14,7 @@ import { AppDimensions } from '../../../../utils/AppDimensions';
 import { Loader } from '../../../../components/Loader/Loader';
 
 export const Register = () => {
+  const [isShowPassword, setIsShowPassword] = useState(true);
   const {
     mobile,
     email,
@@ -25,10 +26,8 @@ export const Register = () => {
     handleLastName,
     handleMobileNumber,
     handlePassword,
-    handleShowPassword,
     lastName,
     password,
-    isShowPassword,
     handleNext,
     handleNavigateToSignIn,
     validationError
@@ -113,7 +112,7 @@ export const Register = () => {
                     type="material-community"
                     name={!isShowPassword ? 'eye' : 'eye-off'}
                     color={color.redColor}
-                    onPress={handleShowPassword}
+                    onPress={() => setIsShowPassword(!isShowPassword)}
                   />
                 }
                 errorMessage={validationError?.password}

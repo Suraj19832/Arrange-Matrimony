@@ -15,7 +15,6 @@ import YoutubePlayer from 'react-native-youtube-iframe';
 import { Icon } from '@rneui/themed';
 import { useDrawerStatus } from '@react-navigation/drawer';
 import mainApi from '../../../utils/MainApi';
-import IMAGE_URL from '../../../assets/images/exist_user.png';
 import { Loader } from '../../../components/Loader/Loader';
 import { AppContext } from '../../../config/AppContext';
 
@@ -130,7 +129,7 @@ export const Dashboard = () => {
           ListHeaderComponent={
             <>
               {showProfile && (
-                <MyProfileCard profileUrl={profileData?.pictures.length > 0 ? profileData?.pictures[0] : IMAGE_URL} userId={profileData?.profile_id} name={`${profileData?.first_name} ${profileData?.last_name}`} />
+                <MyProfileCard profileUrl={profileData?.pictures[0]} userId={profileData?.profile_id} name={`${profileData?.first_name} ${profileData?.last_name}`} />
               )}
               <ImageSliderDash
                 caroselImageStyle={{

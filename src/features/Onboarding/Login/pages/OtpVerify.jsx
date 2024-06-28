@@ -1,14 +1,15 @@
-import {ActivityIndicator, Platform, ScrollView, StyleSheet, Text, View} from 'react-native';
+import { ActivityIndicator, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import OtpVerifyImage from '../../../../assets/images/otp_verify.png';
-import {Image} from '@rneui/themed';
-import {color, fontFamilyAbel, fontFamilyRob} from '../../../../theme';
-import {Header, RNButton, RNText} from '../../../../components';
+import { Image } from '@rneui/themed';
+import { color, fontFamilyAbel, fontFamilyRob } from '../../../../theme';
+import { Header, RNButton, RNText } from '../../../../components';
 import useLoginWithOtpVerify from '../hooks/useLoginWithOtpVerify';
-import {CodeField, Cursor} from 'react-native-confirmation-code-field';
+import { CodeField, Cursor } from 'react-native-confirmation-code-field';
+import { Loader } from '../../../../components/Loader/Loader';
 export const OtpVerify = ({ route }) => {
   const data = route.params;
-  console.log(data,"<===================DATAAAAAAAAAAAAAAA");
+  console.log(data, "<===================DATAAAAAAAAAAAAAAA");
   const {
     codeFieldRef,
     CELL_COUNT,
@@ -18,90 +19,98 @@ export const OtpVerify = ({ route }) => {
     getCellOnLayoutHandler,
     props,
     isLoading,
+    isLoadingResend,
+    HandleResendOtp
   } = useLoginWithOtpVerify(data);
 
   return (
     <View style={styles.container}>
       <Header />
-      <ScrollView showsVerticalScrollIndicator={false}>
-        <View style={styles.innerContainer}>
-          <Image source={OtpVerifyImage} style={{height: 150, width: 145}} />
-          <RNText
-            style={{
-              fontFamily: fontFamilyAbel[400],
-              fontSize: 30,
-              color: color.redColor,
-              marginVertical: 20,
-            }}>
-            OTP Verification
-          </RNText>
-          <View style={{maxWidth: '70%'}}>
+      {isLoadingResend == true ? (
+        <Loader />
+      ) : (
+        <ScrollView showsVerticalScrollIndicator={false}>
+          <View style={styles.innerContainer}>
+            <Image source={OtpVerifyImage} style={{ height: 150, width: 145 }} />
             <RNText
-              fontWeight={400}
-              size={12}
-              style={{color: color.textTertiaryColor}}>
-              Please Enter Verification code sent to your{' '}
-            </RNText>
-            <RNText
-              fontWeight={600}
-              size={12}
               style={{
-                color: color.textTertiaryColor,
-                textAlign: 'center',
-                // paddingTop: 10,
+                fontFamily: fontFamilyAbel[400],
+                fontSize: 30,
+                color: color.redColor,
+                marginVertical: 20,
               }}>
-              Mobile +91 {data?.data?.mobile || data?.mobile} 
+              OTP Verification
             </RNText>
-          </View>
-          <CodeField
-            ref={codeFieldRef}
-            {...props}
-            // Use `caretHidden={false}` when users can't paste a text value, because context menu doesn't appear
-            value={otpValue}
-            onChangeText={setValue}
-            cellCount={CELL_COUNT}
-            rootStyle={styles.codeFieldRoot}
-            keyboardType="number-pad"
-            textContentType="oneTimeCode"
-            autoComplete={Platform.select({
-              android: 'sms-otp',
-              default: 'one-time-code',
-            })}
-            testID="my-code-input"
-            renderCell={({index, symbol, isFocused}) => (
+            <View style={{ maxWidth: '70%' }}>
               <RNText
-                key={index}
-                style={[
-                  styles.cell,
-                  isFocused && styles.focusCell,
-                  symbol && styles.symbolCell,
-                ]}
-                onLayout={getCellOnLayoutHandler(index)}>
-                {symbol || (isFocused ? <Cursor /> : null)}
+                fontWeight={400}
+                size={12}
+                style={{ color: color.textTertiaryColor }}>
+                Please Enter Verification code sent to your{' '}
               </RNText>
-            )}
-          />
-          <RNText
-            fontWeight={700}
-            size={14}
-            style={{marginVertical: 20, color: color.dotColor}}>
-            Resend OTP
-          </RNText>
-          <View style={{marginBottom: 10}}>
-            <RNButton
-              disabled={otpValue === '' || otpValue.length < 4}
-              onPress={handleVerifyOtp}>
-                 {isLoading == true ? (
+              <RNText
+                fontWeight={600}
+                size={12}
+                style={{
+                  color: color.textTertiaryColor,
+                  textAlign: 'center',
+                  // paddingTop: 10,
+                }}>
+                Mobile +91 {data?.data?.mobile || data?.mobile}
+              </RNText>
+            </View>
+            <CodeField
+              ref={codeFieldRef}
+              {...props}
+              // Use `caretHidden={false}` when users can't paste a text value, because context menu doesn't appear
+              value={otpValue}
+              onChangeText={setValue}
+              cellCount={CELL_COUNT}
+              rootStyle={styles.codeFieldRoot}
+              keyboardType="number-pad"
+              textContentType="oneTimeCode"
+              autoComplete={Platform.select({
+                android: 'sms-otp',
+                default: 'one-time-code',
+              })}
+              testID="my-code-input"
+              renderCell={({ index, symbol, isFocused }) => (
+                <RNText
+                  key={index}
+                  style={[
+                    styles.cell,
+                    isFocused && styles.focusCell,
+                    symbol && styles.symbolCell,
+                  ]}
+                  onLayout={getCellOnLayoutHandler(index)}>
+                  {symbol || (isFocused ? <Cursor /> : null)}
+                </RNText>
+              )}
+            />
+            <RNText
+              fontWeight={700}
+              size={14}
+              style={{ marginVertical: 20, color: color.dotColor }}
+              onPress={HandleResendOtp}
+            >
+              Resend OTP
+            </RNText>
+            <View style={{ marginBottom: 10 }}>
+              <RNButton
+                disabled={otpValue === '' || otpValue.length < 4}
+                onPress={handleVerifyOtp}>
+                {isLoading == true ? (
                   <ActivityIndicator size={25} color={color.bgColor} />
                   // "Loading..."
                 ) : (
                   "Verify"
                 )}
-              
-            </RNButton>
+
+              </RNButton>
+            </View>
           </View>
-        </View>
-      </ScrollView>
+        </ScrollView>
+      )}
     </View>
   );
 };
@@ -115,9 +124,9 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
   },
-  root: {flex: 1, padding: 20},
+  root: { flex: 1, padding: 20 },
 
-  codeFieldRoot: {marginTop: 20},
+  codeFieldRoot: { marginTop: 20 },
   cell: {
     width: 35,
     height: 35,

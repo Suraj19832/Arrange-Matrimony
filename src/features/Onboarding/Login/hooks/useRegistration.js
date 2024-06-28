@@ -10,7 +10,6 @@ const useRegistration = () => {
   const [mobile, setMobileNumber] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [isShowPassword, setIsShowPassword] = useState(false);
   const [validationError, setValidationError] = useState({});
   const [isDisabledButton, setIsDisabledButton] = useState(true); // TODO - handle proper validation
   const [isLoading, setIsLoading] = useState(false);
@@ -34,9 +33,6 @@ const useRegistration = () => {
   const handlePassword = e => {
     setPassword(e);
     setIsDisabledButton(false);
-  };
-  const handleShowPassword = () => {
-    setIsShowPassword(!isShowPassword);
   };
   const checkValidation = () => {
     if (
@@ -157,7 +153,6 @@ const useRegistration = () => {
     handleEmail,
     handleMobileNumber,
     handlePassword,
-    handleShowPassword,
     handleNext,
     handleNavigateToSignIn,
     validationError

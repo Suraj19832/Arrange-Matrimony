@@ -21,7 +21,8 @@ export const LoginWithPass = () => {
     handleLoginViaMobile,
     handleSignIn,
     handleNavigateToRegister,
-    isLoading
+    isLoading,
+    validationError
   } = useLoginWithPass();
 
   return (
@@ -57,14 +58,16 @@ export const LoginWithPass = () => {
                 placeholder="Mobile"
                 value={mobileNumber}
                 onChangeText={handleMobileInput}
-                // keyboardType="phone-pad"
+                keyboardType="phone-pad"
                 containerStyle={{paddingHorizontal: 14}}
+                errorMessage={validationError?.mobileNumber}
               />
               <RNInput
                 label="Password"
                 placeholder="Password"
                 value={password}
                 onChangeText={handlePasswordInput}
+                errorMessage={validationError?.password}
                 secureTextEntry={isShowPassword}
                 containerStyle={{paddingHorizontal: 14}}
                 rightIcon={
