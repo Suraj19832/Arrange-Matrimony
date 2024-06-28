@@ -111,6 +111,20 @@ export const SuggestionPage = () => {
       })
   }
 
+  const handleToggleLike = (customerId, isLiked) => {
+    mainApi.profileLike({
+      receiver_customer_id: customerId
+    })
+      .then((res) => {
+        if (res?.status) {
+          ProfileSuggestion(currentPage);
+        }
+      })
+      .catch((err) => {
+        console.log(err, "<-----err");
+      });
+  };
+
   return (
     <View style={styles.container}>
       <Header title={'Suggestion'} isBorderLine rightIcon />
@@ -129,6 +143,7 @@ export const SuggestionPage = () => {
               }}>
                 <ProfileCard
                   DataList={item}
+                  onToggleLike={handleToggleLike}
                 />
                 <View
                   style={{
