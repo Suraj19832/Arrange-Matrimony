@@ -97,6 +97,20 @@ export const SuggestionPage = () => {
     navigation.navigate('ProfileDetailsPage', { profileId: id });
   }
 
+  const HandleAddToShortList = (custId, shortList) => {
+    mainApi.profileShortList({
+      shortlist_customer_id: custId
+    })
+      .then((res) => {
+        if(res?.status){
+          ProfileSuggestion(currentPage);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+  }
+
   return (
     <View style={styles.container}>
       <Header title={'Suggestion'} isBorderLine rightIcon />
@@ -137,9 +151,10 @@ export const SuggestionPage = () => {
                   }}>
                     <RNButton
                       onPress={() => {
-                        setShortList(!shortList)
+                        // setShortList(!shortList)
+                        HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
                       }}
-                    >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                    >{item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
                   </View>
                 </View>
               </View>

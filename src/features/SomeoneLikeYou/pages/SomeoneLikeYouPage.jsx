@@ -38,15 +38,16 @@ export const SomeoneLikeYouPage = () => {
     })
       .then((res) => {
         if (res?.status) {
-          const likedStatus = res?.data; // "like" or "dislike" from API response
-          const updatedDataList = someoneLikeYou.map(item => {
-            if (item.customer_id === customerId) {
-              // Update the liked status in the item
-              return { ...item, profile_liked: likedStatus === "like" ? 1 : 0 };
-            }
-            return item;
-          });
-          setSomeoneLikeYou(updatedDataList);
+          SomeoneLikeYou(currentPage);
+          // const likedStatus = res?.data; // "like" or "dislike" from API response
+          // const updatedDataList = someoneLikeYou.map(item => {
+          //   if (item.customer_id === customerId) {
+          //     // Update the liked status in the item
+          //     return { ...item, profile_liked: likedStatus === "like" ? 1 : 0 };
+          //   }
+          //   return item;
+          // });
+          // setSomeoneLikeYou(updatedDataList);
         }
       })
       .catch((err) => {
@@ -122,6 +123,21 @@ export const SomeoneLikeYouPage = () => {
     navigation.navigate('ProfileDetailsPage', { profileId: id });
   }
 
+
+  const HandleAddToShortList = (custId, shortList) => {
+    mainApi.profileShortList({
+      shortlist_customer_id: custId
+    })
+      .then((res) => {
+        if(res?.status){
+          SomeoneLikeYou(currentPage);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+  }
+
   return (
     <View style={styles.container}>
       <Header title={'Someone Like You'} isBorderLine rightIcon />
@@ -129,7 +145,7 @@ export const SomeoneLikeYouPage = () => {
         <Loader />
       ) : (
         <>
-          {someoneLikeYou.length < 0 ? (
+          {someoneLikeYou.length > 0 ? (
             <FlatList
               data={someoneLikeYou}
               renderItem={({ item }) => {
@@ -162,10 +178,11 @@ export const SomeoneLikeYouPage = () => {
                         width: "60%"
                       }}>
                         <RNButton
-                          onPress={() => {
-                            setShortList(!shortList)
-                          }}
-                        >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                      onPress={() => {
+                        // setShortList(!shortList)
+                        HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
+                      }}
+                    >{item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
                       </View>
                     </View>
                   </View>
@@ -174,7 +191,7 @@ export const SomeoneLikeYouPage = () => {
               ListFooterComponent={renderLoadMoreButton}
             />
           ) : (
-            <NoDataFound message={"bzkaccadcdscds"} />
+            <NoDataFound message={"No Data Found"} />
           )}
         </>
       )}

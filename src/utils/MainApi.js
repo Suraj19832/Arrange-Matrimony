@@ -79,6 +79,10 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}user/like`;
         return sendAuthPostFormData(url, data);
     },
+    profileShortList: function (data) {
+        const url = `${appConfig.BASE_URL}user/shortlist`;
+        return sendAuthPostFormData(url, data);
+    },
     searchProfileList: function (data) {
         const url = `${appConfig.BASE_URL}user/search`;
         return sendAuthPostFormData(url, data);

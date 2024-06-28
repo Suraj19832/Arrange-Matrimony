@@ -31,6 +31,20 @@ export const YouLikeSomeonePage = () => {
     YouLikeSomeOne(1);
   }, [])
 
+  const handleToggleLike = (customerId, isLiked) => {
+    mainApi.profileLike({
+      receiver_customer_id: customerId
+    })
+      .then((res) => {
+        if (res?.status) {
+          YouLikeSomeOne(1);
+        }
+      })
+      .catch((err) => {
+        console.log(err, "<-----err");
+      });
+  };
+
   const renderLoadMoreButton = () => {
     return (
       <>
@@ -78,7 +92,7 @@ export const YouLikeSomeonePage = () => {
               } else {
                 const updatedData = [...prevStories, ...res?.data?.item];
                 setTotalDataPrensent(updatedData.length);
-                console.log(updatedData.length,"updatedData.length");
+                console.log(updatedData.length, "updatedData.length");
                 return updatedData;
               }
             });
@@ -98,6 +112,20 @@ export const YouLikeSomeonePage = () => {
     navigation.navigate('ProfileDetailsPage', { profileId: id });
   }
 
+  const HandleAddToShortList = (custId, shortList) => {
+    mainApi.profileShortList({
+      shortlist_customer_id: custId
+    })
+      .then((res) => {
+        if(res?.status){
+          YouLikeSomeOne(currentPage);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+  }
+
   return (
     <View style={styles.container}>
       <Header title={'You Like Someone'} isBorderLine rightIcon />
@@ -111,7 +139,10 @@ export const YouLikeSomeonePage = () => {
               <View style={{
                 marginBottom: 10
               }}>
-                <ProfileCard DataList={item} />
+                <ProfileCard
+                  DataList={item}
+                  onToggleLike={handleToggleLike}
+                />
                 <View
                   style={{
                     flexDirection: 'row',
@@ -133,9 +164,10 @@ export const YouLikeSomeonePage = () => {
                   }}>
                     <RNButton
                       onPress={() => {
-                        setShortList(!shortList)
+                        // setShortList(!shortList)
+                        HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
                       }}
-                    >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                    >{item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
                   </View>
                 </View>
               </View>

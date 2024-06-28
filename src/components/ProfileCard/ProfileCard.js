@@ -15,7 +15,7 @@ import mainApi from '../../utils/MainApi';
 export const ProfileCard = ({ DataList, onToggleLike }) => {
   const [like, setLike] = useState(false);
   const [shortList, setShortList] = useState(false);
-
+  console.log(DataList, "<==========DataList");
   // useEffect(() => {
   //   if (DataList?.profile_liked == 1) {
   //     setLike(true)
@@ -70,7 +70,7 @@ export const ProfileCard = ({ DataList, onToggleLike }) => {
       <View style={styles.likeView}>
         <Ionicons
           onPress={HandleToggleLike}
-          name={DataList?.profile_liked == 1 ? "heart-sharp" : "heart-outline"}
+          name={DataList?.profile_liked ? DataList?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
           size={25}
           color={color.dotColor}
         />
