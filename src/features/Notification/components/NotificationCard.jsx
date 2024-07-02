@@ -5,7 +5,6 @@ import { RNText } from '../../../components';
 import { IMAGE_URL } from '../../../utils/urls';
 
 export const NotificationCard = ({ data }) => {
-  console.log(data,"<==========DATAAAAA");
   return (
     <View style={styles.container}>
       <View style={styles.innerContainer}>
@@ -24,15 +23,15 @@ export const NotificationCard = ({ data }) => {
             alignItems: 'center',
           }}>
           <RNText fontWeight={500} style={{ paddingLeft: 10 }}>
-            Sougata Mukherjee
+           {data?.message}
           </RNText>
-          <RNText fontWeight={400} style={{ paddingLeft: 10 }}>
+          {/* <RNText fontWeight={400} style={{ paddingLeft: 10 }}>
             Viewed your
-          </RNText>
+          </RNText> */}
 
-          <RNText fontWeight={500} style={{ paddingHorizontal: 10 }}>
-            Profile.
-          </RNText>
+          {/* <RNText fontWeight={500} style={{ paddingHorizontal: 10 }}>
+           {data?.c_name}
+          </RNText> */}
         </View>
       </View>
     </View>

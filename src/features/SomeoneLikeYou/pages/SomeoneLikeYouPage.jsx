@@ -14,7 +14,6 @@ import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 export const SomeoneLikeYouPage = ({ route }) => {
   const navigation = useNavigation();
   const data = route.params;
-  console.log(data,"<==================================================");
   const [someoneLikeYou, setSomeoneLikeYou] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [shortList, setShortList] = useState(false);
