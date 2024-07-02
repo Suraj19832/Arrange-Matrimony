@@ -264,6 +264,11 @@ export const SearchPage = () => {
             <Text style={styles.textLabel}>Profession</Text>
 
             <FlatList
+            style={{
+              backgroundColor:color.greyTertiary,
+              padding:10,
+              borderRadius:5
+            }}
               data={professions}
               horizontal
               renderItem={({ item }) => {
@@ -306,11 +311,13 @@ const styles = StyleSheet.create({
   },
   mainSecondDiv: {
     marginTop: 40,
-    elevation: 2,
+    elevation: 5,
     shadowColor: color.lightPinkShadow,
     backgroundColor: color.bgColor,
     borderRadius: 10,
     padding: 15,
+    borderWidth:0.2,
+    borderColor:color.lightPinkShadow
   },
   cardMainDiv: {
     marginBottom: 20,

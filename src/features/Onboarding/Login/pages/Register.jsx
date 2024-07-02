@@ -1,5 +1,5 @@
 import { ActivityIndicator, BackHandler, ScrollView, StyleSheet, View } from 'react-native';
-import { RNButton, RNCard, RNInput, RNText } from '../../../../components';
+import { Header, RNButton, RNCard, RNInput, RNText } from '../../../../components';
 import {
   color,
   fontFamilyAbel,
@@ -35,6 +35,7 @@ export const Register = () => {
 
   return (
     <View style={style.container}>
+      <Header />
       <ScrollView showsVerticalScrollIndicator={false}>
         <View
           style={{

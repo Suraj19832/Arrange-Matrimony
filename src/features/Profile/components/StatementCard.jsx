@@ -1,31 +1,34 @@
-import {Image, StyleSheet, Text, View} from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
-import {IMAGE_URL} from '../../../utils/urls';
-import {RNText} from '../../../components';
-import {color} from '../../../theme';
+import { IMAGE_URL } from '../../../utils/urls';
+import { RNText } from '../../../components';
+import { color } from '../../../theme';
+import { FirstLetterUppercase } from '../../../utils/utils';
+import moment from 'moment';
 
-export const StatementCard = () => {
+export const StatementCard = ({ data }) => {
   return (
     <View style={styles.container}>
       <View style={styles.rowContainer}>
         <Image
+          resizeMode='stretch'
           height={120}
-          source={{uri: IMAGE_URL}}
+          source={{ uri: data?.picture1 }}
           resizeMethod="contain"
-          style={{aspectRatio: 1 / 1, borderRadius: 20, marginRight: 16}}
+          style={{ aspectRatio: 1 / 1, borderRadius: 20, marginRight: 16 }}
         />
         <View>
-          <RNText fontWeight={600} size={21} style={{paddingBottom: 4}}>
-            Riyan Roy
+          <RNText fontWeight={600} size={21} style={{ paddingBottom: 4 }}>
+            {FirstLetterUppercase(data?.first_name)} {FirstLetterUppercase(data?.middle_name)} {FirstLetterUppercase(data?.last_name)}
           </RNText>
-          <RNText size={12} fontWeight={600} style={{paddingBottom: 4}}>
-            9876543210
+          <RNText size={12} fontWeight={600} style={{ paddingBottom: 4 }}>
+            {data?.mobile_no}
           </RNText>
           <RNText
             size={12}
             fontWeight={600}
-            style={{color: color.textTertiaryColor}}>
-            14.05.2024
+            style={{ color: color.textTertiaryColor }}>
+            {moment(data?.no_exchange_date).format('DD.MM.YYYY')}
           </RNText>
         </View>
       </View>

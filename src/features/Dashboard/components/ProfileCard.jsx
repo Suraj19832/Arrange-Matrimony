@@ -1,13 +1,23 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import React from 'react';
 import { Icon, Image } from '@rneui/themed';
 import { RNText } from '../../../components';
 import { color } from '../../../theme';
 import LinearGradient from 'react-native-linear-gradient';
+import Ionicons from 'react-native-vector-icons/Ionicons';
+import { useNavigation } from '@react-navigation/native';
 
-export const ProfileCard = ({ data }) => {
+
+export const ProfileCard = ({ data, onToggleLike, ShowDetails }) => {
+  const navigation = useNavigation();
+  const HandleToggleLike = () => {
+    onToggleLike(data?.customer_id, data?.profile_liked === "0");
+  };
+
   return (
-    <View style={style.container}>
+    <TouchableOpacity style={style.container}
+      onPress={ShowDetails}
+    >
       <LinearGradient
         colors={[color.linPink1, color.linPink2]}
         start={{ x: 0.0, y: 0.0 }}
@@ -20,16 +30,25 @@ export const ProfileCard = ({ data }) => {
       >
         <View style={{ padding: 8, backgroundColor: color.bgColor, borderTopRightRadius: 10, borderTopLeftRadius: 10 }}>
           <Image
+            resizeMode='stretch'
             source={{
               uri: data?.picture1,
             }}
             style={{
               height: 160,
-              objectFit: "contain",
+              // objectFit: "contain",
               aspectRatio: 12 / 9,
               borderTopRightRadius: 10,
               borderTopLeftRadius: 10,
             }}
+          />
+        </View>
+        <View style={style.likeView}>
+          <Ionicons
+            onPress={HandleToggleLike}
+            name={data?.profile_liked ? data?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
+            size={25}
+            color={color.dotColor}
           />
         </View>
         <View
@@ -42,12 +61,14 @@ export const ProfileCard = ({ data }) => {
           <RNText size={13} fontWeight={600}>
             {data?.first_name} {data?.middle_name} {data?.last_name}
           </RNText>
-          <Icon
-            name="check-decagram"
-            type="material-community"
-            color={color.green}
-            style={{ marginLeft: 4 }}
-          />
+          {data?.status == "Y" && (
+            <Icon
+              name="check-decagram"
+              type="material-community"
+              color={color.green}
+              style={{ marginLeft: 4 }}
+            />
+          )}
         </View>
         <RNText
           size={10}
@@ -72,7 +93,7 @@ export const ProfileCard = ({ data }) => {
           {data?.religion_name},{data?.mother_tongue}
         </RNText>
       </LinearGradient>
-    </View>
+    </TouchableOpacity>
   );
 };
 
@@ -86,5 +107,17 @@ const style = StyleSheet.create({
     // padding: 10,
     borderRadius: 10,
     backgroundColor: color.bgColor,
+  },
+  likeView: {
+    position: 'absolute',
+    right: 20,
+    top: 20,
+    height: 40,
+    width: 40,
+    borderRadius: 20,
+    backgroundColor: color.bgColor,
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center"
   },
 });

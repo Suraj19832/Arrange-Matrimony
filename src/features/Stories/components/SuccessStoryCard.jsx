@@ -40,14 +40,14 @@ export const SuccessStoryCard = ({ index, dataLength, data }) => {
           }}>
             <Image
               //   height={200}
-              // resizeMode="cover"
+              resizeMode="stretch"
               style={{
                 // aspectRatio: 16 / 9,
                 height: 100,
                 width: Dimensions.get("window").width * 0.17,
                 borderTopLeftRadius: 10,
                 borderTopRightRadius: 10,
-                objectFit: "contain"
+                // objectFit: "contain"
               }}
               source={{
                 uri: data?.bride_photo
@@ -56,14 +56,14 @@ export const SuccessStoryCard = ({ index, dataLength, data }) => {
             />
             <Image
               //   height={200}
-              // resizeMode="cover"
+              resizeMode="stretch"
               style={{
                 height: 100,
                 width: Dimensions.get("window").width * 0.17,
                 // aspectRatio: 16 / 9,
                 borderTopLeftRadius: 10,
                 borderTopRightRadius: 10,
-                objectFit: "contain"
+                // objectFit: "contain"
               }}
               source={{
                 //  uri: "https://cdn0.weddingwire.in/article/1790/3_2/1280/jpg/40971-married-couple-qoutes-thelightsmiths-kiss.jpeg"

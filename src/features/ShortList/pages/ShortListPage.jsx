@@ -99,6 +99,36 @@ export const ShortListPage = () => {
     navigation.navigate('ProfileDetailsPage', { profileId: id });
   }
 
+  const HandleAddToShortList = (custId, shortList) => {
+    mainApi.profileShortList({
+      shortlist_customer_id: custId
+    })
+      .then((res) => {
+        if (res?.status) {
+          ShortList(currentPage);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+  }
+
+
+  const handleToggleLike = (customerId, isLiked) => {
+    mainApi.profileLike({
+      receiver_customer_id: customerId
+    })
+      .then((res) => {
+        if (res?.status) {
+          ShortList(currentPage);
+        }
+      })
+      .catch((err) => {
+        console.log(err, "<-----err");
+      });
+  };
+
+
   return (
     <View style={styles.container}>
       <Header title={'Shortlist'} isBorderLine rightIcon />
@@ -117,11 +147,15 @@ export const ShortListPage = () => {
                   <View style={{
                     marginBottom: 10
                   }}>
-                    <ProfileCard DataList={item} />
+                    <ProfileCard
+                      DataList={item}
+                      isDate={true}
+                      onToggleLike={handleToggleLike}
+                    />
                     <View
                       style={{
                         flexDirection: 'row',
-                        marginHorizontal: 10,
+                        marginHorizontal: 15,
                         marginVertical: 10,
                         justifyContent: "space-between"
                       }}>
@@ -139,9 +173,10 @@ export const ShortListPage = () => {
                       }}>
                         <RNButton
                           onPress={() => {
-                            setShortListRemove(!shortListRemove)
+                            // setShortList(!shortList)
+                            HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
                           }}
-                        >{shortListRemove ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                        >{item?.profile_shortlisted ? item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist" : "Remove from Shortlist"}</RNButton>
                       </View>
                     </View>
                   </View>

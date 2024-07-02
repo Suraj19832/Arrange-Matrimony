@@ -9,21 +9,20 @@ import moment from 'moment';
 import * as Progress from 'react-native-progress';
 import mainApi from '../../../utils/MainApi';
 import Ionicons from 'react-native-vector-icons/Ionicons';
+import { Loader } from '../../../components/Loader/Loader';
 
 export const ProfileDetailsCard = ({ profileId }) => {
   const [profileDetails, setProfileDetails] = useState([]);
   const [shortList, setShortList] = useState(false);
-  const [like ,setLike] = useState(false);
-
+  const [like, setLike] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
     ProfileDetails();
   }, [])
-  const HandleToggleLike = () => {
-    setLike(!like)
-  }
 
   const ProfileDetails = () => {
+    setLoading(true);
     mainApi.singleProfileDetails({
       profile_id: profileId
     })
@@ -32,124 +31,190 @@ export const ProfileDetailsCard = ({ profileId }) => {
           setProfileDetails(res?.data);
           console.log(res, "<========");
         }
+        setLoading(false);
       })
       .catch((err) => {
         console.log(err, "<== errr");
+        setLoading(false);
       })
   }
 
-  return (
-    <View style={styles.container}>
-      <View>
-        <Image
-          resizeMode="stretch"
-          source={{
-            uri: profileDetails?.picture1,
-          }}
-          style={styles.imageStyle}
-        />
+  const HandleAddToShortList = (custId, shortList) => {
+    console.log(custId, '<==========custId');
+    mainApi.profileShortList({
+      shortlist_customer_id: custId
+    })
+      .then((res) => {
+        if (res?.status) {
+          ProfileDetails();
+          console.log("<=======sdxswndxdxaw");
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+  }
 
-        <Image source={Logo} style={styles.logoStyle} />
-        <View style={styles.likeView}>
-          <Ionicons
-            onPress={HandleToggleLike}
-            name={like ? "heart-sharp" : "heart-outline"}
-            size={25}
-            color={color.dotColor}
-          />
-        </View>
-        <View style={styles.innerContainer}>
-          <View style={{
-            alignSelf: "flex-end"
-          }}>
-            <View
-              style={{
-                backgroundColor: color.bgColor,
-                paddingVertical: 8,
-                paddingHorizontal: 8,
-                marginTop: 8,
-                alignItems: 'center',
-              }}>
-              <RNText size={10}>Probablity 95%</RNText>
-              <Progress.Bar
-                width={100}
-                height={1}
-                borderRadius={10}
-                progress={0.9}
+  const handleToggleLike = (customerId, isLiked) => {
+    console.log(customerId, '<==========customerId');
+    mainApi.profileLike({
+      receiver_customer_id: customerId
+    })
+      .then((res) => {
+        if (res?.status) {
+          ProfileDetails();
+        }
+      })
+      .catch((err) => {
+        console.log(err, "<-----err");
+      });
+  };
+
+  return (
+    <>
+      {loading == true ? (
+        <Loader />
+      ) : (
+
+        <View style={styles.container}>
+          <View>
+            <Image
+              // resizeMode="stretch"
+              source={{
+                uri: profileDetails?.picture1,
+              }}
+              style={styles.imageStyle}
+            />
+
+            <Image source={Logo} style={styles.logoStyle} />
+            <View style={styles.likeView}>
+              <Ionicons
+                onPress={handleToggleLike}
+                name={profileDetails?.profile_liked ? profileDetails?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
+                size={25}
                 color={color.dotColor}
               />
             </View>
+            <View style={styles.innerContainer}>
+              <View style={{
+                alignSelf: "flex-end"
+              }}>
+                <View
+                  style={{
+                    backgroundColor: color.bgColor,
+                    paddingVertical: 8,
+                    paddingHorizontal: 15,
+                    paddingBottom: 10,
+                    marginTop: 8,
+                    alignItems: 'center',
+                    borderRadius: 5
+                  }}>
+                  <RNText size={10}>Probablity 95%</RNText>
+                  <Progress.Bar
+                    width={100}
+                    height={1}
+                    borderRadius={10}
+                    progress={0.9}
+                    color={color.dotColor}
+                  />
+                </View>
+              </View>
+            </View>
           </View>
+
+
+          <View>
+            <View style={{
+              flexDirection: 'row',
+              alignItems: 'center',
+              marginBottom: 10,
+              marginTop: 10,
+            }}>
+              <RNText
+                style={{
+                  width: "80%"
+                }}
+                size={18} fontWeight={600}>
+                {profileDetails?.first_name} {profileDetails?.middle_name} {profileDetails?.last_name}
+              </RNText>
+              <View>
+                {profileDetails?.status == "Y" && (
+                  <Icon
+                    name="check-decagram"
+                    type="material-community"
+                    color={color.green}
+                    size={35}
+                    style={{
+                      marginRight: 50
+                    }}
+                  />
+                )}
+              </View>
+            </View>
+            <RNText style={{
+              marginBottom: 10
+            }} size={14} fontWeight={600}>
+              {profileDetails?.business_type} {profileDetails?.service_department} {profileDetails?.servicetype}
+            </RNText>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Location :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.city_name}, {profileDetails?.state_name}
+              </RNText>
+            </View>
+          </View>
+
+          <View style={styles.mainYellowDiv}>
+            <View>
+              <RNText size={14} fontWeight={600}>
+                Age
+              </RNText>
+              <RNText style={[styles.textStyle, {
+                textAlign: "left"
+              }]} size={12} fontWeight={700}>
+                {profileDetails?.age} Years
+              </RNText>
+            </View>
+
+            <View>
+              <RNText size={14} fontWeight={600}>
+                Height
+              </RNText>
+              <RNText style={[styles.textStyle, {
+                textAlign: "center"
+              }]} size={12} fontWeight={700}>
+                {profileDetails?.height} ft
+              </RNText>
+            </View>
+
+            <View>
+              <RNText size={14} fontWeight={600}>
+                Monthly Income
+              </RNText>
+              <RNText style={[styles.textStyle, {
+                textAlign: "right"
+              }]} size={12} fontWeight={700}>
+                {profileDetails?.monthly_income}
+              </RNText>
+            </View>
+          </View>
+
+          <View style={{ flex: 1 }}>
+            <RNButton
+              onPress={() => {
+                HandleAddToShortList(profileDetails?.customer_id, profileDetails?.profile_shortlisted)
+              }}
+            >{profileDetails?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+          </View>
+
         </View>
-      </View>
-
-
-      <View>
-        <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 10, marginTop: 10 }}>
-          <RNText size={18} fontWeight={600}>
-            {profileDetails?.first_name} {profileDetails?.middle_name} {profileDetails?.last_name}
-          </RNText>
-          <Icon
-            type="material-community"
-            name="check-decagram"
-            color={color.green}
-            style={{ marginLeft: 8 }}
-          />
-        </View>
-        <RNText style={{
-          marginBottom: 10
-        }} size={14} fontWeight={600}>
-          {profileDetails?.business_type} {profileDetails?.service_department} {profileDetails?.servicetype}
-        </RNText>
-        <RNText size={13} fontWeight={600}>
-          Location : {profileDetails?.city_name}, {profileDetails?.state_name}
-        </RNText>
-      </View>
-
-      <View style={styles.mainYellowDiv}>
-        <View>
-          <RNText size={14} fontWeight={600}>
-            Age
-          </RNText>
-          <RNText style={[styles.textStyle, {
-            textAlign: "left"
-          }]} size={12} fontWeight={700}>
-            {profileDetails?.age} Years
-          </RNText>
-        </View>
-
-        <View>
-          <RNText size={14} fontWeight={600}>
-            Height
-          </RNText>
-          <RNText style={[styles.textStyle, {
-            textAlign: "center"
-          }]} size={12} fontWeight={700}>
-            {profileDetails?.height} ft
-          </RNText>
-        </View>
-
-        <View>
-          <RNText size={14} fontWeight={600}>
-            Monthly Income
-          </RNText>
-          <RNText style={[styles.textStyle, {
-            textAlign: "right"
-          }]} size={12} fontWeight={700}>
-            {profileDetails?.monthly_income}
-          </RNText>
-        </View>
-      </View>
-
-      <View style={{ flex: 1 }}>
-        <RNButton
-          onPress={() => {
-            setShortList(!shortList)
-          }}
-        >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
-      </View>
-
-    </View>
+      )}
+    </>
   );
 };
 

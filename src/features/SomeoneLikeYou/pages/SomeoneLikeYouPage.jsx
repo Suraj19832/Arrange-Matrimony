@@ -11,8 +11,10 @@ import { Loader } from '../../../components/Loader/Loader';
 import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 
 
-export const SomeoneLikeYouPage = () => {
-  const navigation = useNavigation()
+export const SomeoneLikeYouPage = ({ route }) => {
+  const navigation = useNavigation();
+  const data = route.params;
+  console.log(data,"<==================================================");
   const [someoneLikeYou, setSomeoneLikeYou] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [shortList, setShortList] = useState(false);
@@ -39,15 +41,6 @@ export const SomeoneLikeYouPage = () => {
       .then((res) => {
         if (res?.status) {
           SomeoneLikeYou(currentPage);
-          // const likedStatus = res?.data; // "like" or "dislike" from API response
-          // const updatedDataList = someoneLikeYou.map(item => {
-          //   if (item.customer_id === customerId) {
-          //     // Update the liked status in the item
-          //     return { ...item, profile_liked: likedStatus === "like" ? 1 : 0 };
-          //   }
-          //   return item;
-          // });
-          // setSomeoneLikeYou(updatedDataList);
         }
       })
       .catch((err) => {
@@ -156,11 +149,12 @@ export const SomeoneLikeYouPage = () => {
                     <ProfileCard
                       DataList={item}
                       onToggleLike={handleToggleLike}
+                      isDate={data?.screenName  == 'SomeoneLikeYouPage' ? false : true}
                     />
                     <View
                       style={{
                         flexDirection: 'row',
-                        marginHorizontal: 10,
+                        marginHorizontal: 15,
                         marginVertical: 10,
                         justifyContent: "space-between",
                         alignItems: "center"

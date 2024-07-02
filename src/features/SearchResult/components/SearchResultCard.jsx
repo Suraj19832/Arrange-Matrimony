@@ -27,15 +27,18 @@ export const SearchResultCard = ({ DataList }) => {
               <RNText size={18} fontWeight={600}>
                 {DataList?.name}
               </RNText>
-              <Icon
-                type="material-community"
-                name="check-decagram"
-                color={color.green}
-                style={{ marginLeft: 8 }}
-              />
+              {DataList?.status == "Y" && (
+                <Icon
+                  type="material-community"
+                  name="check-decagram"
+                  color={color.green}
+                  style={{ marginLeft: 8 }}
+                />
+              )}
+
             </View>
             <RNText size={14} fontWeight={600}>
-            {DataList?.occupation}
+              {DataList?.occupation}
             </RNText>
             <RNText size={13} fontWeight={600}>
               Age : {DataList?.age}

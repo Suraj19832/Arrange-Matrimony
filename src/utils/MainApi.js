@@ -43,6 +43,10 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}user/you-like-someone`;
         return sendAuthorizeGetRequest(url, page);
     },
+    profileStatement: function (page) {
+        const url = `${appConfig.BASE_URL}user/profile-statement`;
+        return sendAuthorizeGetRequest(url, page);
+    },
     someoneLikeYou: function (page) {
         const url = `${appConfig.BASE_URL}user/someone-like-you`;
         return sendAuthorizeGetRequest(url, page);
@@ -93,6 +97,10 @@ const mainApi = {
     },
     notioficationListing: function (data) {
         const url = `${appConfig.BASE_URL}user/notifications`;
+        return sendAuthorizeGetRequest(url, data);
+    },
+    notioficationNextDate: function (data) {
+        const url = `${appConfig.BASE_URL}user/notification/date`;
         return sendAuthorizeGetRequest(url, data);
     },
 };

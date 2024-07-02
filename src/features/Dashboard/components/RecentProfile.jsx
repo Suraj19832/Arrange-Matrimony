@@ -3,10 +3,16 @@ import React from 'react';
 import { RNText } from '../../../components';
 import { color, fontFamilyRob } from '../../../theme';
 import { ProfileCard } from './ProfileCard';
-
 import { cardStyles } from '../utils/cardStyle';
+import { useNavigation } from '@react-navigation/native';
 
-export const RecentProfile = ({ data }) => {
+export const RecentProfile = ({ data, handleToggleLike }) => {
+const navigation = useNavigation();
+
+  const handleShowDetailsPage = (id) => {
+    navigation.navigate('ProfileDetailsPage', { profileId: id });
+  }
+  
   return (
     <View>
       <View style={cardStyles.container}>
@@ -33,7 +39,13 @@ export const RecentProfile = ({ data }) => {
         renderItem={({ item }) => {
           return (
             <View style={{ backgroundColor: color.bgColor }}>
-              <ProfileCard data={item} />
+              <ProfileCard
+                data={item}
+                onToggleLike={handleToggleLike}
+                ShowDetails={() => {
+                  handleShowDetailsPage(item?.profile_id)
+                }}
+              />
             </View>
           )
         }}

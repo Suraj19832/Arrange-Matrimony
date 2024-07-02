@@ -145,11 +145,12 @@ export const YouLikeSomeonePage = () => {
                     <ProfileCard
                       DataList={item}
                       onToggleLike={handleToggleLike}
+                      isDate={true}
                     />
                     <View
                       style={{
                         flexDirection: 'row',
-                        marginHorizontal: 10,
+                        marginHorizontal: 15,
                         marginVertical: 10,
                         justifyContent: "space-between"
                       }}>

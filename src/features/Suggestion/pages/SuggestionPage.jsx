@@ -10,8 +10,9 @@ import TwoHeart from '../../../assets/images/two_heart.png';
 import { Loader } from '../../../components/Loader/Loader';
 import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 
-export const SuggestionPage = () => {
-  const navigation = useNavigation()
+export const SuggestionPage = ({ route }) => {
+  const navigation = useNavigation();
+  const data = route.params;
   const [profileSuggestion, setProfileSuggestion] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [shortList, setShortList] = useState(false);
@@ -147,11 +148,12 @@ export const SuggestionPage = () => {
                     <ProfileCard
                       DataList={item}
                       onToggleLike={handleToggleLike}
+                      isDate={data.screenName == "SuggestionPage" ? false : true}
                     />
                     <View
                       style={{
                         flexDirection: 'row',
-                        marginHorizontal: 10,
+                        marginHorizontal: 15,
                         marginVertical: 10,
                         justifyContent: "space-between"
                       }}>

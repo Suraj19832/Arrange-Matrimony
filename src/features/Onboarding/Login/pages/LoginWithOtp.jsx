@@ -1,7 +1,7 @@
 /* eslint-disable react-native/no-inline-styles */
 import { ActivityIndicator, ScrollView, StyleSheet, View } from 'react-native';
 import React from 'react';
-import { RNButton, RNCard, RNInput, RNText } from '../../../../components';
+import { Header, RNButton, RNCard, RNInput, RNText } from '../../../../components';
 import { color, fontFamilyAbel, fontFamilyPoppins, fontFamilyRob } from '../../../../theme';
 import { Icon, Image } from '@rneui/themed';
 import { useState } from 'react';
@@ -22,6 +22,7 @@ export const LoginWithOtp = () => {
   } = useLoginWithOtp();
   return (
     <View style={style.container}>
+      <Header />
       <ScrollView showsVerticalScrollIndicator={false}>
         <View
           style={{

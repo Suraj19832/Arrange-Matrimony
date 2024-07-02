@@ -1,5 +1,5 @@
 import { FlatList, ImageBackground, StyleSheet, Text, View } from 'react-native';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
 import MarriageBro from '../../../assets/images/marriage_bg.png';
 import { Header, RNText } from '../../../components';
@@ -50,36 +50,109 @@ const notifications = [
   // Add more notifications with different dates here
 ];
 export const NotificationPage = ({ }) => {
-  const groupedNotifications = notifications.reduce((acc, notification) => {
-    const date = notification.date.toDateString();
-    if (!acc[date]) {
-      acc[date] = [];
-    }
-    acc[date].push(notification);
-    return acc;
-  }, {});
-
-  const notificationData = Object.keys(groupedNotifications).map(date => ({
-    title: getHeaderTitle(date),
-    data: groupedNotifications[date],
-  }));
+  const [notifications, setNotifications] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [hasMore, setHasMore] = useState(true);
+  const [dateFor, setdateFor] = useState(moment(new Date()).format('DD-MM-YYYY'));
 
   useEffect(() => {
-    console.log({
-      page: 1,
-      date: moment(new Date()).format('DD-MM-YYYY')
-    });
-    mainApi.notioficationListing({
-      page: 1,
-      date: "2024-06-26"
-    })
-      .then((res) => {
-        console.log(res);
+    fetchNextDate();
+  }, []);
+
+  const fetchNextDate = async () => {
+    try {
+      console.log({
+        page: 1,
+        date: moment(new Date()).format('DD-MM-YYYY')
+      });
+      mainApi.notioficationNextDate({
+        page: 1,
+        date: dateFor
       })
-      .catch((err) => {
-        console.log(err);
+        .then((res) => {
+          if (res?.status) {
+            if (res?.data?.next_date) {
+              setdateFor(res?.data?.next_date)
+              fetchNotifications(res?.data?.next_date);
+            } else {
+              setHasMore(false);
+              setLoading(false);
+            }
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+    } catch (error) {
+      console.error(error);
+      setLoading(false);
+    }
+  };
+
+  const fetchNotifications = async (currentDate) => {
+    try {
+      setLoading(true);
+      console.log({
+        page: 1,
+        date: currentDate
+      });
+      mainApi.notioficationListing({
+        page: 1,
+        date: currentDate
       })
-  }, [])
+        .then((res) => {
+          if (res?.status) {
+            if (res?.data.item.length > 0) {
+              setNotifications((prevNotifications) => [
+                ...prevNotifications,
+                { date: currentDate, data: res?.data?.item },
+              ]);
+              setHasMore(data.batch_count > 0);
+            } else {
+              fetchNextDate();
+            }
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+        })
+    } catch (error) {
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const loadMore = () => {
+    if (hasMore) {
+      fetchNextDate();
+    }
+  };
+
+  const formatDate = (dateString) => {
+    const date = moment(dateString);
+    if (date.isSame(moment(), 'day')) {
+      return 'Today';
+    } else {
+      return date.format('D MMM, YYYY');
+    }
+  };
+  // useEffect(() => {
+  //   console.log({
+  //     page: 1,
+  //     date: moment(new Date()).format('DD-MM-YYYY')
+  //   });
+  //   mainApi.notioficationListing({
+  //     page: 1,
+  //     date: "2024-06-26"
+  //   })
+  //     .then((res) => {
+  //       console.log(res);
+  //     })
+  //     .catch((err) => {
+  //       console.log(err);
+  //     })
+  // }, [])
 
 
   return (
@@ -88,7 +161,7 @@ export const NotificationPage = ({ }) => {
       style={{ height: '100%', backgroundColor: color.bgColor }}>
       <Header title={'Notifications'} isBorderLine />
       <FlatList
-        data={notificationData}
+        data={["1"]}
         keyExtractor={(item, index) => index.toString()}
         renderItem={({ item }) => (
           <View>
@@ -97,11 +170,11 @@ export const NotificationPage = ({ }) => {
               {moment(new Date()).format('MMMM D, YYYY')}
             </RNText>
             <FlatList
-              data={item.data}
+              data={notifications}
               keyExtractor={(notification, index) => notification.id.toString()}
               renderItem={({ notification }) => (
                 // <NotificationItem title={notification.title} />
-                <NotificationCard />
+                <NotificationCard data={notification} />
               )}
             />
           </View>

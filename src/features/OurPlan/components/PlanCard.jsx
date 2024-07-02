@@ -7,6 +7,7 @@ import { Icon } from '@rneui/themed';
 import WeddingPlan from '../../../assets/images/indian_wedding_amico1.png';
 import HeartShape from '../../../assets/images/heart_shape.png';
 import { convertToUppercase } from '../../../utils/utils';
+import { BackgroundImage } from '@rneui/base';
 
 export const PlanCard = ({ data }) => {
   return (
@@ -84,6 +85,7 @@ export const PlanCard = ({ data }) => {
             <RNText
               fontWeight={400}
               size={12}
+              width={"90%"}
               style={{ color: color.textTertiaryColor }}>
               Arrange Matrimony Website Ads
             </RNText>

@@ -80,6 +80,10 @@ export const Dashboard = () => {
   }, [])
 
   useEffect(() => {
+    recentProfile()
+  }, [])
+
+  const recentProfile = () => {
     setLoading(true);
     mainApi.recentProfileSuggestion()
       .then((res) => {
@@ -92,7 +96,7 @@ export const Dashboard = () => {
         console.log(err);
         setLoading(false);
       })
-  }, [])
+  }
 
   useEffect(() => {
     setLoading(false);
@@ -108,6 +112,20 @@ export const Dashboard = () => {
         setLoading(false);
       })
   }, [])
+
+  const handleToggleLikeProfile = (customerId, isLiked) => {
+    mainApi.profileLike({
+      receiver_customer_id: customerId
+    })
+      .then((res) => {
+        if (res?.status) {
+          recentProfile()
+        }
+      })
+      .catch((err) => {
+        console.log(err, "<-----err");
+      });
+  };
 
   return (
     <>
@@ -149,7 +167,7 @@ export const Dashboard = () => {
           renderItem={item => (
             <View>
               {profileRecentData?.length > 0 ? (
-                <RecentProfile data={profileRecentData} />
+                <RecentProfile data={profileRecentData} handleToggleLike={handleToggleLikeProfile} />
               ) : (
                 null
               )}

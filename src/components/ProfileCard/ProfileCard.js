@@ -10,12 +10,13 @@ import * as Progress from 'react-native-progress';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import mainApi from '../../utils/MainApi';
+import { FirstLetterUppercase } from '../../utils/utils';
 
 
-export const ProfileCard = ({ DataList, onToggleLike }) => {
+export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
   const [like, setLike] = useState(false);
   const [shortList, setShortList] = useState(false);
-  console.log(DataList, "<==========DataList");
+  console.log(isDate, "<==========iddate");
   // useEffect(() => {
   //   if (DataList?.profile_liked == 1) {
   //     setLike(true)
@@ -59,7 +60,7 @@ export const ProfileCard = ({ DataList, onToggleLike }) => {
   return (
     <View style={styles.container}>
       <Image
-        // resizeMode="stretch"
+        resizeMode="stretch"
         source={{
           uri: encodeURI(DataList?.picture1),
         }}
@@ -79,20 +80,23 @@ export const ProfileCard = ({ DataList, onToggleLike }) => {
       <View style={styles.innerContainer}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
           <View style={{
-            width: "60%",
+            width: "55%",
             flexWrap: "wrap",
           }}>
             <View style={{ flexDirection: 'row' }}>
-              <RNText size={18} fontWeight={600}>
-                {DataList?.first_name} {DataList?.middle_name} {DataList?.last_name}
+              <RNText size={18} fontWeight={600} style={{
+                // width:"50%"
+              }}>
+                {FirstLetterUppercase(DataList?.first_name)} {FirstLetterUppercase(DataList?.middle_name)} {FirstLetterUppercase(DataList?.last_name)}
               </RNText>
-              <Icon
-                type="material-community"
-                name="check-decagram"
-                color={color.green}
-                style={{ marginLeft: 8 }}
-                size={32}
-              />
+              {DataList?.status == "Y" && (
+                <Icon
+                  name="check-decagram"
+                  type="material-community"
+                  color={color.green}
+                  style={{ marginLeft: 5 }}
+                />
+              )}
             </View>
             <RNText size={14} fontWeight={600}>
               {DataList?.servicetype} {DataList?.business_type}
@@ -104,15 +108,18 @@ export const ProfileCard = ({ DataList, onToggleLike }) => {
           <View style={{
             width: "35%"
           }}>
-            <RNText style={{ textAlign: 'right', marginBottom: 10 }} fontWeight={600} size={12}>
-              {DataList?.add_date ? moment(DataList?.add_date).format('DD.MM.YYYY') : ""}
-            </RNText>
+            {isDate == true ? (
+              <RNText style={{ textAlign: 'right', marginBottom: 10 }} fontWeight={600} size={12}>
+                {DataList?.add_date ? moment(DataList?.add_date).format('DD.MM.YYYY') : ""}
+              </RNText>
+            ) : null}
 
             <View
               style={{
                 backgroundColor: color.bgColor,
                 paddingVertical: 8,
                 paddingHorizontal: 8,
+                paddingBottom: 10,
                 marginTop: 8,
                 alignItems: 'center',
                 borderRadius: 5
@@ -135,7 +142,7 @@ export const ProfileCard = ({ DataList, onToggleLike }) => {
 
 const styles = StyleSheet.create({
   container: {
-    marginHorizontal: 10,
+    marginHorizontal: 15,
   },
   imageStyle: {
     aspectRatio: 1 / 1,

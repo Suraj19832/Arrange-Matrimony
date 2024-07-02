@@ -12,6 +12,7 @@ export const RNText = props => {
             color: color.textPrimaryColor,
             fontFamily: fontFamilyPoppins[fontWeight],
             fontSize: size,
+            flexWrap:"wrap"
           },
           textProps?.style,
         ]}>

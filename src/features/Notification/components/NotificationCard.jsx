@@ -1,15 +1,16 @@
-import {Image, StyleSheet, View} from 'react-native';
+import { Image, StyleSheet, View } from 'react-native';
 import React from 'react';
-import {color} from '../../../theme';
-import {RNText} from '../../../components';
-import {IMAGE_URL} from '../../../utils/urls';
+import { color } from '../../../theme';
+import { RNText } from '../../../components';
+import { IMAGE_URL } from '../../../utils/urls';
 
-export const NotificationCard = ({userName, type, message}) => {
+export const NotificationCard = ({ data }) => {
+  console.log(data,"<==========DATAAAAA");
   return (
     <View style={styles.container}>
       <View style={styles.innerContainer}>
         <Image
-          source={{uri: IMAGE_URL}}
+          source={{ uri: IMAGE_URL }}
           //   resizeMode="contain"
           height={40}
           width={40}
@@ -22,14 +23,14 @@ export const NotificationCard = ({userName, type, message}) => {
             width: '90%',
             alignItems: 'center',
           }}>
-          <RNText fontWeight={500} style={{paddingLeft: 10}}>
+          <RNText fontWeight={500} style={{ paddingLeft: 10 }}>
             Sougata Mukherjee
           </RNText>
-          <RNText fontWeight={400} style={{paddingLeft: 10}}>
+          <RNText fontWeight={400} style={{ paddingLeft: 10 }}>
             Viewed your
           </RNText>
 
-          <RNText fontWeight={500} style={{paddingHorizontal: 10}}>
+          <RNText fontWeight={500} style={{ paddingHorizontal: 10 }}>
             Profile.
           </RNText>
         </View>

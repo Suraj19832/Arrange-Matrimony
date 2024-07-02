@@ -8,6 +8,7 @@ import { useNavigation } from '@react-navigation/native';
 import mainApi from '../../../utils/MainApi';
 import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
 import TwoHeart from '../../../assets/images/two_heart.png';
+import { Loader } from '../../../components/Loader/Loader';
 
 export const SearchResultPage = ({ route }) => {
   let searchResult = route?.params
@@ -33,15 +34,16 @@ export const SearchResultPage = ({ route }) => {
 
   const SearchResultsListing = (page) => {
     console.log({
-      page:1,      
+      page: 1,
       caste_id: searchResult?.data?.caste_id,
       max_age: searchResult?.data?.max_age,
       min_age: searchResult?.data?.min_age,
       profession: searchResult?.data?.profession,
       religion_id: searchResult?.data?.religion_id
     })
+    setLoading(true);
     mainApi.searchProfileList({
-      page:1,      
+      page: page,
       caste_id: searchResult?.data?.caste_id,
       max_age: searchResult?.data?.max_age,
       min_age: searchResult?.data?.min_age,
@@ -49,7 +51,7 @@ export const SearchResultPage = ({ route }) => {
       religion_id: searchResult?.data?.religion_id
     })
       .then((res) => {
-        console.log(res?.data?.items,"<==========RES");
+        console.log(res?.data?.items, "<==========RES");
         if (res?.status) {
           setTotalCount(res?.data?.total_count)
           setBatchCount(res?.data?.batch_count)
@@ -63,7 +65,7 @@ export const SearchResultPage = ({ route }) => {
               } else {
                 const updatedData = [...prevStories, ...res?.data?.items];
                 setTotalDataPrensent(updatedData?.length);
-                console.log(updatedData?.length,"updatedData.length");
+                console.log(updatedData?.length, "updatedData.length");
                 return updatedData;
               }
             });
@@ -74,6 +76,7 @@ export const SearchResultPage = ({ route }) => {
       })
       .catch((err) => {
         console.log(err, "<--err");
+        setLoading(false);
       })
   }
 
@@ -83,15 +86,7 @@ export const SearchResultPage = ({ route }) => {
     })
       .then((res) => {
         if (res?.status) {
-          const likedStatus = res?.data; // "like" or "dislike" from API response
-          const updatedDataList = someoneLikeYou.map(item => {
-            if (item.customer_id === customerId) {
-              // Update the liked status in the item
-              return { ...item, profile_liked: likedStatus === "like" ? 1 : 0 };
-            }
-            return item;
-          });
-          setSearchResults(updatedDataList);
+          SearchResultsListing(currentPage);
         }
       })
       .catch((err) => {
@@ -132,27 +127,44 @@ export const SearchResultPage = ({ route }) => {
     navigation.navigate('ProfileDetailsPage', { profileId: id });
   }
 
+  const HandleAddToShortList = (custId, shortList) => {
+    mainApi.profileShortList({
+      shortlist_customer_id: custId
+    })
+      .then((res) => {
+        if (res?.status) {
+          SearchResultsListing(currentPage);
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+  }
+
   return (
     <View style={styles.container}>
       <Header title={'Search Result'} isBorderLine />
-      <FlatList
-        data={searchResults}
-        renderItem={({ item }) => {
-          return (
-            <View style={{
-              marginBottom: 10
-            }}>
-              <ProfileCard
-                DataList={item}
-                onToggleLike={handleToggleLike}
-              />
+      {loading == true ? (
+        <Loader />
+      ) : (
+        <FlatList
+          data={searchResults}
+          renderItem={({ item }) => {
+            return (
+              <View style={{
+                marginBottom: 10
+              }}>
+                <ProfileCard
+                  DataList={item}
+                  onToggleLike={handleToggleLike}
+                />
                 <View
                   style={{
                     flexDirection: 'row',
                     marginHorizontal: 10,
                     marginVertical: 10,
                     justifyContent: "space-between",
-                    alignItems:"center"
+                    alignItems: "center"
                   }}>
                   <View style={{
                     // flex: 1 
@@ -168,17 +180,18 @@ export const SearchResultPage = ({ route }) => {
                   }}>
                     <RNButton
                       onPress={() => {
-                        setShortList(!shortList)
+                        HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
                       }}
-                    >{shortList ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                    >{item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
                   </View>
                 </View>
-            </View>
-          )
-        }}
+              </View>
+            )
+          }}
 
-        ListFooterComponent={renderLoadMoreButton}
-      />
+          ListFooterComponent={renderLoadMoreButton}
+        />
+      )}
     </View>
   );
 };

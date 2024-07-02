@@ -17,7 +17,7 @@ export const ProfileTextComponent = ({ data }) => {
             fontWeight={500}
             size={14}
             style={{ color: color.textColorSecondary }}>
-            4532 /-
+           Paid 4532 /-
           </RNText>
           <MaterialCommunityIcons
             name="check-decagram"

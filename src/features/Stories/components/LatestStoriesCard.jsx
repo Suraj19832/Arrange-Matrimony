@@ -17,12 +17,13 @@ export const LatestStoriesCard = ({ index, data }) => {
         }}>
           <Image
             // height={180}
+            resizeMode="stretch"
             style={{
               // aspectRatio: 16 / 9,
               height: 180,
               width: Dimensions.get("window").width * 0.42,
               borderRadius: 6,
-              objectFit: "contain"
+              // objectFit: "contain"
             }}
             source={{
               uri: data?.bride_photo
@@ -31,13 +32,13 @@ export const LatestStoriesCard = ({ index, data }) => {
           />
           <Image
             //   height={100}
-            // resizeMode="cover"
+            resizeMode="stretch"
             style={{
               // aspectRatio: 16 / 9,
               height: 180,
               width: Dimensions.get("window").width * 0.42,
               borderRadius: 6,
-              objectFit: "contain"
+              // objectFit: "contain"
             }}
             source={{
               uri: data?.groom_photo
