@@ -100,10 +100,10 @@ export const Dashboard = () => {
 
   useEffect(() => {
     setLoading(false);
-    mainApi.dashboardBanners()
+    mainApi.dashboardVideos()
       .then((res) => {
         if (res?.status) {
-          setDashboardVideosData(res?.data?.map(item => ({ img: item.video_url })));
+          setDashboardVideosData(res?.data);
         }
         setLoading(false);
       })
@@ -177,7 +177,7 @@ export const Dashboard = () => {
               ) : (
                 null
               )}
-              <PromotionVideo />
+              <PromotionVideo data={dashboardVideosData} />
               {/* <RecentVisitors /> */}
             </View>
           )}

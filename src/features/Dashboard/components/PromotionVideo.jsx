@@ -1,4 +1,4 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { FlatList, ScrollView, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
 import { RNText } from '../../../components';
 import { color, fontFamilyRob } from '../../../theme';
@@ -10,7 +10,7 @@ import IVSPlayer from 'amazon-ivs-react-native-player';
 const URL =
   'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
 
-export const PromotionVideo = () => {
+export const PromotionVideo = ({ data }) => {
   return (
     <View>
       <View style={[cardStyles.container, { marginTop: 14 }]}>
@@ -43,11 +43,28 @@ export const PromotionVideo = () => {
 
           videoId={'iee2TATGMyI'}
         /> */}
-        <IVSPlayer
+        <FlatList
+          data={data}
+          renderItem={({ item }) => {
+            return (
+              <IVSPlayer
+                style={{
+                  height: 220
+                }}
+                streamUrl={item?.video_url} />
+            )
+          }}
+        />
+        {/* <IVSPlayer
           style={{
             height: 220
           }}
           streamUrl={URL} />
+        <IVSPlayer
+          style={{
+            height: 220
+          }}
+          streamUrl={URL} /> */}
       </View>
     </View>
   );
