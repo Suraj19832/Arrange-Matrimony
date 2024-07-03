@@ -127,9 +127,13 @@ export const YouLikeSomeonePage = () => {
       })
   }
 
+
   return (
     <View style={styles.container}>
-      <Header title={'You Like Someone'} isBorderLine rightIcon />
+      <Header title={'You Like Someone'}
+        isBorderLine
+        rightIcon
+      />
       {loading == true ? (
         <Loader />
       ) : (

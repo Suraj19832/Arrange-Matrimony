@@ -131,7 +131,7 @@ export const ShortListPage = () => {
 
   return (
     <View style={styles.container}>
-      <Header title={'Shortlist'} isBorderLine rightIcon />
+      <Header title={'Shortlist'} isBorderLine likeIcon />
       {loading == true ? (
         <Loader />
       ) : (

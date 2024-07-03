@@ -1,5 +1,5 @@
 import { ActivityIndicator, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import OtpVerifyImage from '../../../../assets/images/otp_verify.png';
 import { Image } from '@rneui/themed';
 import { color, fontFamilyAbel, fontFamilyRob } from '../../../../theme';
@@ -22,6 +22,31 @@ export const OtpVerify = ({ route }) => {
     isLoadingResend,
     HandleResendOtp
   } = useLoginWithOtpVerify(data);
+
+  const [timer, setTimer] = useState(60); // Timer in seconds
+  const [showResend, setShowResend] = useState(false);
+
+  useEffect(() => {
+    let interval = null;
+    if (timer > 0) {
+      interval = setInterval(() => {
+        setTimer(timer => timer - 1);
+      }, 1000);
+    } else {
+      clearInterval(interval);
+      setShowResend(true);
+    }
+    // Clean up interval on component unmount
+    return () => clearInterval(interval);
+  }, [timer]);
+
+  const handleResend = () => {
+    setTimer(60); // Reset timer
+    setShowResend(false); // Hide resend button
+    HandleResendOtp(); // Call your resend OTP logic
+  };
+
+
 
   return (
     <View style={styles.container}>
@@ -87,14 +112,30 @@ export const OtpVerify = ({ route }) => {
                 </RNText>
               )}
             />
-            <RNText
+            {/* <RNText
               fontWeight={700}
               size={14}
               style={{ marginVertical: 20, color: color.dotColor }}
               onPress={HandleResendOtp}
             >
               Resend OTP
-            </RNText>
+            </RNText> */}
+            {showResend ? (
+              <RNText
+                fontWeight={700}
+                size={14}
+                style={{ marginVertical: 20, color: color.dotColor }}
+                onPress={handleResend}>
+                Resend OTP
+              </RNText>
+            ) : (
+              <RNText
+                fontWeight={700}
+                size={14}
+                style={{ marginVertical: 20, color: color.dotColor }}>
+                Resend OTP in {timer} seconds
+              </RNText>
+            )}
             <View style={{ marginBottom: 10 }}>
               <RNButton
                 disabled={otpValue === '' || otpValue.length < 4}

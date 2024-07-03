@@ -6,9 +6,10 @@ import { useNavigation } from '@react-navigation/native';
 import { RNText } from '../Text/RNText';
 import hrtCart from '../../assets/images/cart_heart.png';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import Foundation from 'react-native-vector-icons/Foundation';
 
 
-export const Header = ({ onPress, title, isBorderLine = false, rightIcon }) => {
+export const Header = ({ onPress, title, isBorderLine = false, rightIcon, likeIcon }) => {
   const navigation = useNavigation();
   return (
     <View
@@ -18,11 +19,11 @@ export const Header = ({ onPress, title, isBorderLine = false, rightIcon }) => {
           borderBottomWidth: 0.5,
           borderBottomColor: color.redColor,
         },
-        rightIcon && {
+        rightIcon || likeIcon ? {
           flexDirection: "row",
           justifyContent: "space-between",
-          alignItems:"center"
-        }
+          alignItems: "center"
+        } : null
       ]}>
       <View style={style.innerContainer}>
         <Icon
@@ -41,6 +42,30 @@ export const Header = ({ onPress, title, isBorderLine = false, rightIcon }) => {
             size={30}
             color={color.dotColor}
             style={{ marginRight: 15 }}
+            onPress={() => {
+              navigation.navigate("ShortListPage", { screenName: "ShortListPage" });
+            }}
+          />
+          {/* <Image
+            source={hrtCart}
+            style={{
+              width: 30,
+              height: 30,
+              marginRight: 15
+            }}
+          /> */}
+        </View>
+      )}
+      {likeIcon && (
+        <View>
+          <Foundation
+            name="heart"
+            size={30}
+            color={color.dotColor}
+            style={{ marginRight: 15 }}
+            onPress={() => {
+              navigation.navigate("YouLikeSomeone", { screenName: "YouLikeSomeone" });
+            }}
           />
           {/* <Image
             source={hrtCart}

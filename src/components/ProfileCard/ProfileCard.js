@@ -11,6 +11,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import mainApi from '../../utils/MainApi';
 import { FirstLetterUppercase } from '../../utils/utils';
+import user from "../../assets/images/exist_user.png"
 
 
 export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
@@ -61,10 +62,14 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
     <View style={styles.container}>
       <Image
         resizeMode="stretch"
-        source={{
-          uri: encodeURI(DataList?.picture1),
-        }}
-        style={styles.imageStyle}
+        source={
+          DataList?.picture1 != "" ?
+            {
+              uri: encodeURI(DataList?.picture1),
+            } :
+            user
+        }
+        style={DataList?.picture1 != "" ? styles.imageStyle : styles.imageStyless}
       />
 
       <Image source={Logo} style={styles.logoStyle} />
@@ -113,26 +118,27 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
                 {DataList?.add_date ? moment(DataList?.add_date).format('DD.MM.YYYY') : ""}
               </RNText>
             ) : null}
-
-            <View
-              style={{
-                backgroundColor: color.bgColor,
-                paddingVertical: 8,
-                paddingHorizontal: 8,
-                paddingBottom: 10,
-                marginTop: 8,
-                alignItems: 'center',
-                borderRadius: 5
-              }}>
-              <RNText size={10}>Probablity 95%</RNText>
-              <Progress.Bar
-                width={100}
-                height={1}
-                borderRadius={10}
-                progress={0.9}
-                color={color.dotColor}
-              />
-            </View>
+            {DataList?.probability != null ? (
+              <View
+                style={{
+                  backgroundColor: color.bgColor,
+                  paddingVertical: 8,
+                  paddingHorizontal: 8,
+                  paddingBottom: 10,
+                  marginTop: 8,
+                  alignItems: 'center',
+                  borderRadius: 5
+                }}>
+                <RNText size={10}>Probablity {DataList?.probability}%</RNText>
+                <Progress.Bar
+                  width={100}
+                  height={1}
+                  borderRadius={10}
+                  progress={DataList?.probability / 100}
+                  color={color.dotColor}
+                />
+              </View>
+            ) : null}
           </View>
         </View>
       </View>
@@ -149,6 +155,12 @@ const styles = StyleSheet.create({
     width: '100%',
     borderTopRightRadius: 10,
     borderTopLeftRadius: 10,
+  },
+  imageStyless: {
+    width: '100%',
+    borderTopRightRadius: 10,
+    borderTopLeftRadius: 10,
+    objectFit:"contain"
   },
   innerContainer: {
     borderTopRightRadius: 10,

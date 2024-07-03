@@ -103,5 +103,13 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}user/notification/date`;
         return sendAuthorizeGetRequest(url, data);
     },
+    notioficationCount: function () {
+        const url = `${appConfig.BASE_URL}user/notification/count`;
+        return sendAuthorizeGetRequest(url);
+    },
+    notioficationSeen: function () {
+        const url = `${appConfig.BASE_URL}user/notification/seen`;
+        return sendAuthorizeGetRequest(url);
+    },
 };
 export default mainApi;

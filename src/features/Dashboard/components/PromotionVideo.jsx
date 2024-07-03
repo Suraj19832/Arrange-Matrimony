@@ -5,7 +5,10 @@ import { color, fontFamilyRob } from '../../../theme';
 import YoutubePlayer from 'react-native-youtube-iframe';
 import { cardStyles } from '../utils/cardStyle';
 import Video from 'react-native-video';
+import IVSPlayer from 'amazon-ivs-react-native-player';
 
+const URL =
+  'http://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4';
 
 export const PromotionVideo = () => {
   return (
@@ -34,12 +37,17 @@ export const PromotionVideo = () => {
           controls={true}  
           height={220}// To show video controls
         /> */}
-        <YoutubePlayer
+        {/* <YoutubePlayer
           height={220}
           // play={playing}
 
           videoId={'iee2TATGMyI'}
-        />
+        /> */}
+        <IVSPlayer
+          style={{
+            height: 220
+          }}
+          streamUrl={URL} />
       </View>
     </View>
   );

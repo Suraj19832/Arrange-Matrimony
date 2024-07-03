@@ -1,4 +1,4 @@
-import { FlatList, ImageBackground, StyleSheet, Image, TouchableOpacity, View, SectionList } from 'react-native';
+import { FlatList, ImageBackground, StyleSheet, Image, Text, TouchableOpacity, View, SectionList } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
 import MarriageBro from '../../../assets/images/marriage_bg.png';
@@ -8,9 +8,11 @@ import moment from 'moment';
 import mainApi from '../../../utils/MainApi';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import { Loader } from '../../../components/Loader/Loader';
+import { useNavigation } from '@react-navigation/native';
 
 
 export const NotificationPage = ({ }) => {
+  const navigation = useNavigation();
   const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(true);
   const [hasMore, setHasMore] = useState(true);
@@ -21,110 +23,83 @@ export const NotificationPage = ({ }) => {
   const [totalPage, setTotalPage] = useState(null);
   const [totalDataPrensent, setTotalDataPrensent] = useState(null);
 
-  console.log({
-    currentPage: currentPage,
-    dateFor: dateFor,
-    totalPage: totalPage,
-    hasMore: hasMore,
-    notifications: notifications?.length
-  })
 
   useEffect(() => {
-    notificationListing(1, moment(new Date()).format('YYYY-MM-DD'));
-  }, [])
-
-  const calculateTotalPage = (total = 0, batchCount = 0) => {
-    if (total) {
-      return (Math.floor(total / batchCount));
-    }
-    return 0
-  }
-
-  const groupNotificationsByDate = (notifications) => {
-    const groupedNotifications = {};
-
-    notifications.forEach(notification => {
-      const notificationDate = moment(notification.date).format('YYYY-MM-DD');
-      if (!groupedNotifications[notificationDate]) {
-        groupedNotifications[notificationDate] = [];
-      }
-      groupedNotifications[notificationDate].push(notification);
+    const focusListener = navigation.addListener("focus", () => {
+      mainApi.notioficationSeen()
+        .then((res) => {
+          if (res?.status) {
+            console.log(res);
+          }
+        })
+        .catch((err) => {
+          console.log(err);
+        })
     });
+    return focusListener;
+  }, [navigation]);
 
-    return Object.keys(groupedNotifications).map(date => ({
-      title: date,
-      data: groupedNotifications[date]
-    }));
-  };
-
-
-  const notificationListing = (page, date) => {
+  useEffect(() => {
     setLoading(true);
-    console.log({
-      page: page,
-      date: date
-    }, "<====== ===== ===== ===== API CALL");
+    fetchNotifications(currentPage);
+  }, [currentPage]);
+
+  const fetchNotifications = (currentPage) => {
     mainApi.notioficationListing({
-      page: page,
-      date: date
+      page: currentPage,
     })
-      .then((res) => {
-        console.log(res, "<-----LISTING NOTI");
-        // setCurrentPage(prev => prev + 1)
-        if (!totalPage) {
-          const calculateTotal = calculateTotalPage(Number(res?.data?.total_count), Number(res?.data?.batch_count))
-          setTotalPage(calculateTotal)
-        }
+      .then((result) => {
+        if (result.status) {
+          setNotifications((prevNotifications) => {
+            const newNotifications = { ...prevNotifications };
 
-        if (res?.data?.batch_count == 0) {
-          notificationNextDate(date);
+            Object.keys(result.data.item).forEach((date) => {
+              if (newNotifications[date]) {
+                newNotifications[date] = [...newNotifications[date], ...result.data.item[date]];
+              } else {
+                newNotifications[date] = result.data.item[date];
+              }
+            });
+
+            return newNotifications;
+          });
+
+          setHasMore(result.data.batch_count * 10 < parseInt(result.data.total_count, 10));
         }
-        setNotifications(prevStories => {
-          const updatedData = [...prevStories, ...res?.data?.item];
-          return updatedData;
-          // return groupNotificationsByDate(updatedData);
-        });
-        // setNotifications(res?.data?.item)
         setLoading(false);
       })
       .catch((err) => {
         console.log(err);
         setLoading(false);
       })
-  }
-
-  const notificationNextDate = (date) => {
-    mainApi.notioficationNextDate({
-      date: date
-    })
-      .then((res) => {
-
-        if (res.data.next_date == null) {
-          setHasMore(false)
-        } else {
-          setdateFor(res.data.next_date);
-          setCurrentPage(1)
-          setTotalPage(null)
-          notificationListing(1, res.data.next_date)
-        }
-
-      })
-      .catch((err) => {
-        console.log(err);
-      })
-  }
+  };
 
   const handleLoadMore = () => {
-    const nextPage = currentPage + 1;
-    setCurrentPage(nextPage);
-    notificationListing(nextPage, dateFor);
-    // notificationListing();
+    if (hasMore) {
+      setLoading(true)
+      setCurrentPage((prevPage) => prevPage + 1);
+    }
   };
+
+  const formatDate = (dateString) => {
+    const date = moment(dateString, 'YYYY-MM-DD');
+    if (date.isSame(moment(), 'day')) {
+      return 'Today';
+    } else if (date.isSame(moment().subtract(1, 'day'), 'day')) {
+      return 'Yesterday';
+    } else {
+      return date.format('MMMM DD, YYYY');
+    }
+  };
+
+
+  const sections = Object.keys(notifications).map((date) => ({
+    title: formatDate(date),
+    data: notifications[date],
+  }));
 
 
   const renderLoadMoreButton = () => {
-    console.log(totalDataPrensent, "<=========totalDataPrensent");
-    console.log(totalCount, "<=========totalCount");
     return (
       <>
         {hasMore ? (
@@ -167,7 +142,7 @@ export const NotificationPage = ({ }) => {
           keyExtractor={(item, index) => item.type === 'header' ? `header-${index}` : item.id ? item?.id?.toString() : index?.toString()}
           renderItem={({ item }) => (
             <View>
-              <FlatList
+              {/* <FlatList
                 data={notifications}
                 keyExtractor={(item, index) => item?.id?.toString()}
                 renderItem={({ item }) =>
@@ -190,21 +165,27 @@ export const NotificationPage = ({ }) => {
                   // }
                 }
                 ListFooterComponent={renderLoadMoreButton}
-              />
+              /> */}
 
-              {/* <SectionList
-        sections={notifications}
-        keyExtractor={(item, index) => item + index}
-        renderItem={({ item }) => (
-          <NotificationCard data={item} />
-        )}
-        renderSectionHeader={({ section: { title } }) => (
-          <RNText fontWeight={600} size={13} style={{ paddingLeft: 10 }}>
-            {title}
-          </RNText>
-        )}
-        ListFooterComponent={renderLoadMoreButton}
-      /> */}
+              <SectionList
+                sections={sections}
+                keyExtractor={(item) => item.id}
+                renderItem={({ item }) => (
+                  <NotificationCard data={item} />
+                )}
+                renderSectionHeader={({ section: { title } }) => (
+                  <View>
+                    <Text style={{
+                      fontWeight: 'bold',
+                      color: color.textBlackColor,
+                      paddingHorizontal: 20,
+                      paddingVertical: 5,
+                      fontSize: 18
+                    }}>{title}</Text>
+                  </View>
+                )}
+                ListFooterComponent={renderLoadMoreButton}
+              />
             </View>
           )}
         />

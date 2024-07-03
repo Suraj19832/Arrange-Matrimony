@@ -6,7 +6,7 @@ import { color } from '../../../theme';
 import LinearGradient from 'react-native-linear-gradient';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { useNavigation } from '@react-navigation/native';
-
+import user from "../../../assets/images/exist_user.png"
 
 export const ProfileCard = ({ data, onToggleLike, ShowDetails }) => {
   const navigation = useNavigation();
@@ -30,10 +30,12 @@ export const ProfileCard = ({ data, onToggleLike, ShowDetails }) => {
       >
         <View style={{ padding: 8, backgroundColor: color.bgColor, borderTopRightRadius: 10, borderTopLeftRadius: 10 }}>
           <Image
-            resizeMode='stretch'
-            source={{
+            resizeMode={data?.picture1 != "" ? 'stretch' : "contain"}
+            source={data?.picture1 != "" ? {
               uri: data?.picture1,
-            }}
+            } :
+              user
+            }
             style={{
               height: 160,
               // objectFit: "contain",
