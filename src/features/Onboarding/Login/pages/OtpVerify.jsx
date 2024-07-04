@@ -9,7 +9,7 @@ import { CodeField, Cursor } from 'react-native-confirmation-code-field';
 import { Loader } from '../../../../components/Loader/Loader';
 export const OtpVerify = ({ route }) => {
   const data = route.params;
-  console.log(data, "<===================DATAAAAAAAAAAAAAAA");
+  // console.log(data, "<===================DATAAAAAAAAAAAAAAA");
   const {
     codeFieldRef,
     CELL_COUNT,
@@ -36,14 +36,13 @@ export const OtpVerify = ({ route }) => {
       clearInterval(interval);
       setShowResend(true);
     }
-    // Clean up interval on component unmount
     return () => clearInterval(interval);
   }, [timer]);
 
   const handleResend = () => {
-    setTimer(60); // Reset timer
-    setShowResend(false); // Hide resend button
-    HandleResendOtp(); // Call your resend OTP logic
+    setTimer(60);
+    setShowResend(false);
+    HandleResendOtp();
   };
 
 

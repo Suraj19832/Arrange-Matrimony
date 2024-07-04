@@ -81,6 +81,7 @@ export const YouLikeSomeonePage = () => {
     })
       .then((res) => {
         if (res?.status) {
+          console.log(res?.data?.item,"<=== === ==== == ");
           setTotalCount(res?.data?.total_count)
           setBatchCount(res?.data?.batch_count)
           if (page === 1) {

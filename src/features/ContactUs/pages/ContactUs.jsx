@@ -1,7 +1,7 @@
-import {ImageBackground, StyleSheet, View} from 'react-native';
+import { ActivityIndicator, ImageBackground, StyleSheet, View } from 'react-native';
 import React from 'react';
-import {color, fontFamilyAbel} from '../../../theme';
-import {Header, RNButton, RNCard, RNInput, RNText} from '../../../components';
+import { color, fontFamilyAbel } from '../../../theme';
+import { Header, RNButton, RNCard, RNInput, RNText } from '../../../components';
 import BigHeart from '../../../assets/images/big_heart.png';
 import useContactForm from '../hooks/useContactForm';
 
@@ -15,6 +15,7 @@ export const ContactUs = () => {
     handleMessage,
     handleMobile,
     handleName,
+    isLoading,
     handleSubmit,
     errorMessage,
     errorMessages,
@@ -70,7 +71,13 @@ export const ContactUs = () => {
               }
             />
             <View style={styles.buttonContainer}>
-              <RNButton onPress={handleSubmit}>Submit</RNButton>
+              <RNButton onPress={handleSubmit}>
+                {isLoading == true ?(
+                  <ActivityIndicator size={25} color={color.bgColor} />
+                ):(
+                "Submit"
+                )}
+              </RNButton>
             </View>
           </View>
         </RNCard>
@@ -85,7 +92,7 @@ const styles = StyleSheet.create({
     backgroundColor: color.bgColor,
   },
   imageStyle: {
-    height: '94%',
+    height: '96%',
     backgroundColor: color.bgColor,
     justifyContent: 'center',
     paddingHorizontal: 10,

@@ -3,13 +3,14 @@ import React from 'react';
 import { color } from '../../../theme';
 import { RNText } from '../../../components';
 import { IMAGE_URL } from '../../../utils/urls';
+import { NOTI_IMG } from '../../../utils/urls';
 
 export const NotificationCard = ({ data }) => {
   return (
     <View style={styles.container}>
       <View style={styles.innerContainer}>
         <Image
-          source={{ uri: IMAGE_URL }}
+          source={{ uri: data?.picture != "" ? data?.picture : NOTI_IMG }}
           //   resizeMode="contain"
           height={40}
           width={40}

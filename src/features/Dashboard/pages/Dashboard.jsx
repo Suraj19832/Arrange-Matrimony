@@ -18,6 +18,7 @@ import mainApi from '../../../utils/MainApi';
 import { Loader } from '../../../components/Loader/Loader';
 import { AppContext } from '../../../config/AppContext';
 import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
+import { useNavigation } from '@react-navigation/native';
 
 
 export const Dashboard = () => {
@@ -29,7 +30,7 @@ export const Dashboard = () => {
   const [showProfile, setShowProfile] = useState(false);
   const [loading, setLoading] = useState(false);
   const { setUserData } = useContext(AppContext);
-
+  const navigation = useNavigation();
 
   useEffect(() => {
     setLoading(true);
@@ -63,25 +64,35 @@ export const Dashboard = () => {
       })
   }, [])
 
-  useEffect(() => {
-    setLoading(true);
-    mainApi.profileSuggestion()
-      .then((res) => {
-        if (res?.status) {
-          setProfileSuggestionData(res?.data?.item);
-          console.log(res?.data?.item.length, "<================LENGTH");
-        }
-        setLoading(false);
-      })
-      .catch((err) => {
-        console.log(err);
-        setLoading(false);
-      })
-  }, [])
+  // useEffect(() => {
+  //   setLoading(true);
+  //   mainApi.profileSuggestion()
+  //     .then((res) => {
+  //       if (res?.status) {
+  //         setProfileSuggestionData(res?.data?.item);
+  //         console.log(res?.data?.item.length, "<================LENGTH");
+  //       }
+  //       setLoading(false);
+  //     })
+  //     .catch((err) => {
+  //       console.log(err);
+  //       setLoading(false);
+  //     })
+  // }, [])
 
   useEffect(() => {
-    recentProfile()
-  }, [])
+    const focusListener = navigation.addListener("focus", () => {
+      suggestionProfile()
+    });
+    return focusListener;
+  }, [navigation]);
+
+  useEffect(() => {
+    const focusListener = navigation.addListener("focus", () => {
+      recentProfile()
+    });
+    return focusListener;
+  }, [navigation]);
 
   const recentProfile = () => {
     setLoading(true);
@@ -98,12 +109,13 @@ export const Dashboard = () => {
       })
   }
 
-  useEffect(() => {
-    setLoading(false);
-    mainApi.dashboardVideos()
+  const suggestionProfile = () => {
+    setLoading(true);
+    mainApi.profileSuggestion()
       .then((res) => {
         if (res?.status) {
-          setDashboardVideosData(res?.data);
+          setProfileSuggestionData(res?.data?.item);
+          console.log(res?.data?.item.length, "<================LENGTH");
         }
         setLoading(false);
       })
@@ -111,78 +123,94 @@ export const Dashboard = () => {
         console.log(err);
         setLoading(false);
       })
-  }, [])
+}
 
-  const handleToggleLikeProfile = (customerId, isLiked) => {
-    mainApi.profileLike({
-      receiver_customer_id: customerId
+useEffect(() => {
+  setLoading(false);
+  mainApi.dashboardVideos()
+    .then((res) => {
+      if (res?.status) {
+        setDashboardVideosData(res?.data);
+      }
+      setLoading(false);
     })
-      .then((res) => {
-        if (res?.status) {
-          recentProfile()
-        }
-      })
-      .catch((err) => {
-        console.log(err, "<-----err");
-      });
-  };
+    .catch((err) => {
+      console.log(err);
+      setLoading(false);
+    })
+}, [])
 
-  return (
-    <>
-      {loading == true ? (
-        <View style={{
+const handleToggleLikeProfile = (customerId, isLiked) => {
+  mainApi.profileLike({
+    receiver_customer_id: customerId
+  })
+    .then((res) => {
+      if (res?.status) {
+        recentProfile();
+        suggestionProfile();
+      }
+    })
+    .catch((err) => {
+      console.log(err, "<-----err");
+    });
+};
+
+return (
+  <>
+    {loading == true ? (
+      <View style={{
+        backgroundColor: color.bgColor,
+        height: Dimensions.get("window").height * 1
+      }}>
+        <Loader />
+      </View>
+    ) : (
+      <FlatList
+        data={[{ key: 'Dashboard' }]}
+        showsVerticalScrollIndicator={false}
+        keyExtractor={item => item.key}
+        contentContainerStyle={{
           backgroundColor: color.bgColor,
-          height: Dimensions.get("window").height * 1
-        }}>
-          <Loader />
-        </View>
-      ) : (
-        <FlatList
-          data={[{ key: 'Dashboard' }]}
-          showsVerticalScrollIndicator={false}
-          keyExtractor={item => item.key}
-          contentContainerStyle={{
-            backgroundColor: color.bgColor,
-            paddingBottom: 120,
-          }}
-          ListHeaderComponent={
-            <>
-              {showProfile && (
-                <MyProfileCard profileUrl={profileData?.pictures[0]} userId={profileData?.profile_id} name={`${profileData?.first_name} ${profileData?.last_name}`} />
-              )}
-              <View style={{
-                marginTop: 20
-              }}>
-                <ImageSliderDash
-                  caroselImageStyle={{
-                    resizeMode: 'cover',
-                    height: 180,
-                    marginTop: 5
-                  }}
-                  images={dashboardBannerData}
-                />
-              </View>
-            </>
-          }
-          renderItem={item => (
-            <View>
-              {profileRecentData?.length > 0 ? (
-                <RecentProfile data={profileRecentData} handleToggleLike={handleToggleLikeProfile} />
-              ) : (
-                null
-              )}
-
-              {profileSuggestionData?.length > 0 ? (
-                <ProfileSuggestion suggestionData={profileSuggestionData} />
-              ) : (
-                null
-              )}
-              <PromotionVideo data={dashboardVideosData} />
-              {/* <RecentVisitors /> */}
+          paddingBottom: 120,
+        }}
+        ListHeaderComponent={
+          <>
+            {showProfile && (
+              <MyProfileCard profileUrl={profileData?.pictures[0]} userId={profileData?.profile_id} name={`${profileData?.first_name} ${profileData?.last_name}`} />
+            )}
+            <View style={{
+              marginTop: 20
+            }}>
+              <ImageSliderDash
+                caroselImageStyle={{
+                  resizeMode: 'cover',
+                  height: 180,
+                  marginTop: 5
+                }}
+                images={dashboardBannerData}
+              />
             </View>
-          )}
-        />
-      )}
-    </>
-  );
+          </>
+        }
+        renderItem={item => (
+          <View>
+            {profileRecentData?.length > 0 ? (
+              <RecentProfile data={profileRecentData} handleToggleLike={handleToggleLikeProfile} />
+            ) : (
+              null
+            )}
+
+            {profileSuggestionData?.length > 0 ? (
+              <ProfileSuggestion suggestionData={profileSuggestionData} handleToggleLikeSuggestion={handleToggleLikeProfile} />
+            ) : (
+              null
+            )}
+            <PromotionVideo data={dashboardVideosData} />
+            {/* <RecentVisitors /> */}
+          </View>
+        )}
+      />
+    )}
+  </>
+);
 };

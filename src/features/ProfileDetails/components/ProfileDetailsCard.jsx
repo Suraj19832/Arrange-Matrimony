@@ -99,25 +99,27 @@ export const ProfileDetailsCard = ({ profileId }) => {
               <View style={{
                 alignSelf: "flex-end"
               }}>
-                <View
-                  style={{
-                    backgroundColor: color.bgColor,
-                    paddingVertical: 8,
-                    paddingHorizontal: 15,
-                    paddingBottom: 10,
-                    marginTop: 8,
-                    alignItems: 'center',
-                    borderRadius: 5
-                  }}>
-                  <RNText size={10}>Probablity 95%</RNText>
-                  <Progress.Bar
-                    width={100}
-                    height={1}
-                    borderRadius={10}
-                    progress={0.9}
-                    color={color.dotColor}
-                  />
-                </View>
+                {profileDetails?.probability != null ? (
+                  <View
+                    style={{
+                      backgroundColor: color.bgColor,
+                      paddingVertical: 8,
+                      paddingHorizontal: 15,
+                      paddingBottom: 10,
+                      marginTop: 8,
+                      alignItems: 'center',
+                      borderRadius: 5
+                    }}>
+                    <RNText size={10}>Probablity {profileDetails?.probability}%</RNText>
+                    <Progress.Bar
+                      width={100}
+                      height={1}
+                      borderRadius={10}
+                      progress={profileDetails?.probability / 100}
+                      color={color.dotColor}
+                    />
+                  </View>
+                ) : null}
               </View>
             </View>
           </View>

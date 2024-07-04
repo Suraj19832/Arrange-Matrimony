@@ -7,6 +7,7 @@ import {
 import mainApi from '../../../../utils/MainApi';
 import { writeData } from '../../../../utils/utils';
 import auth from "@react-native-firebase/auth";
+import Toast from 'react-native-toast-message';
 
 
 const useLoginWithOtpVerify = (data) => {
@@ -26,6 +27,38 @@ const useLoginWithOtpVerify = (data) => {
     setVerificationId(data.verificationId);
   }, []);
 
+
+  const handleError = (error) => {
+    let message;
+    switch (error.code) {
+      case 'auth/invalid-verification-code':
+        message = 'Wrong OTP Entered';
+        break;
+      case 'auth/missing-verification-code':
+        message = 'Please enter the 6 digit OTP';
+        break;
+      case 'auth/invalid-verification-id':
+        message = 'The verification ID used to create the phone auth credential is invalid.';
+        break;
+      case 'auth/missing-verification-id':
+        message = 'The phone auth credential was created with an empty verification ID.';
+        break;
+      case 'auth/too-many-requests':
+        message = 'We have blocked all requests from this device due to unusual activity. Please try again later.';
+        break;
+      default:
+        message = 'Something Went Wrong. Please try again.';
+    }
+    Toast.show({
+      type: 'error',
+      text1: message,
+      visibilityTime: 4000,
+      position: 'top', // 'top' or 'bottom'
+      topOffset: 30,
+      // text2: 'This is some something 👋'
+    });
+    // alert(message);
+  };
 
   const handleVerifyOtp = async () => {
     try {
@@ -70,10 +103,26 @@ const useLoginWithOtpVerify = (data) => {
           else {
             setIsLoading(false);
             if (res?.errors?.mobile) {
-              alert(res?.errors?.mobile)
+              // alert(res?.errors?.mobile);
+              Toast.show({
+                type: 'error',
+                text1: res?.errors?.mobile,
+                visibilityTime: 4000,
+                position: 'top', // 'top' or 'bottom'
+                topOffset: 30,
+                // text2: 'This is some something 👋'
+              });
             }
             else {
-              alert("Something went wrong")
+              // alert("Something went wrong");
+              Toast.show({
+                type: 'error',
+                text1: "Something went wrong",
+                visibilityTime: 4000,
+                position: 'top', // 'top' or 'bottom'
+                topOffset: 30,
+                // text2: 'This is some something 👋'
+              });
             }
             console.log(res?.errors?.mobile, "<============= Response ERROR")
           }
@@ -83,7 +132,13 @@ const useLoginWithOtpVerify = (data) => {
           console.log(error?.errors, "<=============ERROR")
         })
     } catch (err) {
-      alert(err);
+      // alert(err);
+      // if (err.code === 'auth/invalid-verification-code') {
+      //   alert('The verification code from SMS/TOTP is invalid. Please check and enter the correct verification code again.');
+      // } else {
+      //   alert(err.message);  // Or handle other errors
+      // }
+      handleError(err)
       console.log(err, "<=============ERR")
       setIsLoading(false);
     }
@@ -93,28 +148,43 @@ const useLoginWithOtpVerify = (data) => {
     // setValue("");
     setIsLoadingResend(true);
     console.log(
-      data?.login ? 
-      data?.mobile : data?.data?.mobile
+      data?.login ?
+        data?.mobile : data?.data?.mobile
     )
     try {
       auth()
-        .signInWithPhoneNumber(`+91 ${
-          data?.login ? 
+        .signInWithPhoneNumber(`+91 ${data?.login ?
           data?.mobile : data?.data?.mobile
-        }`)
+          }`)
         .then((id) => {
           if (id) {
-            console.log(id,"<==========ID FIREBASE");
+            console.log(id, "<==========ID FIREBASE");
             setIsLoadingResend(false);
           }
         })
         .catch((error) => {
           setIsLoadingResend(false);
           console.log(error, "<><><><>err")
-          alert(error)
+          // alert(error)
+          Toast.show({
+            type: 'error',
+            text1: error,
+            visibilityTime: 4000,
+            position: 'top', // 'top' or 'bottom'
+            topOffset: 30,
+            // text2: 'This is some something 👋'
+          });
         });
     } catch (error) {
-      alert(error);
+      // alert(error);
+      Toast.show({
+        type: 'error',
+        text1: error,
+        visibilityTime: 4000,
+        position: 'top', // 'top' or 'bottom'
+        topOffset: 30,
+        // text2: 'This is some something 👋'
+      });
       setIsLoadingResend(false);
     }
   };

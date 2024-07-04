@@ -1,8 +1,8 @@
-import {StyleSheet, Text, View} from 'react-native';
+import { StyleSheet, Image, View, Dimensions } from 'react-native';
 import React, { useContext } from 'react';
-import {color, fontFamilyAbel} from '../../../../theme';
-import {RNButton, RNText} from '../../../../components';
-import {useNavigation} from '@react-navigation/native';
+import { color, fontFamilyAbel } from '../../../../theme';
+import { RNButton, RNText } from '../../../../components';
+import { useNavigation } from '@react-navigation/native';
 import { AppContext } from '../../../../config/AppContext';
 
 export const OtpVerifiedPage = () => {
@@ -11,9 +11,23 @@ export const OtpVerifiedPage = () => {
 
   return (
     <View style={styles.container}>
+
+      <Image
+        style={{
+          width: Dimensions.get("window").width * 1,
+          height: Dimensions.get("window").height * 0.3,
+          // marginVertical: 50
+        }}
+        source={{
+            uri: "https://i.pinimg.com/originals/5f/24/26/5f242686e1b2ca9677023947ce4edd2a.gif"
+        }}
+        // source={
+        //   require("../../assets/gift.gif")
+        // }
+      />
       <RNText
         size={30}
-        style={{fontFamily: fontFamilyAbel[400], color: color.redColor}}>
+        style={{ fontFamily: fontFamilyAbel[400], color: color.redColor }}>
         Verified
       </RNText>
       <RNText
@@ -27,7 +41,7 @@ export const OtpVerifiedPage = () => {
       </RNText>
 
       <RNButton
-        mainContainerStyle={{marginTop: 20}}
+        mainContainerStyle={{ marginTop: 20 }}
         onPress={() => {
           setIsLoggedIn(true);
           // navigation.navigate('BottomNavigation')

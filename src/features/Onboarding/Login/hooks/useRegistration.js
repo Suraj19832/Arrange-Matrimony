@@ -3,6 +3,7 @@ import { useState } from 'react';
 import auth from "@react-native-firebase/auth";
 import { readData } from '../../../../utils/utils';
 import { Alert } from 'react-native';
+import Toast from 'react-native-toast-message';
 
 const useRegistration = () => {
   const navigation = useNavigation();
@@ -132,7 +133,15 @@ const useRegistration = () => {
         })
         .catch((error) => {
           console.log(error, "<><><><>err")
-          alert(error)
+          // alert(error);
+          Toast.show({
+            type: 'error',
+            text1: error,
+            visibilityTime: 4000,
+            position: 'top', // 'top' or 'bottom'
+            topOffset: 30,
+            // text2: 'This is some something 👋'
+          });
         });
       // navigation.navigate('LoginWithPassword', { data: obj });
     }

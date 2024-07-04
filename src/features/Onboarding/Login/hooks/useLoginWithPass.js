@@ -3,6 +3,7 @@ import { useContext, useState } from 'react';
 import mainApi from '../../../../utils/MainApi';
 import { writeData } from '../../../../utils/utils';
 import { AppContext } from '../../../../config/AppContext';
+import Toast from 'react-native-toast-message';
 
 const useLoginWithPass = () => {
   const navigation = useNavigation();
@@ -66,19 +67,51 @@ const useLoginWithPass = () => {
           else {
             if (res?.errors?.mobile) {
               alert(res?.errors?.mobile);
+              Toast.show({
+                type: 'error',
+                text1: res?.errors?.mobile,
+                visibilityTime: 4000,
+                position: 'top', // 'top' or 'bottom'
+                topOffset: 30,
+                // text2: 'This is some something 👋'
+              });
             }
             else if (res?.errors?.password) {
-              alert(res?.errors?.password)
+              // alert(res?.errors?.password)
+              Toast.show({
+                type: 'error',
+                text1: res?.errors?.password,
+                visibilityTime: 4000,
+                position: 'top', // 'top' or 'bottom'
+                topOffset: 30,
+                // text2: 'This is some something 👋'
+              });
             }
             else {
-              alert("Something went wrong")
+              // alert("Something went wrong");
+              Toast.show({
+                type: 'error',
+                text1: "Something went wrong",
+                visibilityTime: 4000,
+                position: 'top', // 'top' or 'bottom'
+                topOffset: 30,
+                // text2: 'This is some something 👋'
+              });
             }
             setIsLoading(false);
           }
         })
         .catch((err) => {
           console.log(err, "<--err")
-          alert(err?.errors);
+          // alert(err?.errors);
+          Toast.show({
+            type: 'error',
+            text1: err?.errors,
+            visibilityTime: 4000,
+            position: 'top', // 'top' or 'bottom'
+            topOffset: 30,
+            // text2: 'This is some something 👋'
+          });
           setIsLoading(false);
         })
     }

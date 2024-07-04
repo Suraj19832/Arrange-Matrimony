@@ -3,12 +3,13 @@ import { AppContext } from '../../../config/AppContext';
 import mainApi from '../../../utils/MainApi';
 import { Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
+import Toast from 'react-native-toast-message';
 
 const useContactForm = () => {
   const { userData } = useContext(AppContext);
   const navigation = useNavigation();
   console.log(userData, "<====");
-  const [mobileNumber, setMobileNumber] = useState(userData?.mobile);
+  const [mobileNumber, setMobileNumber] = useState(userData?.mobile_no);
   const [name, setName] = useState(`${userData?.first_name} ${userData?.middle_name} ${userData?.last_name}`);
   const [email, setEmail] = useState(userData?.email);
   const [message, setMessage] = useState('');
@@ -19,6 +20,8 @@ const useContactForm = () => {
     messageError: '',
     mobileNumber: '',
   });
+  const [isLoading, setIsLoading] = useState(false);
+
 
   const handleName = e => {
     setName(e);
@@ -41,6 +44,7 @@ const useContactForm = () => {
     setErrorMessages({ messageError: '' });
   };
   const handleSubmit = () => {
+    setIsLoading(true);
     if (handleValidation()) {
       mainApi.contactUs({
         message: message,
@@ -50,12 +54,22 @@ const useContactForm = () => {
       })
         .then((res) => {
           if (res?.status) {
-            alert("Submitted successfully");
+            // alert("Submitted successfully");
+            Toast.show({
+              type: 'success',
+              text1: "Submitted successfully",
+              visibilityTime: 4000,
+              position: 'top', // 'top' or 'bottom'
+              topOffset: 30,
+              // text2: 'This is some something 👋'
+            });
+            setIsLoading(false);
             navigation.navigate("BottomNavigation")
           }
         })
         .catch((err) => {
           console.log(err);
+          setIsLoading(false);
         })
       console.log('submit',
         {
@@ -73,24 +87,31 @@ const useContactForm = () => {
     switch (true) {
       case name === '' && mobileNumber === '' && email === '' && message === '':
         setErrorMessage('This field is required.');
+        setIsLoading(false);
         return false;
       case name === '':
         setErrorMessages({ nameError: 'Name is required.' });
+        setIsLoading(false);
         return false;
       case mobileNumber === '':
         setErrorMessages({ mobileNumber: 'Mobile number is required.' });
+        setIsLoading(false);
         return false;
       case !/^[6-9]\d{9}$/.test(mobileNumber):
         setErrorMessages({ mobileNumber: 'Invalid mobile number.' });
+        setIsLoading(false);
         return false;
       case email === '':
         setErrorMessages({ emailError: 'Email is required.' });
+        setIsLoading(false);
         return false;
       case ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email):
         setErrorMessages({ emailError: 'Invalid email.' });
+        setIsLoading(false);
         return false;
       case message === '':
         setErrorMessages({ messageError: 'Message is required.' });
+        setIsLoading(false);
         return false;
       default:
         return true;
@@ -108,6 +129,7 @@ const useContactForm = () => {
     handleName,
     handleSubmit,
     errorMessage,
+    isLoading,
     errorMessages,
   };
 };

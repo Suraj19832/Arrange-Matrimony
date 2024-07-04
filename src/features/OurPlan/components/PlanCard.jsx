@@ -131,9 +131,10 @@ export const PlanCard = ({ data }) => {
 
 const styles = StyleSheet.create({
   container: {
-    width: '86%',
+    width: '95%',
     alignSelf: 'center',
     marginVertical: 10,
+    marginHorizontal:5
   },
   innerContainer: {
     // alignItems: 'center',

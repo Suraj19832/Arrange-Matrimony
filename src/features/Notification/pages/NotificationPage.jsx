@@ -9,6 +9,7 @@ import mainApi from '../../../utils/MainApi';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import { Loader } from '../../../components/Loader/Loader';
 import { useNavigation } from '@react-navigation/native';
+import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 
 
 export const NotificationPage = ({ }) => {
@@ -50,6 +51,7 @@ export const NotificationPage = ({ }) => {
     })
       .then((result) => {
         if (result.status) {
+          setTotalCount(result?.data?.total_count)
           setNotifications((prevNotifications) => {
             const newNotifications = { ...prevNotifications };
 
@@ -137,12 +139,16 @@ export const NotificationPage = ({ }) => {
       {loading == true ? (
         <Loader />
       ) : (
-        <FlatList
-          data={["1"]}
-          keyExtractor={(item, index) => item.type === 'header' ? `header-${index}` : item.id ? item?.id?.toString() : index?.toString()}
-          renderItem={({ item }) => (
-            <View>
-              {/* <FlatList
+        <>
+          {totalCount == 0 ? (
+            <NoDataFound message={"No Notification Found"} />
+          ) : (
+            <FlatList
+              data={["1"]}
+              keyExtractor={(item, index) => item.type === 'header' ? `header-${index}` : item.id ? item?.id?.toString() : index?.toString()}
+              renderItem={({ item }) => (
+                <View>
+                  {/* <FlatList
                 data={notifications}
                 keyExtractor={(item, index) => item?.id?.toString()}
                 renderItem={({ item }) =>
@@ -167,28 +173,30 @@ export const NotificationPage = ({ }) => {
                 ListFooterComponent={renderLoadMoreButton}
               /> */}
 
-              <SectionList
-                sections={sections}
-                keyExtractor={(item) => item.id}
-                renderItem={({ item }) => (
-                  <NotificationCard data={item} />
-                )}
-                renderSectionHeader={({ section: { title } }) => (
-                  <View>
-                    <Text style={{
-                      fontWeight: 'bold',
-                      color: color.textBlackColor,
-                      paddingHorizontal: 20,
-                      paddingVertical: 5,
-                      fontSize: 18
-                    }}>{title}</Text>
-                  </View>
-                )}
-                ListFooterComponent={renderLoadMoreButton}
-              />
-            </View>
+                  <SectionList
+                    sections={sections}
+                    keyExtractor={(item) => item.id}
+                    renderItem={({ item }) => (
+                      <NotificationCard data={item} />
+                    )}
+                    renderSectionHeader={({ section: { title } }) => (
+                      <View>
+                        <Text style={{
+                          fontWeight: 'bold',
+                          color: color.textBlackColor,
+                          paddingHorizontal: 20,
+                          paddingVertical: 5,
+                          fontSize: 18
+                        }}>{title}</Text>
+                      </View>
+                    )}
+                    ListFooterComponent={renderLoadMoreButton}
+                  />
+                </View>
+              )}
+            />
           )}
-        />
+        </>
       )}
     </ImageBackground>
   );

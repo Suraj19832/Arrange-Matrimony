@@ -6,6 +6,7 @@ import {
 } from 'react-native-confirmation-code-field';
 import auth from "@react-native-firebase/auth";
 import mainApi from '../../../../utils/MainApi';
+import Toast from 'react-native-toast-message';
 
 
 const useLoginWithOtp = () => {
@@ -67,7 +68,15 @@ const useLoginWithOtp = () => {
               });
           }
           else {
-            alert(res?.errors?.mobile);
+            // alert(res?.errors?.mobile);
+            Toast.show({
+              type: 'error',
+              text1: res?.errors?.mobile,
+              visibilityTime: 4000,
+              position: 'top', // 'top' or 'bottom'
+              topOffset: 30,
+              // text2: 'This is some something 👋'
+            });
           }
         })
         .catch((err) => {

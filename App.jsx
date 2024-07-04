@@ -16,6 +16,7 @@ import { NavigationContainer } from '@react-navigation/native';
 import { StackNavigation } from './src/navigation/StackNavigation';
 import { readData } from './src/utils/utils';
 import { AppContextProvider } from './src/config/AppContext';
+import Toast from 'react-native-toast-message';
 
 function App() {
   const [isAppReady, setIsAppReady] = useState(false);
@@ -45,6 +46,7 @@ function App() {
         <AppContextProvider loggedIn={login}>
           <NavigationContainer>
             <StackNavigation />
+            <Toast />
           </NavigationContainer>
         </AppContextProvider>
       </WithSplashScreen>
