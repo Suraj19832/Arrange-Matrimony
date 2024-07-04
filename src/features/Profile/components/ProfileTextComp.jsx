@@ -17,14 +17,16 @@ export const ProfileTextComponent = ({ data }) => {
             fontWeight={500}
             size={14}
             style={{ color: color.textColorSecondary }}>
-           Paid 4532 /-
+            Paid {data?.amount} /-
           </RNText>
-          <MaterialCommunityIcons
-            name="check-decagram"
-            size={20}
-            color={color.green}
-            style={{ paddingLeft: 10 }}
-          />
+          {data?.amount > 0 && (
+            <MaterialCommunityIcons
+              name="check-decagram"
+              size={20}
+              color={color.green}
+              style={{ paddingLeft: 10 }}
+            />
+          )}
         </View>
       </View>
       <View style={styles.container}>
@@ -42,7 +44,7 @@ export const ProfileTextComponent = ({ data }) => {
       </View>
       <View style={styles.container}>
         <RNText fontWeight={500} size={14}>
-          Gurdian Name
+        Guardian Name
         </RNText>
         <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
           <RNText
