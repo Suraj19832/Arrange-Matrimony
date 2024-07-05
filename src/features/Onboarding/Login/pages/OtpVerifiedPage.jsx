@@ -4,7 +4,7 @@ import { color, fontFamilyAbel } from '../../../../theme';
 import { RNButton, RNText } from '../../../../components';
 import { useNavigation } from '@react-navigation/native';
 import { AppContext } from '../../../../config/AppContext';
-
+import URL from "../../../../assets/images/confirm.png";
 export const OtpVerifiedPage = () => {
   const navigation = useNavigation();
   const { setIsLoggedIn } = useContext(AppContext);
@@ -14,15 +14,16 @@ export const OtpVerifiedPage = () => {
 
       <Image
         style={{
-          width: Dimensions.get("window").width * 1,
-          height: Dimensions.get("window").height * 0.3,
-          // marginVertical: 50
+          width: Dimensions.get("window").width * 0.8,
+          height: Dimensions.get("window").height * 0.5,
+          objectFit:"contain"
         }}
-        source={{
-            uri: "https://i.pinimg.com/originals/5f/24/26/5f242686e1b2ca9677023947ce4edd2a.gif"
-        }}
+        // source={{
+        //     uri: "https://i.pinimg.com/originals/5f/24/26/5f242686e1b2ca9677023947ce4edd2a.gif"
+        // }}
+        source={URL}
         // source={
-        //   require("../../assets/gift.gif")
+        //   require()
         // }
       />
       <RNText
