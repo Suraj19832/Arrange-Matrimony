@@ -4,13 +4,14 @@ import mainApi from '../../../utils/MainApi';
 import { Alert } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import Toast from 'react-native-toast-message';
+import { FirstLetterUppercase } from '../../../utils/utils';
 
 const useContactForm = () => {
   const { userData } = useContext(AppContext);
   const navigation = useNavigation();
   console.log(userData, "<====");
   const [mobileNumber, setMobileNumber] = useState(userData?.mobile_no);
-  const [name, setName] = useState(`${userData?.first_name} ${userData?.middle_name} ${userData?.last_name}`);
+  const [name, setName] = useState(`${FirstLetterUppercase(userData?.first_name)} ${FirstLetterUppercase(userData?.middle_name)} ${FirstLetterUppercase(userData?.last_name)}`);
   const [email, setEmail] = useState(userData?.email);
   const [message, setMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');

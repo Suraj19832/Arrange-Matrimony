@@ -3,6 +3,7 @@ import React from 'react';
 import { RNText } from '../../../components';
 import { color } from '../../../theme';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
+import { FirstLetterUppercase } from '../../../utils/utils';
 export const ProfileTextComponent = ({ data }) => {
   return (
     <View style={{
@@ -40,7 +41,7 @@ export const ProfileTextComponent = ({ data }) => {
             fontWeight={500}
             size={14}
             style={{ color: color.textColorSecondary, textAlign: "right" }}>
-            {data?.first_name} {data?.middle_name} {data?.last_name}
+            {FirstLetterUppercase(data?.first_name)} {FirstLetterUppercase(data?.middle_name)} {FirstLetterUppercase(data?.last_name)}
           </RNText>
         </View>
       </View>
