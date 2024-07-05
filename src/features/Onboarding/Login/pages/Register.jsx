@@ -71,7 +71,7 @@ export const Register = () => {
             <View style={{}}>
               <RNInput
                 label="First Name"
-                placeholder="First Name"
+                // placeholder="First Name"
                 value={firstName}
                 onChangeText={handleFirstName}
                 containerStyle={{ paddingHorizontal: 14 }}
@@ -79,7 +79,7 @@ export const Register = () => {
               />
               <RNInput
                 label="Last Name"
-                placeholder="Last Name"
+                // placeholder="Last Name"
                 value={lastName}
                 onChangeText={handleLastName}
                 containerStyle={{ paddingHorizontal: 14 }}
@@ -87,7 +87,7 @@ export const Register = () => {
               />
               <RNInput
                 label="Mobile"
-                placeholder="Mobile"
+                // placeholder="Mobile"
                 value={mobile}
                 onChangeText={handleMobileNumber}
                 containerStyle={{ paddingHorizontal: 14 }}
@@ -95,7 +95,7 @@ export const Register = () => {
               />
               <RNInput
                 label="Email"
-                placeholder="Email"
+                // placeholder="Email"
                 value={email}
                 onChangeText={handleEmail}
                 containerStyle={{ paddingHorizontal: 14 }}
@@ -103,7 +103,7 @@ export const Register = () => {
               />
               <RNInput
                 label="Password"
-                placeholder="Password"
+                // placeholder="Password"
                 value={password}
                 onChangeText={handlePassword}
                 secureTextEntry={isShowPassword}

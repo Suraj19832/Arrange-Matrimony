@@ -6,9 +6,11 @@ import { Header, RNText } from '../../../components';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import mainApi from '../../../utils/MainApi';
 import { Loader } from '../../../components/Loader/Loader';
+import { useNavigation } from '@react-navigation/native';
 
 
 export const LatestStoriesPage = () => {
+  const navigation = useNavigation();
   const [latestStories, setLatestStories] = useState([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [batchCount, setBatchCount] = useState(null);
@@ -74,7 +76,7 @@ export const LatestStoriesPage = () => {
               } else {
                 const updatedData = [...prevStories, ...res?.data?.item];
                 setTotalDataPrensent(updatedData.length);
-                console.log(updatedData.length,"updatedData.length");
+                console.log(updatedData.length, "updatedData.length");
                 return updatedData;
               }
             });
@@ -90,27 +92,33 @@ export const LatestStoriesPage = () => {
   }
 
 
+  const handlePressed = () => {
+    navigation.navigate("DrawerNavigation")
+  }
+
 
   return (
     <View style={styles.container}>
-      <Header />
+      <Header
+        onPress={handlePressed}
+      />
       {loading == true ? (
         <Loader />
       ) : (
-      <FlatList
-        data={latestStories}
-        keyExtractor={item => item}
-        contentContainerStyle={{ paddingBottom: 100 }}
-        showsVerticalScrollIndicator
-        stickyHeaderIndices={[0]}
-        ListHeaderComponent={
-          <StoryHeaderText title1="Latest" title2="Stories" />
-        }
-        renderItem={({ item, index }) => (
-          <LatestStoriesCard index={index} data={item} />
-        )}
-        ListFooterComponent={renderLoadMoreButton}
-      />
+        <FlatList
+          data={latestStories}
+          keyExtractor={item => item}
+          contentContainerStyle={{ paddingBottom: 100 }}
+          showsVerticalScrollIndicator
+          stickyHeaderIndices={[0]}
+          ListHeaderComponent={
+            <StoryHeaderText title1="Latest" title2="Stories" />
+          }
+          renderItem={({ item, index }) => (
+            <LatestStoriesCard index={index} data={item} />
+          )}
+          ListFooterComponent={renderLoadMoreButton}
+        />
       )}
     </View>
   );

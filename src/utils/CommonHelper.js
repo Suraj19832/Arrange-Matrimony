@@ -185,6 +185,25 @@ export async function sendAuthPostFormData(url, obj) {
     });
 
     let data = await response.json();
+    if (!response.ok) {
+        throw new ValidationError(data.message, data.errors);
+    }
+    return data;
+}
+
+export async function AuthPostFormData(url, obj) {
+    console.log(url, obj);
+    const token = await readData("token");
+    let response = await fetch(url, {
+        method: "POST",
+        cache: "no-cache",
+        body: obj,
+        headers: {
+            Authorization: `Bearer ${token}`,
+        },
+    });
+
+    let data = await response.json();
 
     if (!response.ok) {
         throw new ValidationError(data.message, data.errors);

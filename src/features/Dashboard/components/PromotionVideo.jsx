@@ -17,7 +17,7 @@ export const PromotionVideo = ({ data }) => {
 
   useEffect(() => {
     if (playerRef.current) {
-      playerRef.current.play();
+      playerRef.current.pause();
     }
   }, []);
 
@@ -74,7 +74,7 @@ export const PromotionVideo = ({ data }) => {
                   }}
                   streamUrl={item?.video_url}
                   ref={playerRef}
-                  autoPlay={true}
+                  autoPlay={false}
                 />
                 <TouchableOpacity style={styles.button} onPress={togglePlayPause}>
                   <Text style={styles.buttonText}>{isPlaying ? <AntDesign size={40} name="pausecircleo" /> : <AntDesign size={40} name="playcircleo" />}</Text>

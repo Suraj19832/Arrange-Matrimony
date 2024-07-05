@@ -81,7 +81,7 @@ export const ProfileCard = ({ data, onToggleLike, ShowDetails }) => {
             backgroundColor: color.bgColor,
             flex: 1,
           }}>
-          {data?.age} Years,{data?.city_name},{data?.state_name}
+          {data?.age ? `${data?.age} Years,` : ""} {data?.city_name ? `${data?.city_name},` : ""}{data?.state_name ? `${data?.state_name}`: ""}
         </RNText>
         <RNText
           size={10}
@@ -92,7 +92,7 @@ export const ProfileCard = ({ data, onToggleLike, ShowDetails }) => {
             borderBottomRightRadius: 10,
             borderBottomLeftRadius: 10,
           }}>
-          {data?.religion_name},{data?.mother_tongue}
+          {data?.religion_name ? `${data?.religion_name},` : ""}{data?.mother_tongue}
         </RNText>
       </LinearGradient>
     </TouchableOpacity>

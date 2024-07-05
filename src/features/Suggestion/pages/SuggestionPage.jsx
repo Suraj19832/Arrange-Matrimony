@@ -68,6 +68,7 @@ export const SuggestionPage = ({ route }) => {
     })
       .then((res) => {
         if (res?.status) {
+          console.log(res?.data?.item[0],"<=====suggestion");
           setTotalCount(res?.data?.total_count);
           setBatchCount(res?.data?.batch_count);
           if (page == 1) {

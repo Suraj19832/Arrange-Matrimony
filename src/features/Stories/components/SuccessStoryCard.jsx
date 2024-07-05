@@ -8,7 +8,7 @@ import { IMAGE_URL } from '../../../utils/urls';
 import HeartIcon from '../../../assets/images/red_heart.png';
 import { FirstLetterUppercase } from '../../../utils/utils';
 export const SuccessStoryCard = ({ index, dataLength, data }) => {
-  
+
   return (
     <View
       style={{
@@ -73,7 +73,7 @@ export const SuccessStoryCard = ({ index, dataLength, data }) => {
           </View>
           <View style={{ justifyContent: 'center', alignItems: 'center' }}>
             <RNText fontWeight={600} size={12} style={styles.textStyle}>
-              {FirstLetterUppercase(data?.bride_first_name)} {FirstLetterUppercase(data?.bride_middle_name)} {FirstLetterUppercase(data?.bride_first_name)}
+              {FirstLetterUppercase(data?.bride_first_name)} {FirstLetterUppercase(data?.bride_middle_name)} {FirstLetterUppercase(data?.bride_last_name)}
             </RNText>
             <RNText fontWeight={400} size={12} style={styles.textStyle}>
               weds
@@ -100,7 +100,8 @@ const styles = StyleSheet.create({
   innerContainer: {
     backgroundColor: color.bgColor,
     padding: 5,
-    borderRadius: 10
+    borderRadius: 10,
+    minHeight: 190
   },
   textStyle: {
     color: color.textColorStory,

@@ -52,7 +52,7 @@ export const LatestStoriesCard = ({ index, data }) => {
           colors={['#D3215B', '#F25888']}>
           <View>
             <RNText size={18} style={styles.textStyle}>
-              {FirstLetterUppercase(data?.bride_first_name)} {FirstLetterUppercase(data?.bride_middle_name)} {FirstLetterUppercase(data?.bride_first_name)}
+              {FirstLetterUppercase(data?.bride_first_name)} {FirstLetterUppercase(data?.bride_middle_name)} {FirstLetterUppercase(data?.bride_last_name)}
             </RNText>
             <RNText style={[styles.textStyle, { color: color.yellow }]}>
               Weds

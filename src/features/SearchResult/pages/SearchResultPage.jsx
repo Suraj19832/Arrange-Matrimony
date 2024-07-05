@@ -9,6 +9,8 @@ import mainApi from '../../../utils/MainApi';
 import { ProfileCard } from '../../../components/ProfileCard/ProfileCard';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import { Loader } from '../../../components/Loader/Loader';
+import { readData } from '../../../utils/utils';
+import { appConfig } from '../../../config/Config';
 
 export const SearchResultPage = ({ route }) => {
   let searchResult = route?.params
@@ -32,23 +34,77 @@ export const SearchResultPage = ({ route }) => {
     SearchResultsListing(1);
   }, [])
 
-  const SearchResultsListing = (page) => {
+
+
+
+  async function SearchResultsListing(page) {
+    const token = await readData("token");
+    const myHeaders = new Headers();
+    myHeaders.append("Authorization", `Bearer ${token}`);
+    const formdata = new FormData();
+    formdata.append("page", page);
+    formdata.append("religion_id", searchResult?.data?.religion_id);
+    formdata.append("caste_id", searchResult?.data?.caste_id);
+    formdata.append("min_age", searchResult?.data?.min_age);
+    formdata.append("max_age", searchResult?.data?.max_age);
+    formdata.append("profession", searchResult?.data?.profession.length > 0 ? JSON.stringify(searchResult?.data?.profession) : "");
+    console.log(formdata, "<=======FORMDATA");
+    console.log(`${appConfig.BASE_URL}user/search`, "<=======FORMDATA");
+    const requestOptions = {
+      method: "POST",
+      headers: myHeaders,
+      body: formdata,
+      redirect: "follow"
+    };
+
+    fetch(`${appConfig.BASE_URL}user/search`, requestOptions)
+      .then((response) => response.text())
+      .then((res) => {
+        if (res?.status) {
+          setTotalCount(res?.data?.total_count)
+          setBatchCount(res?.data?.batch_count)
+          if (page === 1) {
+            setSearchResults(res?.data?.items);
+            setTotalDataPrensent(res?.data?.items?.length)
+          } else {
+            setSearchResults(prevStories => {
+              if (page === 1) {
+                return res?.data?.items;
+              } else {
+                const updatedData = [...prevStories, ...res?.data?.items];
+                setTotalDataPrensent(updatedData?.length);
+                console.log(updatedData?.length, "updatedData.length");
+                return updatedData;
+              }
+            });
+            // setSomeoneLikeYou((prevStories) => [...prevStories, ...res?.data?.item]);
+          }
+        }
+        setLoading(false);
+      })
+      .catch((err) => {
+        console.log(err, "<--err");
+        setLoading(false);
+      });
+  }
+
+  const SearchResultsListing1 = (page) => {
     console.log({
       page: 1,
-      caste_id: searchResult?.data?.caste_id,
-      max_age: searchResult?.data?.max_age,
-      min_age: searchResult?.data?.min_age,
-      profession: searchResult?.data?.profession,
-      religion_id: searchResult?.data?.religion_id
+      caste_id: String(searchResult?.data?.caste_id),
+      max_age: String(searchResult?.data?.max_age),
+      min_age: String(searchResult?.data?.min_age),
+      profession: JSON.stringify(searchResult?.data?.profession),
+      religion_id: String(searchResult?.data?.religion_id)
     })
     setLoading(true);
     mainApi.searchProfileList({
-      page: page,
-      caste_id: searchResult?.data?.caste_id,
-      max_age: searchResult?.data?.max_age,
-      min_age: searchResult?.data?.min_age,
-      profession: JSON.stringify(searchResult?.data?.profession),
-      religion_id: searchResult?.data?.religion_id
+      page: "1",
+      caste_id: "1",
+      max_age: "22",
+      min_age: "30",
+      profession: JSON.stringify(["Government", "Private"]),
+      religion_id: "1"
     })
       .then((res) => {
         console.log(res?.data?.items, "<==========RES");

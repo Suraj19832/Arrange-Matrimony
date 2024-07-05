@@ -18,7 +18,7 @@ export const StatementCard = ({ data }) => {
           style={{ aspectRatio: 1 / 1, borderRadius: 20, marginRight: 16 }}
         />
         <View>
-          <RNText fontWeight={600} size={21} style={{ paddingBottom: 4 }}>
+          <RNText fontWeight={600} size={21} style={{ paddingBottom: 4,width:"80%" }}>
             {FirstLetterUppercase(data?.first_name)} {FirstLetterUppercase(data?.middle_name)} {FirstLetterUppercase(data?.last_name)}
           </RNText>
           <RNText size={12} fontWeight={600} style={{ paddingBottom: 4 }}>

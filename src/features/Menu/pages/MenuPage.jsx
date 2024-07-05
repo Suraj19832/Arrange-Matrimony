@@ -1,8 +1,8 @@
-import {ScrollView, StyleSheet, Text, View} from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import React from 'react';
-import {MenuComponent} from '../components';
-import {color} from '../../../theme';
-import {Header} from '../../../components';
+import { MenuComponent } from '../components';
+import { color } from '../../../theme';
+import { Header } from '../../../components';
 import AboutUs from '../../../assets/icons/about_icon.png';
 import StoryIcon from '../../../assets/icons/story_icon.png';
 import FreeRegistrationIcon from '../../../assets/icons/registration_icon.png';
@@ -10,16 +10,26 @@ import TnCIcon from '../../../assets/icons/t&c_icon.png';
 import PPIcon from '../../../assets/icons/policy_icon.png';
 import ShippingPolicyIcon from '../../../assets/icons/ship_policy_icon.png';
 import RefundIcon from '../../../assets/icons/dollar_icon.png';
-import {useNavigation} from '@react-navigation/native';
+import { useNavigation } from '@react-navigation/native';
 export const MenuPage = () => {
   const navigation = useNavigation();
+
+  const HandleBack = () => {
+    navigation.navigate('DrawerNavigation');
+  }
+
   return (
     <View style={styles.container}>
-      <Header title={'Menu'} isBorderLine />
+      <Header title={'Menu'}
+        isBorderLine
+        onPress={HandleBack}
+      />
       <ScrollView
         showsVerticalScrollIndicator
-        contentContainerStyle={{paddingBottom: 100, marginTop: 10}}>
-        <MenuComponent title="Home" />
+        contentContainerStyle={{ paddingBottom: 100, marginTop: 10 }}>
+        <MenuComponent title="Home"
+          onPress={() => navigation.navigate('DrawerNavigation')}
+        />
         <MenuComponent title="About Us" iconUri={AboutUs} />
         <MenuComponent
           title="Success Stories"
@@ -40,5 +50,5 @@ export const MenuPage = () => {
 };
 
 const styles = StyleSheet.create({
-  container: {flex: 1, backgroundColor: color.bgColor},
+  container: { flex: 1, backgroundColor: color.bgColor },
 });

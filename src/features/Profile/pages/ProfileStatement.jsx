@@ -6,6 +6,8 @@ import { StatementCard } from '../components';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import { useNavigation } from '@react-navigation/native';
 import mainApi from '../../../utils/MainApi';
+import { Loader } from '../../../components/Loader/Loader';
+import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 
 
 export const ProfileStatement = () => {
@@ -91,14 +93,24 @@ export const ProfileStatement = () => {
   return (
     <View style={styles.container}>
       <Header title={'Profile Statement'} isBorderLine />
-      <FlatList
-        data={statement}
-        keyExtractor={item => item}
-        renderItem={({ item, index }) => <StatementCard data={item} />}
-        ListFooterComponent={
-          renderLoadMoreButton
-        }
-      />
+      {loading == true ? (
+        <Loader />
+      ) : (
+        <>
+          {totalCount == 0 ? (
+            <NoDataFound message={"No Data Found"} />
+          ) : (
+            <FlatList
+              data={statement}
+              keyExtractor={item => item}
+              renderItem={({ item, index }) => <StatementCard data={item} />}
+              ListFooterComponent={
+                renderLoadMoreButton
+              }
+            />
+          )}
+        </>
+      )}
     </View>
   );
 };

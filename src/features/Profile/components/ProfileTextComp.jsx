@@ -12,22 +12,24 @@ export const ProfileTextComponent = ({ data }) => {
         <RNText fontWeight={500} size={14}>
           Profile Status
         </RNText>
-        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
-          <RNText
-            fontWeight={500}
-            size={14}
-            style={{ color: color.textColorSecondary }}>
-            Paid {data?.amount} /-
-          </RNText>
-          {data?.amount > 0 && (
-            <MaterialCommunityIcons
-              name="check-decagram"
-              size={20}
-              color={color.green}
-              style={{ paddingLeft: 10 }}
-            />
-          )}
-        </View>
+        {data?.amount > 0 ? (
+          <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+            <RNText
+              fontWeight={500}
+              size={14}
+              style={{ color: color.textColorSecondary, textAlign: "right" }}>
+              Paid {data?.amount} /-
+            </RNText>
+            {data?.amount > 0 && (
+              <MaterialCommunityIcons
+                name="check-decagram"
+                size={20}
+                color={color.green}
+                style={{ paddingLeft: 10 }}
+              />
+            )}
+          </View>
+        ) : null}
       </View>
       <View style={styles.container}>
         <RNText fontWeight={500} size={14}>
@@ -37,20 +39,20 @@ export const ProfileTextComponent = ({ data }) => {
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
+            style={{ color: color.textColorSecondary, textAlign: "right" }}>
             {data?.first_name} {data?.middle_name} {data?.last_name}
           </RNText>
         </View>
       </View>
       <View style={styles.container}>
         <RNText fontWeight={500} size={14}>
-        Guardian Name
+          Guardian Name
         </RNText>
         <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
+            style={{ color: color.textColorSecondary, textAlign: "right" }}>
             {data?.guardian_full_name}
           </RNText>
         </View>
@@ -63,8 +65,8 @@ export const ProfileTextComponent = ({ data }) => {
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
-            {data?.dob_day} {data?.dob_month} {data?.dob_year}
+            style={{ color: color.textColorSecondary, textAlign: "right" }}>
+            {data?.dob_day ? `${data?.dob_day}.` : ""}{data?.dob_month ? `${data?.dob_month}.` : ""}{data?.dob_year}
           </RNText>
         </View>
       </View>
@@ -76,7 +78,7 @@ export const ProfileTextComponent = ({ data }) => {
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
+            style={{ color: color.textColorSecondary, textAlign: "right" }}>
             {data?.maritial_status}
           </RNText>
         </View>
@@ -89,7 +91,7 @@ export const ProfileTextComponent = ({ data }) => {
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
+            style={{ color: color.textColorSecondary, textAlign: "right" }}>
             {data?.mother_tongue}
           </RNText>
         </View>
@@ -102,7 +104,7 @@ export const ProfileTextComponent = ({ data }) => {
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
+            style={{ color: color.textColorSecondary, textAlign: "right" }}>
             {data?.education}
           </RNText>
         </View>
@@ -115,7 +117,7 @@ export const ProfileTextComponent = ({ data }) => {
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
+            style={{ color: color.textColorSecondary, textAlign: "right" }}>
             {data?.servicetype}
           </RNText>
         </View>
@@ -128,8 +130,8 @@ export const ProfileTextComponent = ({ data }) => {
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
-            {data?.city_name} {data?.state_name}
+            style={{ color: color.textColorSecondary, textAlign: "right" }}>
+            {data?.city_name ? `${data?.city_name},` : ''}{data?.state_name}
           </RNText>
         </View>
       </View>
@@ -141,7 +143,7 @@ export const ProfileTextComponent = ({ data }) => {
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
+            style={{ color: color.textColorSecondary, textAlign: "right" }}>
             {data?.religion_name}
           </RNText>
         </View>
@@ -154,20 +156,25 @@ export const ProfileTextComponent = ({ data }) => {
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
+            style={{ color: color.textColorSecondary, textAlign: "right" }}>
             {data?.email}
           </RNText>
         </View>
       </View>
-      <View style={styles.container}>
+      <View style={[styles.container, {
+        alignItems: "flex-start"
+      }]}>
         <RNText fontWeight={500} size={14}>
           About Me
         </RNText>
-        <View style={{ flexDirection: 'row', paddingHorizontal: 12 }}>
+        <View style={{ flexDirection: 'row', paddingHorizontal: 12, width: "80%" }}>
           <RNText
             fontWeight={500}
             size={14}
-            style={{ color: color.textColorSecondary }}>
+            style={{
+              color: color.textColorSecondary, textAlign: "right",
+              textAlign: "right"
+            }}>
             {data?.about_me}
           </RNText>
         </View>

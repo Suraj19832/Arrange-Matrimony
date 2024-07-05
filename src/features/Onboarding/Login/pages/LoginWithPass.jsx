@@ -56,7 +56,7 @@ export const LoginWithPass = () => {
             <View style={{}}>
               <RNInput
                 label="Mobile"
-                placeholder="Mobile"
+                // placeholder="Mobile"
                 value={mobileNumber}
                 onChangeText={handleMobileInput}
                 keyboardType="phone-pad"
@@ -65,7 +65,7 @@ export const LoginWithPass = () => {
               />
               <RNInput
                 label="Password"
-                placeholder="Password"
+                // placeholder="Password"
                 value={password}
                 onChangeText={handlePasswordInput}
                 errorMessage={validationError?.password}

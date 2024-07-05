@@ -28,7 +28,7 @@ export const SearchPage = () => {
   const [selectedCasteId, setSelectedCasteId] = useState("");
   const [selectedReligion, setSelectedReligion] = useState("");
   const [selectedReligionId, setSelectedReligionId] = useState("");
-  const [casteList, setCasteList] = useState();
+  const [casteList, setCasteList] = useState([]);
   const [religionList, setReligionList] = useState([]);
   const [selectedItems, setSelectedItems] = useState([]);
 
@@ -50,7 +50,7 @@ export const SearchPage = () => {
     { id: '3', label: 'Government' },
   ];
 
-  
+
   const handleSearch = () => {
 
     navigation.navigate('SearchResultPage', {
@@ -70,15 +70,6 @@ export const SearchPage = () => {
     religionListing();
   }, [])
 
-  // const gotramListing = () => {
-  //   mainApi.gothramListing()
-  //     .then((res) => {
-  //       setCasteList(res?.data)
-  //     })
-  //     .catch((err) => {
-  //       console.log(err);
-  //     })
-  // }
 
   const casteListing = () => {
     mainApi.casteListing()
@@ -100,20 +91,21 @@ export const SearchPage = () => {
       })
   }
 
-  const HandleDashboard = () => {
-    navigation.navigate('Dashboard')
+  const handlePressed = () => {
+    navigation.navigate("DrawerNavigation")
   }
+
+
 
   return (
     <View style={styles.container}>
       <Header
         title={'Search'}
         isBorderLine
-        onPress={HandleDashboard}
+        onPress={handlePressed}
       />
-      {/* <Search /> */}
-      <ScrollView>
-        <View style={styles?.mainSecondDiv}>
+      <ScrollView contentContainerStyle={styles.scrollViewContent}>
+        <View style={styles.mainSecondDiv}>
           <View style={styles.cardMainDiv}>
             <Text style={styles.textLabel}>Age</Text>
             <View style={styles.minMaxAge}>
@@ -168,14 +160,7 @@ export const SearchPage = () => {
             </TouchableOpacity>
           </View>
           {showCastDropdown ? (
-            <View style={{
-              backgroundColor: color.bgColor,
-              shadowColor: color.grey,
-              elevation: 4,
-              borderRadius: 10,
-              padding: 10,
-              height: 200
-            }}>
+            <View style={styles.dropdown}>
               <FlatList
                 data={casteList}
                 renderItem={({ item }) => {
@@ -186,12 +171,11 @@ export const SearchPage = () => {
                         setSelectedCasteId(item?.caste_id)
                         setShowCastDropdown(false)
                       }}
-                      style={{
-                        color: color.textBlackColor,
-                        padding: 10
-                      }}>{item?.caste_name}</Text>
+                      style={styles.dropdownItem}>{item?.caste_name}</Text>
                   )
                 }}
+                keyExtractor={item => item?.caste_id.toString()}
+                nestedScrollEnabled
               />
             </View>
           ) : null}
@@ -226,17 +210,8 @@ export const SearchPage = () => {
           </View>
 
           {showReligionDropdown ? (
-            <View style={{
-              backgroundColor: color.bgColor,
-              shadowColor: color.grey,
-              elevation: 4,
-              borderRadius: 10,
-              padding: 10,
-            }}>
+            <View style={styles.dropdown}>
               <FlatList
-                style={{
-                  height: 200
-                }}
                 data={religionList}
                 renderItem={({ item }) => {
                   return (
@@ -246,29 +221,20 @@ export const SearchPage = () => {
                         setSelectedReligionId(item?.religion_id);
                         setShowReligionDropdown(false)
                       }}
-                      style={{
-                        color: color.textBlackColor,
-                        padding: 10
-                      }}>{item?.religion_name}</Text>
+                      style={styles.dropdownItem}>{item?.religion_name}</Text>
                   )
                 }}
+                keyExtractor={item => item?.religion_id.toString()}
+                nestedScrollEnabled
               />
             </View>
           ) : null}
-
-
-
-
 
           <View style={[styles.cardMainDiv, { marginTop: 20 }]}>
             <Text style={styles.textLabel}>Profession</Text>
 
             <FlatList
-            style={{
-              backgroundColor:color.greyTertiary,
-              padding:10,
-              borderRadius:5
-            }}
+              style={styles.professionList}
               data={professions}
               horizontal
               renderItem={({ item }) => {
@@ -281,19 +247,12 @@ export const SearchPage = () => {
                   </TouchableOpacity>
                 )
               }}
-              // keyExtractor={(item) => item.id}
-              contentContainerStyle={{
-                flexDirection: "row",
-                justifyContent: "space-between"
-              }}
+              keyExtractor={(item) => item.id}
+              contentContainerStyle={styles.professionListContainer}
             />
           </View>
 
-          <View style={{
-            width: "40%",
-            marginLeft: "30%",
-            marginBottom: "20%"
-          }}>
+          <View style={styles.searchButtonContainer}>
             <RNButton onPress={handleSearch}>Search</RNButton>
           </View>
 
@@ -309,15 +268,18 @@ const styles = StyleSheet.create({
     backgroundColor: color.bgColor,
     paddingHorizontal: 20,
   },
+  scrollViewContent: {
+    flexGrow: 1,
+  },
   mainSecondDiv: {
-    marginTop: 40,
+    marginBottom: "25%",
+    marginTop: 10,
+    margin: 5,
     elevation: 5,
     shadowColor: color.lightPinkShadow,
     backgroundColor: color.bgColor,
     borderRadius: 10,
     padding: 15,
-    borderWidth:0.2,
-    borderColor:color.lightPinkShadow
   },
   cardMainDiv: {
     marginBottom: 20,
@@ -374,6 +336,18 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 5
   },
+  dropdown: {
+    backgroundColor: color.bgColor,
+    shadowColor: color.grey,
+    elevation: 4,
+    borderRadius: 10,
+    padding: 10,
+    height: 200
+  },
+  dropdownItem: {
+    color: color.textBlackColor,
+    padding: 10
+  },
   tagText: {
     color: color.textBlackColor,
     borderWidth: 1,
@@ -391,5 +365,19 @@ const styles = StyleSheet.create({
   tagContainer: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-  }
+  },
+  professionList: {
+    backgroundColor: color.greyTertiary,
+    padding: 10,
+    borderRadius: 5
+  },
+  professionListContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between"
+  },
+  searchButtonContainer: {
+    width: "40%",
+    marginLeft: "30%",
+  },
 });
+

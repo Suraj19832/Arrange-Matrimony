@@ -19,6 +19,7 @@ import { Loader } from '../../../components/Loader/Loader';
 import { AppContext } from '../../../config/AppContext';
 import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 import { useNavigation } from '@react-navigation/native';
+import { FirstLetterUppercase } from '../../../utils/utils';
 
 
 export const Dashboard = () => {
@@ -176,7 +177,7 @@ return (
         ListHeaderComponent={
           <>
             {showProfile && (
-              <MyProfileCard profileUrl={profileData?.pictures[0]} userId={profileData?.profile_id} name={`${profileData?.first_name} ${profileData?.last_name}`} />
+              <MyProfileCard profileUrl={profileData?.pictures[0]} userId={profileData?.profile_id} name={`${FirstLetterUppercase(profileData?.first_name)} ${FirstLetterUppercase(profileData?.last_name)}`} />
             )}
             <View style={{
               marginTop: 20

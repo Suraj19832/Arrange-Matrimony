@@ -107,7 +107,7 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
               {DataList?.servicetype} {DataList?.business_type}
             </RNText>
             <RNText size={13} fontWeight={600}>
-              Age : {DataList?.age} Years
+              Age : {DataList?.age ? `${DataList?.age} Years` : ""} 
             </RNText>
           </View>
           <View style={{
@@ -122,10 +122,11 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
               <View
                 style={{
                   backgroundColor: color.bgColor,
+                  opacity:1,
                   paddingVertical: 8,
                   paddingHorizontal: 8,
                   paddingBottom: 10,
-                  marginTop: 8,
+                  marginTop: isDate == true ? 8 : 30,
                   alignItems: 'center',
                   borderRadius: 5
                 }}>
@@ -166,7 +167,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 10,
     borderTopLeftRadius: 10,
     backgroundColor: color.yellow70,
-    opacity: 0.7,
+    // opacity: 0.7,
     position: 'absolute',
     bottom: 0,
     width: '100%',

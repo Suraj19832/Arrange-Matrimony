@@ -10,6 +10,7 @@ import * as Progress from 'react-native-progress';
 import mainApi from '../../../utils/MainApi';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { Loader } from '../../../components/Loader/Loader';
+import { FirstLetterUppercase } from '../../../utils/utils';
 
 export const ProfileDetailsCard = ({ profileId }) => {
   const [profileDetails, setProfileDetails] = useState([]);
@@ -135,11 +136,11 @@ export const ProfileDetailsCard = ({ profileId }) => {
               marginTop: 10,
             }}>
               <RNText
-                style={{
-                  width: "80%"
-                }}
+                // style={{
+                //   width: "80%"
+                // }}
                 size={18} fontWeight={600}>
-                {profileDetails?.first_name} {profileDetails?.middle_name} {profileDetails?.last_name}
+                {FirstLetterUppercase(profileDetails?.first_name)} {FirstLetterUppercase(profileDetails?.middle_name)} {FirstLetterUppercase(profileDetails?.last_name)}
               </RNText>
               <View>
                 {profileDetails?.status == "Y" && (
@@ -149,7 +150,8 @@ export const ProfileDetailsCard = ({ profileId }) => {
                     color={color.green}
                     size={35}
                     style={{
-                      marginRight: 50
+                      marginRight: 50,
+                      marginLeft:5
                     }}
                   />
                 )}
@@ -181,7 +183,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
               <RNText style={[styles.textStyle, {
                 textAlign: "left"
               }]} size={12} fontWeight={700}>
-                {profileDetails?.age} Years
+                {profileDetails?.age ? `${profileDetails?.age} Years` : ""} 
               </RNText>
             </View>
 
@@ -235,7 +237,7 @@ const styles = StyleSheet.create({
   innerContainer: {
     borderTopRightRadius: 10,
     borderTopLeftRadius: 10,
-    opacity: 0.9,
+    // opacity: 0.9,
     position: 'absolute',
     bottom: 0,
     width: '100%',

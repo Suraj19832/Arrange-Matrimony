@@ -51,7 +51,7 @@ export const LoginWithOtp = () => {
             <View style={{}}>
               <RNInput
                 label="Mobile"
-                placeholder="Mobile"
+                // placeholder="Mobile"
                 value={mobileNumber}
                 onChangeText={handleMobileNumber}
                 keyboardType="phone-pad"

@@ -26,13 +26,23 @@ export const Header = ({ onPress, title, isBorderLine = false, rightIcon, likeIc
         } : null
       ]}>
       <View style={style.innerContainer}>
-        <Icon
-          type="material-community"
-          name="chevron-left"
-          size={34}
-          color={color.dotColor}
-          onPress={() => (onPress ? onPress : navigation?.goBack())}
-        />
+        {onPress ? (
+          <Icon
+            type="material-community"
+            name="chevron-left"
+            size={34}
+            color={color.dotColor}
+            onPress={onPress}
+          />
+        ) : (
+          <Icon
+            type="material-community"
+            name="chevron-left"
+            size={34}
+            color={color.dotColor}
+            onPress={() => navigation?.goBack()}
+          />
+        )}
         <RNText style={style.textStyle}>{title}</RNText>
       </View>
       {rightIcon && (

@@ -53,11 +53,16 @@ export const MyProfilePage = () => {
       })
   }, [])
 
+  const handlePressed = () => {
+    navigation.navigate("DrawerNavigation")
+  }
+
 
   return (
     <View style={styles.container}>
       <Header 
       title={'My Profile'}
+      onPress={handlePressed}
        />
       {loading == true ? (
         <Loader />
