@@ -7,6 +7,7 @@ import { ImageSliderDash } from '../../Dashboard/components';
 import { ProfileTextComponent } from '../components';
 import mainApi from '../../../utils/MainApi';
 import { Loader } from '../../../components/Loader/Loader';
+import { useNavigation } from '@react-navigation/native';
 
 // const profileData = [
 //   {id: 1, text1: 'Profile Status', text2: 'Paid 1500'},
@@ -28,6 +29,7 @@ import { Loader } from '../../../components/Loader/Loader';
 // ];
 
 export const MyProfilePage = () => {
+  const navigation = useNavigation();
   const [profileData, setProfileData] = useState([]);
   const [image, setImage] = useState([]);
   const [showProfile, setShowProfile] = useState(false);
@@ -54,7 +56,9 @@ export const MyProfilePage = () => {
 
   return (
     <View style={styles.container}>
-      <Header title={'My Profile'} />
+      <Header 
+      title={'My Profile'}
+       />
       {loading == true ? (
         <Loader />
       ) : (
