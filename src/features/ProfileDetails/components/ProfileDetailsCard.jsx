@@ -55,7 +55,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
       })
   }
 
-  const handleToggleLike = (customerId, isLiked) => {
+  const handleToggleLike = (customerId) => {
     console.log(customerId, '<==========customerId');
     mainApi.profileLike({
       receiver_customer_id: customerId
@@ -89,7 +89,9 @@ export const ProfileDetailsCard = ({ profileId }) => {
             <Image source={Logo} style={styles.logoStyle} />
             <View style={styles.likeView}>
               <Ionicons
-                onPress={handleToggleLike}
+                onPress={() => {
+                  handleToggleLike(profileDetails?.customer_id)
+                }}
                 name={profileDetails?.profile_liked ? profileDetails?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
                 size={25}
                 color={color.dotColor}
