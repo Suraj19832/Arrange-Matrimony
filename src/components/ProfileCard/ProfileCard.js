@@ -17,7 +17,7 @@ import user from "../../assets/images/exist_user.png"
 export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
   const [like, setLike] = useState(false);
   const [shortList, setShortList] = useState(false);
-  console.log(isDate, "<==========iddate");
+  console.log(DataList, "<==========DataList DataList DataList DataList");
   // useEffect(() => {
   //   if (DataList?.profile_liked == 1) {
   //     setLike(true)
@@ -61,7 +61,7 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
   return (
     <View style={styles.container}>
       <Image
-        resizeMode="stretch"
+        // resizeMode="contain"
         source={
           DataList?.picture1 != "" ?
             {

@@ -29,6 +29,7 @@ import { SearchResultPage } from '../features/SearchResult';
 import { readData } from '../utils/utils';
 import { AppContext } from '../config/AppContext';
 import { UserOption } from '../features/Onboarding/AppIntro/components/UserOption';
+import FullScreenImage from '../components/FullImage/FullImage';
 
 const Stack = createStackNavigator();
 // export const StackNavigation = () => {
@@ -82,7 +83,7 @@ const MainStack = () => (
     <Stack.Screen name="Dashboard" component={Dashboard} />
     <Stack.Screen name="DrawerNavigation" component={DrawerNavigation} />
     <Stack.Screen name="BottomNavigation" component={BottomNavigation} />
-    <Stack.Screen name="SuccessStories" component={SuccessStoriesPage} />
+    {/* <Stack.Screen name="SuccessStories" component={SuccessStoriesPage} /> */}
     <Stack.Screen name="NotificationPage" component={NotificationPage} />
     <Stack.Screen name="MyProfilePage" component={MyProfilePage} />
     <Stack.Screen name="PlanPage" component={PlanPage} />
@@ -95,6 +96,7 @@ const MainStack = () => (
     <Stack.Screen name="ShortListPage" component={ShortListPage} />
     <Stack.Screen name="SearchPage" component={SearchPage} />
     <Stack.Screen name="SearchResultPage" component={SearchResultPage} />
+    <Stack.Screen name="FullScreenImage" component={FullScreenImage} />
   </Stack.Navigator>
 );
 

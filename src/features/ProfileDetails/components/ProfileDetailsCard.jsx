@@ -1,4 +1,4 @@
-import { Image, ImageBackground, StyleSheet, Text, View } from 'react-native';
+import { Image, ImageBackground, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { RNButton, RNText } from '../../../components';
 import { IMAGE_URL } from '../../../utils/urls';
@@ -11,8 +11,10 @@ import mainApi from '../../../utils/MainApi';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import { Loader } from '../../../components/Loader/Loader';
 import { FirstLetterUppercase } from '../../../utils/utils';
+import { useNavigation } from '@react-navigation/native';
 
 export const ProfileDetailsCard = ({ profileId }) => {
+  const navigation = useNavigation();
   const [profileDetails, setProfileDetails] = useState([]);
   const [shortList, setShortList] = useState(false);
   const [like, setLike] = useState(false);
@@ -70,6 +72,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
         console.log(err, "<-----err");
       });
   };
+  
 
   return (
     <>
@@ -79,13 +82,21 @@ export const ProfileDetailsCard = ({ profileId }) => {
 
         <View style={styles.container}>
           <View>
-            <Image
-              // resizeMode="stretch"
-              source={{
-                uri: profileDetails?.picture1,
+            <TouchableOpacity
+              onPress={() => {
+                console.log("akjcnaskjncjasncxjs");
+                navigation.navigate('FullScreenImage', { uri: profileDetails?.picture1 });
               }}
-              style={styles.imageStyle}
-            />
+            >
+              <Image
+                // resizeMode="stretch"
+                source={{
+                  uri: profileDetails?.picture1,
+                }}
+                style={styles.imageStyle}
+              />
+            </TouchableOpacity>
+
 
             <Image source={Logo} style={styles.logoStyle} />
             <View style={styles.likeView}>
@@ -151,7 +162,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
                     size={35}
                     style={{
                       marginRight: 50,
-                      marginLeft:5
+                      marginLeft: 5
                     }}
                   />
                 )}
@@ -183,7 +194,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
               <RNText style={[styles.textStyle, {
                 textAlign: "left"
               }]} size={12} fontWeight={700}>
-                {profileDetails?.age ? `${profileDetails?.age} Years` : ""} 
+                {profileDetails?.age ? `${profileDetails?.age} Years` : ""}
               </RNText>
             </View>
 

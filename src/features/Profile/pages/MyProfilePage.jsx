@@ -1,4 +1,4 @@
-import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { BackHandler, Image, ScrollView, StyleSheet, Text, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
 import { Header, RNInput, RNText } from '../../../components';
@@ -35,6 +35,20 @@ export const MyProfilePage = () => {
   const [showProfile, setShowProfile] = useState(false);
   const [loading, setLoading] = useState(false);
 
+
+  useEffect(() => {
+    const backAction = () => {
+      navigation.navigate('DrawerNavigation');
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [navigation]);
 
   useEffect(() => {
     setLoading(true);

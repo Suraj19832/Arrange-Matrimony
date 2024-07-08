@@ -1,4 +1,4 @@
-import { Dimensions, FlatList, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { BackHandler, Dimensions, FlatList, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
 import { Header, NormalButton, RNButton } from '../../../components';
@@ -94,7 +94,19 @@ export const SearchPage = () => {
   const handlePressed = () => {
     navigation.navigate("DrawerNavigation")
   }
+  useEffect(() => {
+    const backAction = () => {
+      navigation.navigate('DrawerNavigation');
+      return true;
+    };
 
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [navigation]);
 
 
   return (

@@ -1,4 +1,4 @@
-import { FlatList, StyleSheet, Image, TouchableOpacity, View } from 'react-native';
+import { FlatList, StyleSheet, Image, TouchableOpacity, View, BackHandler } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { LatestStoriesCard, StoryHeaderText } from '../components';
 import { color, fontFamilyRob } from '../../../theme';
@@ -18,6 +18,19 @@ export const LatestStoriesPage = () => {
   const [totalDataPrensent, setTotalDataPrensent] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  useEffect(() => {
+    const backAction = () => {
+      navigation.navigate('DrawerNavigation');
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [navigation]);
 
   const handleLoadMore = () => {
     const nextPage = currentPage + 1;

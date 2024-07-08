@@ -1,4 +1,5 @@
 import {
+  BackHandler,
   FlatList,
   Image,
   StyleSheet,
@@ -13,6 +14,7 @@ import { color } from '../../../theme';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import mainApi from '../../../utils/MainApi';
 import { Loader } from '../../../components/Loader/Loader';
+import { useNavigation } from '@react-navigation/native';
 
 export const SuccessStoriesPage = () => {
   const [succesStories, setSuccesStories] = useState([]);
@@ -21,6 +23,21 @@ export const SuccessStoriesPage = () => {
   const [totalCount, setTotalCount] = useState(null);
   const [totalDataPrensent, setTotalDataPrensent] = useState(null);
   const [loading, setLoading] = useState(false);
+  const navigation = useNavigation();
+
+  useEffect(() => {
+    const backAction = () => {
+      navigation.navigate('DrawerNavigation');
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [navigation]);
 
   const handleLoadMore = () => {
     const nextPage = currentPage + 1;
@@ -79,7 +96,7 @@ export const SuccessStoriesPage = () => {
               } else {
                 const updatedData = [...prevStories, ...res?.data?.item];
                 setTotalDataPrensent(updatedData.length);
-                console.log(updatedData.length,"updatedData.length");
+                console.log(updatedData.length, "updatedData.length");
                 return updatedData;
               }
             });
@@ -94,33 +111,39 @@ export const SuccessStoriesPage = () => {
       })
   }
 
+  const handleBack = () => {
+    navigation.navigate('DrawerNavigation');
+  }
+
 
   return (
     <View style={styles.container}>
-      <Header />
+      <Header
+        onPress={handleBack}
+      />
       {loading == true ? (
         <Loader />
       ) : (
-      <FlatList
-        data={succesStories}
-        keyExtractor={item => item}
-        stickyHeaderIndices={[0]}
-        showsVerticalScrollIndicator={false}
-        contentContainerStyle={{ paddingBottom: 20 }}
-        columnWrapperStyle={{
-          gap: 12,
-          paddingHorizontal: 10,
-          paddingTop: 10,
-        }}
-        ListHeaderComponent={
-          <StoryHeaderText title1="Success" title2="Stories" />
-        }
-        numColumns={2}
-        renderItem={({ item, index }) => (
-          <SuccessStoryCard dataLength={10} index={index} data={item} />
-        )}
-        ListFooterComponent={renderLoadMoreButton}
-      />
+        <FlatList
+          data={succesStories}
+          keyExtractor={item => item}
+          stickyHeaderIndices={[0]}
+          showsVerticalScrollIndicator={false}
+          contentContainerStyle={{ paddingBottom: 20 }}
+          columnWrapperStyle={{
+            gap: 12,
+            paddingHorizontal: 10,
+            paddingTop: 10,
+          }}
+          ListHeaderComponent={
+            <StoryHeaderText title1="Success" title2="Stories" />
+          }
+          numColumns={2}
+          renderItem={({ item, index }) => (
+            <SuccessStoryCard dataLength={10} index={index} data={item} />
+          )}
+          ListFooterComponent={renderLoadMoreButton}
+        />
       )}
     </View>
   );

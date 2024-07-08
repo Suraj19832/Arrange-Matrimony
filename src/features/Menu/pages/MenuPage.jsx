@@ -1,5 +1,5 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
-import React from 'react';
+import { BackHandler, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useEffect } from 'react';
 import { MenuComponent } from '../components';
 import { color } from '../../../theme';
 import { Header } from '../../../components';
@@ -13,6 +13,19 @@ import RefundIcon from '../../../assets/icons/dollar_icon.png';
 import { useNavigation } from '@react-navigation/native';
 export const MenuPage = () => {
   const navigation = useNavigation();
+  useEffect(() => {
+    const backAction = () => {
+      navigation.navigate('DrawerNavigation');
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [navigation]);
 
   const HandleBack = () => {
     navigation.navigate('DrawerNavigation');

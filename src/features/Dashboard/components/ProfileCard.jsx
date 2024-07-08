@@ -30,7 +30,7 @@ export const ProfileCard = ({ data, onToggleLike, ShowDetails }) => {
       >
         <View style={{ padding: 8, backgroundColor: color.bgColor, borderTopRightRadius: 10, borderTopLeftRadius: 10 }}>
           <Image
-            resizeMode={data?.picture1 != "" ? 'stretch' : "contain"}
+            // resizeMode={data?.picture1 != "" ? 'stretch' : "contain"}
             source={data?.picture1 != "" ? {
               uri: data?.picture1,
             } :

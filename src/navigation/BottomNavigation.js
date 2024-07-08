@@ -78,7 +78,7 @@ const BottomNavigation = () => {
       />
       <BottomStack.Screen
         name="Apps"
-        component={MenuPage}
+        component={SuccessStoriesPage}
         options={{
           tabBarIcon: ({focused}) => (
             <HeartIcon name="apps" focused={focused} />

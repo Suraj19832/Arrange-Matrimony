@@ -1,4 +1,4 @@
-import { StyleSheet, Image, TouchableOpacity, View } from 'react-native';
+import { StyleSheet, Image, TouchableOpacity, View, BackHandler } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { color } from '../../../theme';
 import { Header, NormalButton, RNButton, RNText } from '../../../components';
@@ -11,6 +11,7 @@ import TwoHeart from '../../../assets/images/two_heart.png';
 import { Loader } from '../../../components/Loader/Loader';
 import { readData } from '../../../utils/utils';
 import { appConfig } from '../../../config/Config';
+import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
 
 export const SearchResultPage = ({ route }) => {
   let searchResult = route?.params
@@ -38,6 +39,7 @@ export const SearchResultPage = ({ route }) => {
 
 
   async function SearchResultsListing(page) {
+    setLoading(true);
     const token = await readData("token");
     const myHeaders = new Headers();
     myHeaders.append("Authorization", `Bearer ${token}`);
@@ -58,24 +60,27 @@ export const SearchResultPage = ({ route }) => {
     };
 
     fetch(`${appConfig.BASE_URL}user/search`, requestOptions)
-      .then((response) => response.text())
+      .then((response) => response.json())
       .then((res) => {
-        if (res?.status) {
+        console.log(res?.data?.items, "<------ ------ -------- --------- --------");
+        console.log(res?.status, "<------ ------ -------- --------- --------");
+        console.log(res, "<------ ------ -------- --------- --------");
+        if (res?.status == true) {
+          console.log("<------ ------ -------- --------- 1111111111111");
           setTotalCount(res?.data?.total_count)
           setBatchCount(res?.data?.batch_count)
           if (page === 1) {
             setSearchResults(res?.data?.items);
             setTotalDataPrensent(res?.data?.items?.length)
+            console.log("<------ ------ -------- --------- 22222222222222");
           } else {
+            console.log("<------ ------ -------- --------- 3333333333");
             setSearchResults(prevStories => {
-              if (page === 1) {
-                return res?.data?.items;
-              } else {
-                const updatedData = [...prevStories, ...res?.data?.items];
-                setTotalDataPrensent(updatedData?.length);
-                console.log(updatedData?.length, "updatedData.length");
-                return updatedData;
-              }
+              const updatedData = [...prevStories, ...res?.data?.items];
+              setTotalDataPrensent(updatedData?.length);
+              console.log(updatedData?.length, "updatedData.length");
+              console.log("<------ ------ -------- --------- 44444444444444");
+              return updatedData;
             });
             // setSomeoneLikeYou((prevStories) => [...prevStories, ...res?.data?.item]);
           }
@@ -85,6 +90,7 @@ export const SearchResultPage = ({ route }) => {
       .catch((err) => {
         console.log(err, "<--err");
         setLoading(false);
+        console.log("<------ ------ -------- --------- 555555555555555");
       });
   }
 
@@ -197,56 +203,82 @@ export const SearchResultPage = ({ route }) => {
       })
   }
 
+  useEffect(() => {
+    const backAction = () => {
+      navigation.goBack();
+      return true;
+    };
+
+    const backHandler = BackHandler.addEventListener(
+      'hardwareBackPress',
+      backAction
+    );
+
+    return () => backHandler.remove();
+  }, [navigation]);
+
+
   return (
     <View style={styles.container}>
-      <Header title={'Search Result'} isBorderLine />
+      <Header title={'Search Result'} isBorderLine
+        onPress={() => {
+          navigation.goBack()
+        }}
+      />
       {loading == true ? (
         <Loader />
       ) : (
-        <FlatList
-          data={searchResults}
-          renderItem={({ item }) => {
-            return (
-              <View style={{
-                marginBottom: 10
-              }}>
-                <ProfileCard
-                  DataList={item}
-                  onToggleLike={handleToggleLike}
-                />
-                <View
-                  style={{
-                    flexDirection: 'row',
-                    marginHorizontal: 10,
-                    marginVertical: 10,
-                    justifyContent: "space-between",
-                    alignItems: "center"
-                  }}>
+        <>
+          {totalCount == 0 ? (
+            <NoDataFound message={"No Search Result Found"} />
+          ) : (
+            <FlatList
+              data={searchResults}
+              renderItem={({ item }) => {
+                console.log(item, "<============= ITEMSSSSSSSSSSSSSSS");
+                return (
                   <View style={{
-                    // flex: 1 
-                    width: "40%"
+                    marginBottom: 10
                   }}>
-                    <NormalButton onPress={() => {
-                      handleShowDetails(item?.profile_id)
-                    }}>Full Details</NormalButton>
+                    <ProfileCard
+                      DataList={item}
+                      onToggleLike={handleToggleLike}
+                    />
+                    <View
+                      style={{
+                        flexDirection: 'row',
+                        marginHorizontal: 10,
+                        marginVertical: 10,
+                        justifyContent: "space-between",
+                        alignItems: "center"
+                      }}>
+                      <View style={{
+                        // flex: 1 
+                        width: "40%"
+                      }}>
+                        <NormalButton onPress={() => {
+                          handleShowDetails(item?.profile_id)
+                        }}>Full Details</NormalButton>
+                      </View>
+                      <View style={{
+                        //  flex: 1
+                        width: "60%"
+                      }}>
+                        <RNButton
+                          onPress={() => {
+                            HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
+                          }}
+                        >{item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                      </View>
+                    </View>
                   </View>
-                  <View style={{
-                    //  flex: 1
-                    width: "60%"
-                  }}>
-                    <RNButton
-                      onPress={() => {
-                        HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
-                      }}
-                    >{item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
-                  </View>
-                </View>
-              </View>
-            )
-          }}
+                )
+              }}
 
-          ListFooterComponent={renderLoadMoreButton}
-        />
+              ListFooterComponent={renderLoadMoreButton}
+            />
+          )}
+        </>
       )}
     </View>
   );
