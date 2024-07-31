@@ -89,10 +89,18 @@ const mainApi = {
     },
     searchProfileList: function (data) {
         const url = `${appConfig.BASE_URL}user/search`;
-       return sendAuthPostFormData(url, data);
+        return sendAuthPostFormData(url, data);
     },
     contactUs: function (data) {
         const url = `${appConfig.BASE_URL}user/contact-us`;
+        return sendAuthPostFormData(url, data);
+    },
+    getPlan: function (data) {
+        const url = `${appConfig.BASE_URL}payment/create-order`;
+        return sendAuthPostFormData(url, data);
+    },
+    getPlanStatus: function (data) {
+        const url = `${appConfig.BASE_URL}payment/check-order-status`;
         return sendAuthPostFormData(url, data);
     },
     notioficationListing: function (data) {

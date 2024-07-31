@@ -9,7 +9,7 @@ import HeartShape from '../../../assets/images/heart_shape.png';
 import { convertToUppercase } from '../../../utils/utils';
 import { BackgroundImage } from '@rneui/base';
 
-export const PlanCard = ({ data }) => {
+export const PlanCard = ({ data, HandleGetPlan }) => {
   return (
     <View style={styles.container}>
       <RNCard style={{ borderRadius: 20 }}>
@@ -112,7 +112,9 @@ export const PlanCard = ({ data }) => {
               marginTop: 14,
               marginBottom: 4,
             }}>
-            <RNButton>
+            <RNButton onPress={() => {
+              HandleGetPlan(data)
+            }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <RNText
                   fontWeight={500}
@@ -134,7 +136,7 @@ const styles = StyleSheet.create({
     width: '95%',
     alignSelf: 'center',
     marginVertical: 10,
-    marginHorizontal:5
+    marginHorizontal: 5
   },
   innerContainer: {
     // alignItems: 'center',

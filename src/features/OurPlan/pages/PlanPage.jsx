@@ -5,11 +5,12 @@ import { PlanCard, PlanHeader } from '../components';
 import mainApi from '../../../utils/MainApi';
 import { Loader } from '../../../components/Loader/Loader';
 import { NoDataFound } from '../../../components/NoDataFound/NoDataFound';
+import { useNavigation } from '@react-navigation/native';
 
 export const PlanPage = () => {
   const [plan, setPlan] = useState([]);
   const [loading, setLoading] = useState(false);
-
+  const navigation = useNavigation();
   useEffect(() => {
     setLoading(true);
     mainApi.membershipPlan()
@@ -24,6 +25,21 @@ export const PlanPage = () => {
       })
   }, [])
 
+  const HandlePlan = (data) => {
+    mainApi.getPlan({
+      amount: data?.amount,
+      plan_id: data?.plan_id,
+    })
+      .then((res) => {
+        if (res?.status) {
+          navigation.navigate("Payment", { data: res?.data });
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      })
+  }
+
   return (
     <View style={styles.container}>
       <PlanHeader />
@@ -36,7 +52,7 @@ export const PlanPage = () => {
               showsVerticalScrollIndicator
               data={plan}
               keyExtractor={item => item}
-              renderItem={({ item, index }) => <PlanCard data={item} />}
+              renderItem={({ item, index }) => <PlanCard data={item} HandleGetPlan={HandlePlan} />}
             />
           ) : (
             <NoDataFound message={"No Plan Found"} />

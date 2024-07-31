@@ -30,6 +30,7 @@ import { readData } from '../utils/utils';
 import { AppContext } from '../config/AppContext';
 import { UserOption } from '../features/Onboarding/AppIntro/components/UserOption';
 import FullScreenImage from '../components/FullImage/FullImage';
+import Payment from '../features/OurPlan/pages/payment';
 
 const Stack = createStackNavigator();
 // export const StackNavigation = () => {
@@ -83,7 +84,7 @@ const MainStack = () => (
     <Stack.Screen name="Dashboard" component={Dashboard} />
     <Stack.Screen name="DrawerNavigation" component={DrawerNavigation} />
     <Stack.Screen name="BottomNavigation" component={BottomNavigation} />
-    {/* <Stack.Screen name="SuccessStories" component={SuccessStoriesPage} /> */}
+    <Stack.Screen name="Payment" component={Payment} />
     <Stack.Screen name="NotificationPage" component={NotificationPage} />
     <Stack.Screen name="MyProfilePage" component={MyProfilePage} />
     <Stack.Screen name="PlanPage" component={PlanPage} />

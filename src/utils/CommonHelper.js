@@ -185,6 +185,7 @@ export async function sendAuthPostFormData(url, obj) {
     });
 
     let data = await response.json();
+    console.log(response,"<===========data data data tdat");
     if (!response.ok) {
         throw new ValidationError(data.message, data.errors);
     }
