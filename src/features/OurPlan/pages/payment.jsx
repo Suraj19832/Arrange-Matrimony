@@ -294,14 +294,15 @@ const Payment = ({ route }) => {
                                 type: 'success',
                                 text1: res?.data?.status,
                             });
+                            navigation.navigate('PlanPage');
                         }
-                        else {
+                        else if (res?.data?.status == "FAILED") {
                             Toast.show({
                                 type: 'error',
                                 text1: res?.data?.status,
                             });
+                            navigation.navigate('PlanPage');
                         }
-                        navigation.navigate('DrawerNavigation');
                     }
                 })
                 .catch((err) => {

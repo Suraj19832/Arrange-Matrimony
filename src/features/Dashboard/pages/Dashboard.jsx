@@ -101,6 +101,7 @@ export const Dashboard = () => {
       .then((res) => {
         if (res?.status) {
           setProfileRecentData(res?.data);
+          console.log(res?.data, "<================recentProfileSuggestion");
         }
         setLoading(false);
       })
@@ -116,7 +117,7 @@ export const Dashboard = () => {
       .then((res) => {
         if (res?.status) {
           setProfileSuggestionData(res?.data?.item);
-          console.log(res?.data?.item.length, "<================LENGTH");
+          console.log(res?.data, "<================profileSuggestion");
         }
         setLoading(false);
       })

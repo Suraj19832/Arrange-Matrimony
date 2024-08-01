@@ -4,6 +4,7 @@ export const color = {
   textColorSecondary: '#989898',
   textBlackColor: '#212121',
   redColor: '#9B0303',
+  redColorOpacity: "rgd(155, 3, 3)",
   redTertiary: '#880000',
   grey: '#A6A6A6',
   dotColor: '#6B0000',
@@ -18,7 +19,7 @@ export const color = {
   dotColor2: '#D10000',
   green: '#00D566',
   textColorStory: '#480003',
-  textDeepGrey:'#595959',
+  textDeepGrey: '#595959',
   buttonDColor1: '#6B000080',
   buttonDColor2: '#D1000080',
   linPink1: '#FFDEE3',
@@ -26,7 +27,7 @@ export const color = {
   lightPink: '#F74B8033',
   lightPinkShadow: '#F74B80',
   iconBG: '#A44A4ACC',
-  textWhiteColor:"#FFFFFF"
+  textWhiteColor: "#FFFFFF"
 };
 
 export const fontFamilyAbel = {

@@ -55,6 +55,7 @@ export const MyProfilePage = () => {
     mainApi.profile()
       .then((res) => {
         if (res?.status) {
+          console.log(res?.data,"<======================");
           setProfileData(res?.data);
           setImage(res?.data?.pictures.map(url => ({ img: url })))
           setShowProfile(true)

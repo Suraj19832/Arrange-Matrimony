@@ -9,11 +9,11 @@ import HeartShape from '../../../assets/images/heart_shape.png';
 import { convertToUppercase } from '../../../utils/utils';
 import { BackgroundImage } from '@rneui/base';
 
-export const PlanCard = ({ data, HandleGetPlan }) => {
+export const PlanCard = ({ data, HandleGetPlan, isCurrentPlan }) => {
   return (
-    <View style={styles.container}>
+    <View style={[styles.container]}>
       <RNCard style={{ borderRadius: 20 }}>
-        <View style={styles.innerContainer}>
+        <View style={[styles.innerContainer]}>
           <Image
             source={WeddingPlan}
             width={156}
@@ -113,13 +113,15 @@ export const PlanCard = ({ data, HandleGetPlan }) => {
               marginBottom: 4,
             }}>
             <RNButton onPress={() => {
-              HandleGetPlan(data)
+              if (!isCurrentPlan) {
+                HandleGetPlan(data)
+              }
             }}>
               <View style={{ flexDirection: 'row', alignItems: 'center' }}>
                 <RNText
                   fontWeight={500}
                   style={{ color: color.bgColor, paddingRight: 8 }}>
-                  Pay Now
+                  {isCurrentPlan ? "Active plan" : "Pay Now"}
                 </RNText>
                 <Image source={HeartShape} />
               </View>

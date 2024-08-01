@@ -114,12 +114,12 @@ export const LoginWithOtp = () => {
             }}>
             Or use Your Social Media
           </RNText>
-          <Icon
+          {/* <Icon
             type="entypo"
             name="facebook-with-circle"
             size={30}
             color={color.redColor}
-          />
+          /> */}
           <View style={{ flexDirection: 'row', marginVertical: 10 }}>
             <RNText
               style={{
