@@ -33,33 +33,63 @@ export const SearchPage = () => {
   const [selectedItems, setSelectedItems] = useState([]);
 
 
+  // const handleSelectItem = (label) => {
+  //   setSelectedItems((prevSelectedItems) => {
+  //     if (prevSelectedItems.includes(label)) {
+  //       return prevSelectedItems.filter((item) => item !== label);
+  //     } else {
+  //       return [...prevSelectedItems, label];
+  //     }
+  //   });
+  // };
+
   const handleSelectItem = (label) => {
-    setSelectedItems((prevSelectedItems) => {
-      if (prevSelectedItems.includes(label)) {
-        return prevSelectedItems.filter((item) => item !== label);
-      } else {
-        return [...prevSelectedItems, label];
-      }
-    });
+    if (label === "All") {
+      setSelectedItems((prevSelectedItems) => {
+        if (prevSelectedItems.includes("All")) {
+          return [];
+        } else {
+          return professions.map((item) => item.label);
+        }
+      });
+    } else {
+      setSelectedItems((prevSelectedItems) => {
+        if (prevSelectedItems.includes(label)) {
+          return prevSelectedItems.filter((item) => item !== label && item !== "All");
+        } else {
+          const updatedSelection = [...prevSelectedItems, label];
+          if (updatedSelection.length === professions.length - 1) {
+            return ["All", ...updatedSelection];
+          } else {
+            return updatedSelection;
+          }
+        }
+      });
+    }
   };
 
 
   const professions = [
-    { id: '1', label: 'Business' },
-    { id: '2', label: 'Private' },
-    { id: '3', label: 'Government' },
+    { id: '1', label: 'All' },
+    { id: '2', label: 'Business' },
+    { id: '3', label: 'Private' },
+    { id: '4', label: 'Government' },
   ];
 
 
   const handleSearch = () => {
-
+    // console.log(selectedItems.includes("All")
+    //   ? professions.filter(item => item.label !== "All").map(item => item.label)
+    //   : selectedItems, "<=====selectedItems");
     navigation.navigate('SearchResultPage', {
       data: {
         religion_id: selectedReligionId,
         caste_id: selectedCasteId,
         min_age: low,
         max_age: high,
-        profession: selectedItems
+        profession: selectedItems.includes("All")
+          ? professions.filter(item => item.label !== "All").map(item => item.label)
+          : selectedItems
       }
     });
   }

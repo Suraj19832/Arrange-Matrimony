@@ -132,7 +132,7 @@ export const ProfileTextComponent = ({ data }) => {
             fontWeight={500}
             size={14}
             style={{ color: color.textColorSecondary, textAlign: "right" }}>
-            {data?.city_name ? `${data?.city_name},` : ''}{data?.state_name}
+            {data?.state_name}
           </RNText>
         </View>
       </View>

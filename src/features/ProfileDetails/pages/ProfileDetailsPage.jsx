@@ -4,6 +4,7 @@ import { color } from '../../../theme';
 import { Header, NormalButton, RNButton } from '../../../components';
 import { ProfileDetailsCard } from '../components';
 import { FlatList } from 'react-native-gesture-handler';
+import { ScrollView } from 'react-native';
 
 export const ProfileDetailsPage = ({ route }) => {
   let Id = route.params.profileId;
@@ -11,7 +12,9 @@ export const ProfileDetailsPage = ({ route }) => {
   return (
     <View style={styles.container}>
       <Header title={'Short Details'} isBorderLine />
-      <ProfileDetailsCard profileId={Id} />
+      <ScrollView showsVerticalScrollIndicator={false}>
+        <ProfileDetailsCard profileId={Id} />
+      </ScrollView>
     </View>
   );
 };

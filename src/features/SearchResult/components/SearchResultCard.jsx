@@ -27,7 +27,7 @@ export const SearchResultCard = ({ DataList }) => {
               <RNText size={18} fontWeight={600}>
                 {DataList?.name}
               </RNText>
-              {DataList?.status == "Y" && (
+              {DataList?.mode == "offline" && (
                 <Icon
                   type="material-community"
                   name="check-decagram"

@@ -45,7 +45,7 @@ const DrawerItems = [
     id: 5,
     icon: require('../../../assets/icons/office_tag_icon.png'),
     title: 'Office Tag ',
-    screenName: 'BottomNavigation',
+    screenName: 'OfficeTagPage',
   },
   {
     id: 6,

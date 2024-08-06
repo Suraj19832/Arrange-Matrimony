@@ -63,7 +63,7 @@ export const ProfileCard = ({ data, onToggleLike, ShowDetails }) => {
           <RNText size={13} fontWeight={600}>
             {data?.first_name} {data?.middle_name} {data?.last_name}
           </RNText>
-          {data?.status == "Y" && (
+          {data?.mode == "offline" && (
             <Icon
               name="check-decagram"
               type="material-community"
@@ -81,7 +81,7 @@ export const ProfileCard = ({ data, onToggleLike, ShowDetails }) => {
             backgroundColor: color.bgColor,
             flex: 1,
           }}>
-          {data?.age ? `${data?.age} Years,` : ""} {data?.city_name ? `${data?.city_name},` : ""}{data?.state_name ? `${data?.state_name}`: ""}
+          {data?.age ? `${data?.age} Years,` : ""} {data?.state_name ? `${data?.state_name}` : ""}
         </RNText>
         <RNText
           size={10}

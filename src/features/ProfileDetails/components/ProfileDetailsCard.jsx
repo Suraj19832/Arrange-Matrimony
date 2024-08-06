@@ -72,7 +72,7 @@ export const ProfileDetailsCard = ({ profileId }) => {
         console.log(err, "<-----err");
       });
   };
-  
+
 
   return (
     <>
@@ -139,7 +139,9 @@ export const ProfileDetailsCard = ({ profileId }) => {
           </View>
 
 
-          <View>
+          <View style={{
+            marginBottom: 20
+          }}>
             <View style={{
               flexDirection: 'row',
               alignItems: 'center',
@@ -147,14 +149,11 @@ export const ProfileDetailsCard = ({ profileId }) => {
               marginTop: 10,
             }}>
               <RNText
-                // style={{
-                //   width: "80%"
-                // }}
                 size={18} fontWeight={600}>
-                {FirstLetterUppercase(profileDetails?.first_name)} {FirstLetterUppercase(profileDetails?.middle_name)} {FirstLetterUppercase(profileDetails?.last_name)}
+                {profileDetails?.first_name ? profileDetails?.first_name[0] : ""} {FirstLetterUppercase(profileDetails?.middle_name)} {FirstLetterUppercase(profileDetails?.last_name)}
               </RNText>
               <View>
-                {profileDetails?.status == "Y" && (
+                {profileDetails?.mode == "offline" && (
                   <Icon
                     name="check-decagram"
                     type="material-community"
@@ -168,60 +167,426 @@ export const ProfileDetailsCard = ({ profileId }) => {
                 )}
               </View>
             </View>
-            <RNText style={{
-              marginBottom: 10
-            }} size={14} fontWeight={600}>
-              {profileDetails?.business_type} {profileDetails?.service_department} {profileDetails?.servicetype}
-            </RNText>
+            <View style={styles.mainYellowDiv}>
+              <View>
+                <RNText size={14} fontWeight={600}>
+                  Age
+                </RNText>
+                <RNText style={[styles.textStyle, {
+                  textAlign: "left"
+                }]} size={12} fontWeight={700}>
+                  {profileDetails?.age ? `${profileDetails?.age} Years` : ""}
+                </RNText>
+              </View>
+              <View>
+                <RNText size={14} fontWeight={600}>
+                  Height
+                </RNText>
+                <RNText style={[styles.textStyle, {
+                  textAlign: "center"
+                }]} size={12} fontWeight={700}>
+                  {profileDetails?.height} ft
+                </RNText>
+              </View>
+              <View>
+                <RNText size={14} fontWeight={600}>
+                  Weight
+                </RNText>
+                <RNText style={[styles.textStyle, {
+                  textAlign: "right"
+                }]} size={12} fontWeight={700}>
+                  {profileDetails?.weight}
+                </RNText>
+              </View>
+            </View>
             <View style={{
               flexDirection: "row",
               alignItems: "center"
             }}>
               <RNText size={13} fontWeight={600}>
-                Location :
+                Customer Id :
               </RNText>
               <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
-                {profileDetails?.city_name}, {profileDetails?.state_name}
+                {profileDetails?.customer_id}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Skin Color :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.skin_color}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Religion :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.religion_name}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Caste :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.caste_name}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Sub Caste :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.sub_caste_name}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Gothram :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.gothram_name}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Gon :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.gon_name}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Rassi :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.raasi_name}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Maritial Status :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.maritial_status}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Blood Group :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.blood_group}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Education :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.education} {profileDetails?.education_extra}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Monthly Income :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.monthly_income}/-
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Father Alive :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.fatheralive}({profileDetails?.father_occupation})
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Mother Alive :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.motheralive}({profileDetails?.mother_occupation})
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                No.of Elder Brothers :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.no_of_brother}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                No.of Elder Sisters :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.no_of_sister}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                No.of Younger Brothers :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.no_of_brother_younger}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                No.of Younger Sisters :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.no_of_sister_younger}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Elder Brother Married :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.married_brother}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Elder Sister Married :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.married_sister}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Younger Brother Married :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.married_brother_younger}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Younger Sister Married :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.married_sister_younger}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Profession :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.business_type ? `${profileDetails?.business_type},` : ""}{profileDetails?.service_department ? `${profileDetails?.service_department},` : ""}{profileDetails?.servicetype ? `${profileDetails?.servicetype}` : profileDetails?.servicetype}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Eating Habits :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.eating_habits}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                No.of Children :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.no_of_children}
               </RNText>
             </View>
           </View>
 
-          <View style={styles.mainYellowDiv}>
-            <View>
-              <RNText size={14} fontWeight={600}>
-                Age
+          <View style={{ backgroundColor: color.yellowSecondary, padding: 5, marginVertical: 10 }}>
+            <RNText style={{
+              textAlign: "center"
+            }} size={13} fontWeight={600}>
+              Looking For
+            </RNText>
+          </View>
+
+          <View style={{ marginBottom: 20 }}>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Religion :
               </RNText>
-              <RNText style={[styles.textStyle, {
-                textAlign: "left"
-              }]} size={12} fontWeight={700}>
-                {profileDetails?.age ? `${profileDetails?.age} Years` : ""}
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.preferred_religion}
               </RNText>
             </View>
-
-            <View>
-              <RNText size={14} fontWeight={600}>
-                Height
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Caste :
               </RNText>
-              <RNText style={[styles.textStyle, {
-                textAlign: "center"
-              }]} size={12} fontWeight={700}>
-                {profileDetails?.height} ft
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.preferred_cast}
               </RNText>
             </View>
-
-            <View>
-              <RNText size={14} fontWeight={600}>
-                Monthly Income
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Age From :
               </RNText>
-              <RNText style={[styles.textStyle, {
-                textAlign: "right"
-              }]} size={12} fontWeight={700}>
-                {profileDetails?.monthly_income}
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.preferred_age_from}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Age To :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.preferred_age_to}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Height From :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.preferred_height_from}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Height To :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.preferred_height_to}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Education Type :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.preferred_educationtype}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Employment Type :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.preferred_service_department} {profileDetails?.preferred_business_type}
+              </RNText>
+            </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={13} fontWeight={600}>
+                Monthly Income :
+              </RNText>
+              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.preferred_monthly_income}
               </RNText>
             </View>
           </View>
 
-          <View style={{ flex: 1 }}>
+          <View style={{ flex: 1, marginBottom: 10 }}>
             <RNButton
               onPress={() => {
                 HandleAddToShortList(profileDetails?.customer_id, profileDetails?.profile_shortlisted)

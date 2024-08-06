@@ -59,12 +59,20 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}master/caste`;
         return sendAuthorizeGetRequest(url);
     },
+    contactDetails: function () {
+        const url = `${appConfig.BASE_URL}master/contact-details`;
+        return sendAuthorizeGetRequest(url);
+    },
     religionListing: function () {
         const url = `${appConfig.BASE_URL}master/religion`;
         return sendAuthorizeGetRequest(url);
     },
     shortList: function (page) {
         const url = `${appConfig.BASE_URL}user/shortlist-list`;
+        return sendAuthorizeGetRequest(url, page);
+    },
+    officeTagList: function (page) {
+        const url = `${appConfig.BASE_URL}user/office-tag`;
         return sendAuthorizeGetRequest(url, page);
     },
     singleProfileDetails: function (data) {

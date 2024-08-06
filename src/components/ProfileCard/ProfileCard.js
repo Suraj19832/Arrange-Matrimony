@@ -94,7 +94,7 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
               }}>
                 {FirstLetterUppercase(DataList?.first_name)} {FirstLetterUppercase(DataList?.middle_name)} {FirstLetterUppercase(DataList?.last_name)}
               </RNText>
-              {DataList?.status == "Y" && (
+              {DataList?.mode == "offline" && (
                 <Icon
                   name="check-decagram"
                   type="material-community"
@@ -103,11 +103,14 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
                 />
               )}
             </View>
+            <RNText size={13} fontWeight={600}>
+              Customer Id: {DataList?.customer_id}
+            </RNText>
             <RNText size={14} fontWeight={600}>
               {DataList?.servicetype} {DataList?.business_type}
             </RNText>
             <RNText size={13} fontWeight={600}>
-              Age : {DataList?.age ? `${DataList?.age} Years` : ""} 
+              Age : {DataList?.age ? `${DataList?.age} Years` : ""}
             </RNText>
           </View>
           <View style={{
@@ -122,7 +125,7 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
               <View
                 style={{
                   backgroundColor: color.bgColor,
-                  opacity:1,
+                  opacity: 1,
                   paddingVertical: 8,
                   paddingHorizontal: 8,
                   paddingBottom: 10,
@@ -161,7 +164,7 @@ const styles = StyleSheet.create({
     width: '100%',
     borderTopRightRadius: 10,
     borderTopLeftRadius: 10,
-    objectFit:"contain"
+    objectFit: "contain"
   },
   innerContainer: {
     borderTopRightRadius: 10,
