@@ -148,8 +148,10 @@ const handleToggleLikeProfile = (customerId, isLiked) => {
   })
     .then((res) => {
       if (res?.status) {
-        recentProfile();
-        suggestionProfile();
+        console.log(res,"<=====LIKEEEEEEEEEEEEEE");
+        
+        // recentProfile();
+        // suggestionProfile();
       }
     })
     .catch((err) => {

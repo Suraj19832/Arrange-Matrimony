@@ -32,6 +32,7 @@ import { UserOption } from '../features/Onboarding/AppIntro/components/UserOptio
 import FullScreenImage from '../components/FullImage/FullImage';
 import Payment from '../features/OurPlan/pages/payment';
 import { OfficeTagPage } from '../features/OfficeTag';
+import { ProfileRequest } from '../features/ProfileRequest';
 
 const Stack = createStackNavigator();
 // export const StackNavigation = () => {
@@ -100,6 +101,7 @@ const MainStack = () => (
     <Stack.Screen name="SearchResultPage" component={SearchResultPage} />
     <Stack.Screen name="FullScreenImage" component={FullScreenImage} />
     <Stack.Screen name="OfficeTagPage" component={OfficeTagPage} />
+    <Stack.Screen name="ProfileRequest" component={ProfileRequest} />
   </Stack.Navigator>
 );
 

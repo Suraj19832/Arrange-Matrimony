@@ -69,7 +69,7 @@ const DrawerItems = [
     id: 9,
     icon: require('../../../assets/icons/profile_off_icon.png'),
     title: 'Profile Off Request',
-    screenName: 'BottomNavigation',
+    screenName: 'ProfileRequest',
   },
   {
     id: 10,

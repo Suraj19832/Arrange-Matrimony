@@ -14,19 +14,20 @@ import { FirstLetterUppercase } from '../../utils/utils';
 import user from "../../assets/images/exist_user.png"
 
 
-export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
+export const ProfileCard = ({ DataList, onToggleLike, isDate, officeTag }) => {
   const [like, setLike] = useState(false);
   const [shortList, setShortList] = useState(false);
-  console.log(DataList, "<==========DataList DataList DataList DataList");
-  // useEffect(() => {
-  //   if (DataList?.profile_liked == 1) {
-  //     setLike(true)
-  //   }
-  //   else {
-  //     setLike(false)
-  //   }
-  //   setLike
-  // }, [])
+  useEffect(() => {
+    if (DataList?.profile_liked == 1) {
+      setLike(true)
+    }
+    else if(DataList?.profile_liked == 0) {
+      setLike(false)
+    }
+    else{
+      setLike(true)
+    }
+  }, [])
 
   // const HandleToggleLike = () => {
   //   setLike(!like);
@@ -52,6 +53,7 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
 
   const HandleToggleLike = () => {
     onToggleLike(DataList?.customer_id, DataList?.profile_liked === "0");
+    setLike(!like);
   };
 
   const HandleToggleShortList = () => {
@@ -76,7 +78,8 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
       <View style={styles.likeView}>
         <Ionicons
           onPress={HandleToggleLike}
-          name={DataList?.profile_liked ? DataList?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
+          // name={DataList?.profile_liked ? DataList?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
+          name={like ? 'heart-sharp' : 'heart-outline'}
           size={25}
           color={color.dotColor}
         />
@@ -103,15 +106,19 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate }) => {
                 />
               )}
             </View>
-            <RNText size={13} fontWeight={600}>
-              Customer Id: {DataList?.customer_id}
-            </RNText>
-            <RNText size={14} fontWeight={600}>
-              {DataList?.servicetype} {DataList?.business_type}
-            </RNText>
-            <RNText size={13} fontWeight={600}>
-              Age : {DataList?.age ? `${DataList?.age} Years` : ""}
-            </RNText>
+            {!officeTag && (
+              <View>
+                <RNText size={13} fontWeight={600}>
+                  Customer Id: {DataList?.customer_id}
+                </RNText>
+                <RNText size={14} fontWeight={600}>
+                  {DataList?.servicetype} {DataList?.business_type}
+                </RNText>
+                <RNText size={13} fontWeight={600}>
+                  Age : {DataList?.age ? `${DataList?.age} Years` : ""}
+                </RNText>
+              </View>
+            )}
           </View>
           <View style={{
             width: "35%"

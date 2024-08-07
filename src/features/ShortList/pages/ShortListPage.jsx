@@ -19,13 +19,16 @@ export const ShortListPage = () => {
   const [totalCount, setTotalCount] = useState(null);
   const [loading, setLoading] = useState(false);
   const [totalDataPrensent, setTotalDataPrensent] = useState(null);
+  const [isFetchingMore, setIsFetchingMore] = useState(false);
 
   const handleLoadMore = () => {
-    const nextPage = currentPage + 1;
-    setCurrentPage(nextPage);
-    ShortList(nextPage);
+    if (!isFetchingMore && totalDataPrensent < totalCount) {
+      setIsFetchingMore(true);
+      const nextPage = currentPage + 1;
+      setCurrentPage(nextPage);
+      ShortList(nextPage);
+    }
   };
-
   useEffect(() => {
     ShortList(1);
   }, [])
@@ -60,36 +63,54 @@ export const ShortListPage = () => {
   };
 
   const ShortList = (page) => {
-    setLoading(true);
+    setLoading(page === 1);
     mainApi.shortList({
       page: page
     })
       .then((res) => {
+        // if (res?.status) {
+        //   setTotalCount(res?.data?.total_count)
+        //   setBatchCount(res?.data?.batch_count)
+        //   if (page == 1) {
+        //     setShortList(res?.data?.item);
+        //     setTotalDataPrensent(res?.data?.item.length)
+        //   } else {
+        //     setShortList(prevStories => {
+        //       if (page === 1) {
+        //         return res?.data?.item;
+        //       } else {
+        //         const updatedData = [...prevStories, ...res?.data?.item];
+        //         setTotalDataPrensent(updatedData.length);
+        //         console.log(updatedData.length, "updatedData.length");
+        //         return updatedData;
+        //       }
+        //     });
+        //     // setShortList((prevStories) => [...prevStories, ...res?.data?.item]);
+        //   }
+        // }
         if (res?.status) {
-          setTotalCount(res?.data?.total_count)
-          setBatchCount(res?.data?.batch_count)
-          if (page == 1) {
+          console.log(res?.data?.item, "<=== === ==== == ");
+          setTotalCount(res?.data?.total_count);
+          setBatchCount(res?.data?.batch_count);
+          if (page === 1) {
             setShortList(res?.data?.item);
-            setTotalDataPrensent(res?.data?.item.length)
+            setTotalDataPrensent(res?.data?.item.length);
           } else {
             setShortList(prevStories => {
-              if (page === 1) {
-                return res?.data?.item;
-              } else {
-                const updatedData = [...prevStories, ...res?.data?.item];
-                setTotalDataPrensent(updatedData.length);
-                console.log(updatedData.length, "updatedData.length");
-                return updatedData;
-              }
+              const updatedData = [...prevStories, ...res?.data?.item];
+              setTotalDataPrensent(updatedData.length);
+              console.log(updatedData.length, "updatedData.length");
+              return updatedData;
             });
-            // setShortList((prevStories) => [...prevStories, ...res?.data?.item]);
           }
         }
         setLoading(false);
+        setIsFetchingMore(false)
       })
       .catch((err) => {
         console.log(err, "<== errr");
         setLoading(false);
+        setIsFetchingMore(false)
       })
   }
 
@@ -182,7 +203,10 @@ export const ShortListPage = () => {
                   </View>
                 )
               }}
-              ListFooterComponent={renderLoadMoreButton}
+              keyExtractor={(item, index) => index.toString()}
+              onEndReached={handleLoadMore}
+              onEndReachedThreshold={0.5}
+              ListFooterComponent={isFetchingMore ? <Loader loadMore={true} /> : null}
             />
           ) : (
             <NoDataFound message={"No Shortlists Found"} />

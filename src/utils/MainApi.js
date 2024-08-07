@@ -103,6 +103,10 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}user/contact-us`;
         return sendAuthPostFormData(url, data);
     },
+    userDeactivate: function (data) {
+        const url = `${appConfig.BASE_URL}user/profile-deactivate`;
+        return sendAuthPostFormData(url, data);
+    },
     getPlan: function (data) {
         const url = `${appConfig.BASE_URL}payment/create-order`;
         return sendAuthPostFormData(url, data);

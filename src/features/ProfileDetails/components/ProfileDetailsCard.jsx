@@ -21,6 +21,18 @@ export const ProfileDetailsCard = ({ profileId }) => {
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
+    if (profileDetails?.profile_liked == 1) {
+      setLike(true)
+    }
+    else if (profileDetails?.profile_liked == 0) {
+      setLike(false)
+    }
+    else {
+      setLike(true)
+    }
+  }, [])
+
+  useEffect(() => {
     ProfileDetails();
   }, [])
 
@@ -65,12 +77,13 @@ export const ProfileDetailsCard = ({ profileId }) => {
     })
       .then((res) => {
         if (res?.status) {
-          ProfileDetails();
+          // ProfileDetails();
         }
       })
       .catch((err) => {
         console.log(err, "<-----err");
       });
+    setLike(!like)
   };
 
 
@@ -104,7 +117,8 @@ export const ProfileDetailsCard = ({ profileId }) => {
                 onPress={() => {
                   handleToggleLike(profileDetails?.customer_id)
                 }}
-                name={profileDetails?.profile_liked ? profileDetails?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
+                // name={profileDetails?.profile_liked ? profileDetails?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
+                name={like ? 'heart-sharp' : 'heart-outline'}
                 size={25}
                 color={color.dotColor}
               />

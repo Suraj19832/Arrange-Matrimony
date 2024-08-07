@@ -18,6 +18,7 @@ const RNInput = props => {
     containerStyle,
     style,
     maxLength,
+    editable,
     inputContainerStyle,
     label = '',
     labelStyle,
@@ -27,6 +28,7 @@ const RNInput = props => {
     <>
       <Input
         ref={ref}
+        editable={editable}
         placeholder={placeholder}
         placeholderTextColor={color.textPrimaryColor}
         containerStyle={{...containerStyle}}

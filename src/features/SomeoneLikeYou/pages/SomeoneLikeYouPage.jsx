@@ -21,14 +21,16 @@ export const SomeoneLikeYouPage = ({ route }) => {
   const [totalCount, setTotalCount] = useState(null);
   const [totalDataPrensent, setTotalDataPrensent] = useState(null);
   const [loading, setLoading] = useState(false);
-
+  const [isFetchingMore, setIsFetchingMore] = useState(false);
 
   const handleLoadMore = () => {
-    const nextPage = currentPage + 1;
-    setCurrentPage(nextPage);
-    SomeoneLikeYou(nextPage);
+    if (!isFetchingMore && totalDataPrensent < totalCount) {
+      setIsFetchingMore(true);
+      const nextPage = currentPage + 1;
+      setCurrentPage(nextPage);
+      SomeoneLikeYou(nextPage);
+    }
   };
-
   useEffect(() => {
     SomeoneLikeYou(1);
   }, [])
@@ -39,7 +41,7 @@ export const SomeoneLikeYouPage = ({ route }) => {
     })
       .then((res) => {
         if (res?.status) {
-          SomeoneLikeYou(currentPage);
+          console.log(res, "<=============LIKEEEEEEEEEEEEEE");
         }
       })
       .catch((err) => {
@@ -78,36 +80,54 @@ export const SomeoneLikeYouPage = ({ route }) => {
   };
 
   const SomeoneLikeYou = (page) => {
-    setLoading(true);
+    setLoading(page === 1);
     mainApi.someoneLikeYou({
       page: page
     })
       .then((res) => {
+        // if (res?.status) {
+        //   setTotalCount(res?.data?.total_count)
+        //   setBatchCount(res?.data?.batch_count)
+        //   if (page === 1) {
+        //     setSomeoneLikeYou(res?.data?.item);
+        //     setTotalDataPrensent(res?.data?.item.length)
+        //   } else {
+        //     setSomeoneLikeYou(prevStories => {
+        //       if (page === 1) {
+        //         return res?.data?.item;
+        //       } else {
+        //         const updatedData = [...prevStories, ...res?.data?.item];
+        //         setTotalDataPrensent(updatedData.length);
+        //         console.log(updatedData.length, "updatedData.length");
+        //         return updatedData;
+        //       }
+        //     });
+        //     // setSomeoneLikeYou((prevStories) => [...prevStories, ...res?.data?.item]);
+        //   }
+        // }
         if (res?.status) {
-          setTotalCount(res?.data?.total_count)
-          setBatchCount(res?.data?.batch_count)
+          console.log(res?.data?.item, "<=== === ==== == ");
+          setTotalCount(res?.data?.total_count);
+          setBatchCount(res?.data?.batch_count);
           if (page === 1) {
             setSomeoneLikeYou(res?.data?.item);
-            setTotalDataPrensent(res?.data?.item.length)
+            setTotalDataPrensent(res?.data?.item.length);
           } else {
             setSomeoneLikeYou(prevStories => {
-              if (page === 1) {
-                return res?.data?.item;
-              } else {
-                const updatedData = [...prevStories, ...res?.data?.item];
-                setTotalDataPrensent(updatedData.length);
-                console.log(updatedData.length, "updatedData.length");
-                return updatedData;
-              }
+              const updatedData = [...prevStories, ...res?.data?.item];
+              setTotalDataPrensent(updatedData.length);
+              console.log(updatedData.length, "updatedData.length");
+              return updatedData;
             });
-            // setSomeoneLikeYou((prevStories) => [...prevStories, ...res?.data?.item]);
           }
         }
         setLoading(false);
+        setIsFetchingMore(false);
       })
       .catch((err) => {
         console.log(err, "<== errr");
         setLoading(false);
+        setIsFetchingMore(false);
       })
   }
 
@@ -121,7 +141,7 @@ export const SomeoneLikeYouPage = ({ route }) => {
       shortlist_customer_id: custId
     })
       .then((res) => {
-        if(res?.status){
+        if (res?.status) {
           SomeoneLikeYou(currentPage);
         }
       })
@@ -148,7 +168,7 @@ export const SomeoneLikeYouPage = ({ route }) => {
                     <ProfileCard
                       DataList={item}
                       onToggleLike={handleToggleLike}
-                      isDate={data?.screenName  == 'SomeoneLikeYouPage' ? false : true}
+                      isDate={data?.screenName == 'SomeoneLikeYouPage' ? false : true}
                     />
                     <View
                       style={{
@@ -171,17 +191,21 @@ export const SomeoneLikeYouPage = ({ route }) => {
                         width: "60%"
                       }}>
                         <RNButton
-                      onPress={() => {
-                        // setShortList(!shortList)
-                        HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
-                      }}
-                    >{item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
+                          onPress={() => {
+                            // setShortList(!shortList)
+                            HandleAddToShortList(item?.customer_id, item?.profile_shortlisted)
+                          }}
+                        >{item?.profile_shortlisted == "1" ? "Remove from Shortlist" : "Add to Shortlist"}</RNButton>
                       </View>
                     </View>
                   </View>
                 )
               }}
-              ListFooterComponent={renderLoadMoreButton}
+              // ListFooterComponent={renderLoadMoreButton}
+              keyExtractor={(item, index) => index.toString()}
+              onEndReached={handleLoadMore}
+              onEndReachedThreshold={0.5}
+              ListFooterComponent={isFetchingMore ? <Loader loadMore={true} /> : null}
             />
           ) : (
             <NoDataFound message={"No Data Found"} />

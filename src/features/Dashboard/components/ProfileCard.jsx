@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Icon, Image } from '@rneui/themed';
 import { RNText } from '../../../components';
 import { color } from '../../../theme';
@@ -10,8 +10,22 @@ import user from "../../../assets/images/exist_user.png"
 
 export const ProfileCard = ({ data, onToggleLike, ShowDetails }) => {
   const navigation = useNavigation();
+  const [like, setLike] = useState(false);
+  const [shortList, setShortList] = useState(false);
+  useEffect(() => {
+    if (data?.profile_liked == 1) {
+      setLike(true)
+    }
+    else if(data?.profile_liked == 0) {
+      setLike(false)
+    }
+    else{
+      setLike(true)
+    }
+  }, [])
   const HandleToggleLike = () => {
     onToggleLike(data?.customer_id, data?.profile_liked === "0");
+    setLike(!like)
   };
 
   return (
@@ -48,7 +62,8 @@ export const ProfileCard = ({ data, onToggleLike, ShowDetails }) => {
         <View style={style.likeView}>
           <Ionicons
             onPress={HandleToggleLike}
-            name={data?.profile_liked ? data?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
+            // name={data?.profile_liked ? data?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
+            name={like ? 'heart-sharp' : 'heart-outline'}
             size={25}
             color={color.dotColor}
           />
