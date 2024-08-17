@@ -28,6 +28,7 @@ export const MartialStatus = ({onPressNext}) => {
               key={item.status}>
               <RNInput
                 disabled={true}
+                editable={false}
                 leftIcon={
                   <CheckBox
                     size={16}

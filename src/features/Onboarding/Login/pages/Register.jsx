@@ -1,17 +1,29 @@
-import { ActivityIndicator, BackHandler, ScrollView, StyleSheet, View } from 'react-native';
-import { Header, RNButton, RNCard, RNInput, RNText } from '../../../../components';
+import {
+  ActivityIndicator,
+  BackHandler,
+  ScrollView,
+  StyleSheet,
+  View,
+} from 'react-native';
+import {
+  Header,
+  RNButton,
+  RNCard,
+  RNInput,
+  RNText,
+} from '../../../../components';
 import {
   color,
   fontFamilyAbel,
   fontFamilyPoppins,
   fontFamilyRob,
 } from '../../../../theme';
-import { Icon, Image } from '@rneui/themed';
-import { useState } from 'react';
+import {Icon, Image} from '@rneui/themed';
+import {useState} from 'react';
 import WeddingAmico from '../../../../assets/images/wedding_amico.png';
 import useRegistration from '../hooks/useRegistration';
-import { AppDimensions } from '../../../../utils/AppDimensions';
-import { Loader } from '../../../../components/Loader/Loader';
+import {AppDimensions} from '../../../../utils/AppDimensions';
+import {Loader} from '../../../../components/Loader/Loader';
 
 export const Register = () => {
   const [isShowPassword, setIsShowPassword] = useState(true);
@@ -30,7 +42,7 @@ export const Register = () => {
     password,
     handleNext,
     handleNavigateToSignIn,
-    validationError
+    validationError,
   } = useRegistration();
 
   return (
@@ -42,16 +54,16 @@ export const Register = () => {
             marginHorizontal: 12,
             marginTop: '4%',
           }}>
-          <View style={{ alignItems: 'center' }}>
+          <View style={{alignItems: 'center'}}>
             <Image
               source={WeddingAmico}
-              style={{ width: 170, height: 170, alignItems: 'center' }}
+              style={{width: 170, height: 170, alignItems: 'center'}}
             />
-            <RNText style={{ fontFamily: fontFamilyAbel[400], fontSize: 20 }}>
+            <RNText style={{fontFamily: fontFamilyAbel[400], fontSize: 20}}>
               Lets’s Get Started!
             </RNText>
             <RNText
-              style={{ fontSize: 12, marginBottom: AppDimensions.boxHeight08 }}>
+              style={{fontSize: 12, marginBottom: AppDimensions.boxHeight08}}>
               Create Your Account
             </RNText>
           </View>
@@ -74,7 +86,7 @@ export const Register = () => {
                 // placeholder="First Name"
                 value={firstName}
                 onChangeText={handleFirstName}
-                containerStyle={{ paddingHorizontal: 14 }}
+                containerStyle={{paddingHorizontal: 14}}
                 errorMessage={validationError?.firstName}
               />
               <RNInput
@@ -82,7 +94,7 @@ export const Register = () => {
                 // placeholder="Last Name"
                 value={lastName}
                 onChangeText={handleLastName}
-                containerStyle={{ paddingHorizontal: 14 }}
+                containerStyle={{paddingHorizontal: 14}}
                 errorMessage={validationError?.lastName}
               />
               <RNInput
@@ -90,7 +102,8 @@ export const Register = () => {
                 // placeholder="Mobile"
                 value={mobile}
                 onChangeText={handleMobileNumber}
-                containerStyle={{ paddingHorizontal: 14 }}
+                keyboardType="phone-pad"
+                containerStyle={{paddingHorizontal: 14}}
                 errorMessage={validationError?.mobile}
               />
               <RNInput
@@ -98,7 +111,7 @@ export const Register = () => {
                 // placeholder="Email"
                 value={email}
                 onChangeText={handleEmail}
-                containerStyle={{ paddingHorizontal: 14 }}
+                containerStyle={{paddingHorizontal: 14}}
                 errorMessage={validationError?.email}
               />
               <RNInput
@@ -107,7 +120,7 @@ export const Register = () => {
                 value={password}
                 onChangeText={handlePassword}
                 secureTextEntry={isShowPassword}
-                containerStyle={{ paddingHorizontal: 14 }}
+                containerStyle={{paddingHorizontal: 14}}
                 rightIcon={
                   <Icon
                     type="material-community"
@@ -129,16 +142,16 @@ export const Register = () => {
               <RNButton disabled={isDisabledButton} onPress={handleNext}>
                 {isLoading == true ? (
                   <ActivityIndicator size={25} color={color.bgColor} />
-                  // "Loading..."
                 ) : (
-                  "Next"
+                  // "Loading..."
+                  'Next'
                 )}
               </RNButton>
             </View>
           </RNCard>
         </View>
-        <View style={{ alignItems: 'center', marginTop: 20 }}>
-          <View style={{ flexDirection: 'row', marginVertical: 10 }}>
+        <View style={{alignItems: 'center', marginTop: 20}}>
+          <View style={{flexDirection: 'row', marginVertical: 10}}>
             <RNText
               style={{
                 fontFamily: fontFamilyPoppins[400],

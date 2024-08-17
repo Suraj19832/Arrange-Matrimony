@@ -1,8 +1,8 @@
-import { useNavigation } from '@react-navigation/native';
-import { useState } from 'react';
-import auth from "@react-native-firebase/auth";
-import { readData } from '../../../../utils/utils';
-import { Alert } from 'react-native';
+import {useNavigation} from '@react-navigation/native';
+import {useState} from 'react';
+import auth from '@react-native-firebase/auth';
+import {readData} from '../../../../utils/utils';
+import {Alert} from 'react-native';
 import Toast from 'react-native-toast-message';
 
 const useRegistration = () => {
@@ -52,45 +52,46 @@ const useRegistration = () => {
   function validateData() {
     const errors = {};
     if (firstName == null) {
-      errors.firstName = "First Name is required";
+      errors.firstName = 'First Name is required';
     }
-    if (firstName == "") {
-      errors.firstName = "First Name is required";
+    if (firstName == '') {
+      errors.firstName = 'First Name is required';
     }
     if (lastName == null) {
-      errors.lastName = "Last Name is required";
+      errors.lastName = 'Last Name is required';
     }
-    if (lastName == "") {
-      errors.lastName = "Last Name is required";
+    if (lastName == '') {
+      errors.lastName = 'Last Name is required';
     }
     if (mobile == null) {
-      errors.mobile = "Mobile number is required";
+      errors.mobile = 'Mobile number is required';
     }
-    if (mobile == "") {
-      errors.mobile = "Mobile number is required";
+    if (mobile == '') {
+      errors.mobile = 'Mobile number is required';
     }
-    if (mobile != "") {
+    if (mobile != '') {
       if (mobile?.length < 10) {
-        errors.mobile = "Mobile number should be 10 digit";
+        errors.mobile = 'Mobile number should be 10 digit';
       }
     }
-    let regEmail = /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
+    let regEmail =
+      /^(([^<>()\[\]\\.,;:\s@"]+(\.[^<>()\[\]\\.,;:\s@"]+)*)|(".+"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$/;
     if (email == null) {
-      errors.email = "Email is required";
+      errors.email = 'Email is required';
     }
-    if (email == "") {
-      errors.email = "Email is required";
+    if (email == '') {
+      errors.email = 'Email is required';
     }
-    if (email != "") {
+    if (email != '') {
       if (!regEmail.test(email)) {
-        errors.email = "Enter valid email";
+        errors.email = 'Enter valid email';
       }
     }
     if (password == null) {
-      errors.password = "Password is required";
+      errors.password = 'Password is required';
     }
-    if (password == "") {
-      errors.password = "Password is required";
+    if (password == '') {
+      errors.password = 'Password is required';
     }
     setValidationError({});
 
@@ -103,36 +104,34 @@ const useRegistration = () => {
     return true;
   }
 
-
   const handleNext = async () => {
     if (validateData() === false) {
       return;
-    }
-    else {
+    } else {
       setIsDisabledButton(false);
-      const martialStatus = await readData("marital_status");
-      const gender = await readData("gender");
+      const martialStatus = await readData('marital_status');
+      const gender = await readData('gender');
       setIsLoading(true);
       let obj = {
         marital_status: martialStatus,
         gender: gender,
         first_name: firstName,
-        middle_name: "",
+        middle_name: '',
         last_name: lastName,
         mobile: mobile,
         email: email,
-        password: password
-      }
+        password: password,
+      };
       auth()
-        .signInWithPhoneNumber(`+91 ${mobile}`)
-        .then((id) => {
+        .signInWithPhoneNumber(`+91${mobile}`)
+        .then(id => {
           if (id) {
             setIsLoading(false);
-            navigation.navigate('OtpVerify', { verificationId: id, data: obj });
+            navigation.navigate('OtpVerify', {verificationId: id, data: obj});
           }
         })
-        .catch((error) => {
-          console.log(error, "<><><><>err")
+        .catch(error => {
+          console.log(error, '<><><><>err');
           // alert(error);
           Toast.show({
             type: 'error',
@@ -165,7 +164,7 @@ const useRegistration = () => {
     handlePassword,
     handleNext,
     handleNavigateToSignIn,
-    validationError
+    validationError,
   };
 };
 export default useRegistration;
