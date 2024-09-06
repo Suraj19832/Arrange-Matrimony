@@ -22,6 +22,7 @@ export const RNButton = props => {
   } = props;
   return (
     <LinearGradient
+    
       colors={
         disabled
           ? [color.buttonDColor1, color.buttonDColor2]
