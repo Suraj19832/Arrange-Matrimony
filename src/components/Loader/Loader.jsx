@@ -33,7 +33,7 @@ const style = StyleSheet.create({
     container1: {
         flex: 1,
         backgroundColor: color.bgColor,
-        // marginTop: Dimensions.get("window").height * 0.4
+        marginBottom:20
     },
     text: {
         fontSize: 20,

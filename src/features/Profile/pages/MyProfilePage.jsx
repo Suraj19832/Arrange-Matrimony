@@ -69,7 +69,7 @@ export const MyProfilePage = () => {
   }, [])
 
   const handlePressed = () => {
-    navigation.navigate("DrawerNavigation")
+    navigation.navigate("BottomNavigation")
   }
 
 

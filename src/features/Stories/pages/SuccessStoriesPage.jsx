@@ -1,4 +1,5 @@
 import {
+  ActivityIndicator,
   BackHandler,
   FlatList,
   Image,
@@ -7,14 +8,14 @@ import {
   TouchableOpacity,
   View,
 } from 'react-native';
-import React, { useEffect, useState } from 'react';
-import { StoryHeaderText, SuccessStoryCard } from '../components';
-import { Header, RNButton, RNText } from '../../../components';
-import { color } from '../../../theme';
+import React, {useEffect, useState} from 'react';
+import {StoryHeaderText, SuccessStoryCard} from '../components';
+import {Header, RNButton, RNText} from '../../../components';
+import {color} from '../../../theme';
 import TwoHeart from '../../../assets/images/two_heart.png';
 import mainApi from '../../../utils/MainApi';
-import { Loader } from '../../../components/Loader/Loader';
-import { useNavigation } from '@react-navigation/native';
+import {Loader} from '../../../components/Loader/Loader';
+import {useNavigation} from '@react-navigation/native';
 
 export const SuccessStoriesPage = () => {
   const [succesStories, setSuccesStories] = useState([]);
@@ -33,9 +34,10 @@ export const SuccessStoriesPage = () => {
 
     const backHandler = BackHandler.addEventListener(
       'hardwareBackPress',
-      backAction
+      backAction,
     );
 
+    
     return () => backHandler.remove();
   }, [navigation]);
 
@@ -47,7 +49,7 @@ export const SuccessStoriesPage = () => {
 
   useEffect(() => {
     SuccessStoriesList(1);
-  }, [])
+  }, []);
 
   const renderLoadMoreButton = () => {
     return (
@@ -55,7 +57,7 @@ export const SuccessStoriesPage = () => {
         {totalDataPrensent < totalCount ? (
           <TouchableOpacity
             onPress={handleLoadMore}
-            style={{ alignItems: 'center' }}>
+            style={{alignItems: 'center', marginBottom: 70, marginTop: 10}}>
             <View
               style={{
                 flexDirection: 'row',
@@ -65,11 +67,20 @@ export const SuccessStoriesPage = () => {
                 paddingVertical: 2,
                 borderRadius: 2,
                 borderColor: color.dotColor,
+                width: 130,
+                justifyContent: 'center',
+                height:36
               }}>
-              <RNText style={{ color: color.dotColor, marginRight: 10 }}>
-                View More
-              </RNText>
-              <Image source={TwoHeart} />
+              {loading == true ? (
+                <ActivityIndicator size={'small'} color={color.dotColor} />
+              ) : (
+                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                  <RNText style={{color: color.dotColor, marginRight: 10}}>
+                    View More
+                  </RNText>
+                  <Image source={TwoHeart} />
+                </View>
+              )}
             </View>
           </TouchableOpacity>
         ) : null}
@@ -77,18 +88,19 @@ export const SuccessStoriesPage = () => {
     );
   };
 
-  const SuccessStoriesList = (page) => {
+  const SuccessStoriesList = page => {
     setLoading(true);
-    mainApi.succesStories({
-      page: page
-    })
-      .then((res) => {
+    mainApi
+      .succesStories({
+        page: page,
+      })
+      .then(res => {
         if (res?.status) {
           setTotalCount(res?.data?.total_count);
           setBatchCount(res?.data?.batch_count);
           if (page === 1) {
             setSuccesStories(res?.data?.item);
-            setTotalDataPrensent(res?.data?.item.length)
+            setTotalDataPrensent(res?.data?.item.length);
           } else {
             setSuccesStories(prevStories => {
               if (page === 1) {
@@ -96,7 +108,7 @@ export const SuccessStoriesPage = () => {
               } else {
                 const updatedData = [...prevStories, ...res?.data?.item];
                 setTotalDataPrensent(updatedData.length);
-                console.log(updatedData.length, "updatedData.length");
+                console.log(updatedData.length, 'updatedData.length');
                 return updatedData;
               }
             });
@@ -105,50 +117,43 @@ export const SuccessStoriesPage = () => {
         }
         setLoading(false);
       })
-      .catch((err) => {
-        console.log(err, "<== errr");
+      .catch(err => {
+        console.log(err, '<== errr');
         setLoading(false);
-      })
-  }
+      });
+  };
 
   const handleBack = () => {
     navigation.navigate('DrawerNavigation');
-  }
-
+  };
 
   return (
     <View style={styles.container}>
-      <Header
-        onPress={handleBack}
+      <Header onPress={handleBack} />
+      <FlatList
+        data={succesStories}
+        keyExtractor={item => item}
+        stickyHeaderIndices={[0]}
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={{paddingBottom: 20}}
+        columnWrapperStyle={{
+          gap: 12,
+          paddingHorizontal: 10,
+          paddingTop: 10,
+        }}
+        ListHeaderComponent={
+          <StoryHeaderText title1="Success" title2="Stories" />
+        }
+        numColumns={2}
+        renderItem={({item, index}) => (
+          <SuccessStoryCard dataLength={10} index={index} data={item} />
+        )}
+        ListFooterComponent={renderLoadMoreButton}
       />
-      {loading == true ? (
-        <Loader />
-      ) : (
-        <FlatList
-          data={succesStories}
-          keyExtractor={item => item}
-          stickyHeaderIndices={[0]}
-          showsVerticalScrollIndicator={false}
-          contentContainerStyle={{ paddingBottom: 20 }}
-          columnWrapperStyle={{
-            gap: 12,
-            paddingHorizontal: 10,
-            paddingTop: 10,
-          }}
-          ListHeaderComponent={
-            <StoryHeaderText title1="Success" title2="Stories" />
-          }
-          numColumns={2}
-          renderItem={({ item, index }) => (
-            <SuccessStoryCard dataLength={10} index={index} data={item} />
-          )}
-          ListFooterComponent={renderLoadMoreButton}
-        />
-      )}
     </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: color.bgColor },
+  container: {flex: 1, backgroundColor: color.bgColor},
 });

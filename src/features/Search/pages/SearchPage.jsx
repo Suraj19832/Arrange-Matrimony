@@ -1,13 +1,22 @@
-import { BackHandler, Dimensions, FlatList, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
-import { color } from '../../../theme';
-import { Header, NormalButton, RNButton } from '../../../components';
-import { useNavigation } from '@react-navigation/native';
+import {
+  BackHandler,
+  Dimensions,
+  FlatList,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {color} from '../../../theme';
+import {Header, NormalButton, RNButton} from '../../../components';
+import {useNavigation} from '@react-navigation/native';
 import RangeSlider from 'rn-range-slider';
-import { Search } from '../components';
+import {Search} from '../components';
 import AntDesign from 'react-native-vector-icons/AntDesign';
 import mainApi from '../../../utils/MainApi';
-
 
 const Height = Dimensions.get('screen').height;
 const Width = Dimensions.get('screen').width;
@@ -18,20 +27,29 @@ const renderRailSelected = () => <View style={styles.railSelected} />;
 const renderLabel = value => <Text style={styles.label}>{value}</Text>;
 const renderNotch = () => <View style={styles.notch} />;
 
+const maritalStatus = [
+  'Unmarried',
+  'Divorced',
+  'Widow / Widower',
+  'Awaiting divorce',
+  'Any',
+];
+
 export const SearchPage = () => {
   const navigation = useNavigation();
   const [low, setLow] = useState(0);
   const [high, setHigh] = useState(100);
   const [showCastDropdown, setShowCastDropdown] = useState(false);
   const [showReligionDropdown, setShowReligionDropdown] = useState(false);
-  const [selectedCaste, setSelectedCaste] = useState("");
-  const [selectedCasteId, setSelectedCasteId] = useState("");
-  const [selectedReligion, setSelectedReligion] = useState("");
-  const [selectedReligionId, setSelectedReligionId] = useState("");
+  const [selectedCaste, setSelectedCaste] = useState('');
+  const [selectedCasteId, setSelectedCasteId] = useState('');
+  const [selectedReligion, setSelectedReligion] = useState('');
+  const [selectedReligionId, setSelectedReligionId] = useState('');
   const [casteList, setCasteList] = useState([]);
   const [religionList, setReligionList] = useState([]);
   const [selectedItems, setSelectedItems] = useState([]);
-
+  const [maritalStatusDropdown, setMaritalStatusDropdown] = useState(false);
+  const [selectedMaritalStatus, setSelectedMaritalStatus] = useState('');
 
   // const handleSelectItem = (label) => {
   //   setSelectedItems((prevSelectedItems) => {
@@ -43,23 +61,25 @@ export const SearchPage = () => {
   //   });
   // };
 
-  const handleSelectItem = (label) => {
-    if (label === "All") {
-      setSelectedItems((prevSelectedItems) => {
-        if (prevSelectedItems.includes("All")) {
+  const handleSelectItem = label => {
+    if (label === 'All') {
+      setSelectedItems(prevSelectedItems => {
+        if (prevSelectedItems.includes('All')) {
           return [];
         } else {
-          return professions.map((item) => item.label);
+          return professions.map(item => item.label);
         }
       });
     } else {
-      setSelectedItems((prevSelectedItems) => {
+      setSelectedItems(prevSelectedItems => {
         if (prevSelectedItems.includes(label)) {
-          return prevSelectedItems.filter((item) => item !== label && item !== "All");
+          return prevSelectedItems.filter(
+            item => item !== label && item !== 'All',
+          );
         } else {
           const updatedSelection = [...prevSelectedItems, label];
           if (updatedSelection.length === professions.length - 1) {
-            return ["All", ...updatedSelection];
+            return ['All', ...updatedSelection];
           } else {
             return updatedSelection;
           }
@@ -68,14 +88,12 @@ export const SearchPage = () => {
     }
   };
 
-
   const professions = [
-    { id: '1', label: 'All' },
-    { id: '2', label: 'Business' },
-    { id: '3', label: 'Private' },
-    { id: '4', label: 'Government' },
+    {id: '1', label: 'All'},
+    {id: '2', label: 'Business'},
+    {id: '3', label: 'Private'},
+    {id: '4', label: 'Government'},
   ];
-
 
   const handleSearch = () => {
     // console.log(selectedItems.includes("All")
@@ -87,43 +105,46 @@ export const SearchPage = () => {
         caste_id: selectedCasteId,
         min_age: low,
         max_age: high,
-        profession: selectedItems.includes("All")
-          ? professions.filter(item => item.label !== "All").map(item => item.label)
-          : selectedItems
-      }
+        profession: selectedItems.includes('All')
+          ? professions
+              .filter(item => item.label !== 'All')
+              .map(item => item.label)
+          : selectedItems,
+        maritial_status: selectedMaritalStatus,
+      },
     });
-  }
-
+  };
 
   useEffect(() => {
     casteListing();
     religionListing();
-  }, [])
-
+  }, []);
 
   const casteListing = () => {
-    mainApi.casteListing()
-      .then((res) => {
-        setCasteList(res?.data)
+    mainApi
+      .casteListing()
+      .then(res => {
+        setCasteList(res?.data);
       })
-      .catch((err) => {
+      .catch(err => {
         console.log(err);
-      })
-  }
+      });
+  };
 
   const religionListing = () => {
-    mainApi.religionListing()
-      .then((res) => {
-        setReligionList(res?.data)
+    mainApi
+      .religionListing()
+      .then(res => {
+        setReligionList(res?.data);
       })
-      .catch((err) => {
+      .catch(err => {
         console.log(err);
-      })
-  }
+      });
+  };
 
   const handlePressed = () => {
-    navigation.navigate("DrawerNavigation")
-  }
+    navigation.navigate('DrawerNavigation');
+  };
   useEffect(() => {
     const backAction = () => {
       navigation.navigate('DrawerNavigation');
@@ -132,20 +153,15 @@ export const SearchPage = () => {
 
     const backHandler = BackHandler.addEventListener(
       'hardwareBackPress',
-      backAction
+      backAction,
     );
 
     return () => backHandler.remove();
   }, [navigation]);
 
-
   return (
     <View style={styles.container}>
-      <Header
-        title={'Search'}
-        isBorderLine
-        onPress={handlePressed}
-      />
+      <Header title={'Search'} isBorderLine onPress={handlePressed} />
       <ScrollView contentContainerStyle={styles.scrollViewContent}>
         <View style={styles.mainSecondDiv}>
           <View style={styles.cardMainDiv}>
@@ -174,29 +190,35 @@ export const SearchPage = () => {
             />
           </View>
 
-          <View style={[styles.cardMainDiv, { marginBottom: 5, marginTop: 20 }]}>
+          <View style={[styles.cardMainDiv, {marginBottom: 5, marginTop: 20}]}>
             <Text style={styles.textLabel}>Caste</Text>
-            <TouchableOpacity style={styles.dropDowmMainDiv}
+            <TouchableOpacity
+              style={styles.dropDowmMainDiv}
               onPress={() => {
-                setShowCastDropdown(!showCastDropdown)
-              }}
-            >
-              <Text style={[styles.textDesp, {
-                marginBottom: 0
-              }]}>{selectedCaste != "" ? selectedCaste : "-- Select --"}</Text>
+                setShowCastDropdown(!showCastDropdown);
+              }}>
+              <Text
+                style={[
+                  styles.textDesp,
+                  {
+                    marginBottom: 0,
+                  },
+                ]}>
+                {selectedCaste != '' ? selectedCaste : '-- Select --'}
+              </Text>
               {showCastDropdown ? (
                 <AntDesign
                   name="caretup"
                   size={20}
                   color={color.redColor}
-                  style={{ paddingLeft: 10 }}
+                  style={{paddingLeft: 10}}
                 />
               ) : (
                 <AntDesign
                   name="caretdown"
                   size={20}
                   color={color.redColor}
-                  style={{ paddingLeft: 10 }}
+                  style={{paddingLeft: 10}}
                 />
               )}
             </TouchableOpacity>
@@ -205,16 +227,18 @@ export const SearchPage = () => {
             <View style={styles.dropdown}>
               <FlatList
                 data={casteList}
-                renderItem={({ item }) => {
+                renderItem={({item}) => {
                   return (
                     <Text
                       onPress={() => {
                         setSelectedCaste(item?.caste_name);
-                        setSelectedCasteId(item?.caste_id)
-                        setShowCastDropdown(false)
+                        setSelectedCasteId(item?.caste_id);
+                        setShowCastDropdown(false);
                       }}
-                      style={styles.dropdownItem}>{item?.caste_name}</Text>
-                  )
+                      style={styles.dropdownItem}>
+                      {item?.caste_name}
+                    </Text>
+                  );
                 }}
                 keyExtractor={item => item?.caste_id.toString()}
                 nestedScrollEnabled
@@ -222,30 +246,36 @@ export const SearchPage = () => {
             </View>
           ) : null}
 
-          <View style={[styles.cardMainDiv, { marginBottom: 5, marginTop: 20 }]}>
+          <View style={[styles.cardMainDiv, {marginBottom: 5, marginTop: 20}]}>
             <Text style={styles.textLabel}>Religion</Text>
 
             <TouchableOpacity
               onPress={() => {
-                setShowReligionDropdown(!showReligionDropdown)
+                setShowReligionDropdown(!showReligionDropdown);
               }}
               style={styles.dropDowmMainDiv}>
-              <Text style={[styles.textDesp, {
-                marginBottom: 0
-              }]}>{selectedReligion != "" ? selectedReligion : "-- Select --"}</Text>
+              <Text
+                style={[
+                  styles.textDesp,
+                  {
+                    marginBottom: 0,
+                  },
+                ]}>
+                {selectedReligion != '' ? selectedReligion : '-- Select --'}
+              </Text>
               {showReligionDropdown ? (
                 <AntDesign
                   name="caretup"
                   size={20}
                   color={color.redColor}
-                  style={{ paddingLeft: 10 }}
+                  style={{paddingLeft: 10}}
                 />
               ) : (
                 <AntDesign
                   name="caretdown"
                   size={20}
                   color={color.redColor}
-                  style={{ paddingLeft: 10 }}
+                  style={{paddingLeft: 10}}
                 />
               )}
             </TouchableOpacity>
@@ -255,41 +285,109 @@ export const SearchPage = () => {
             <View style={styles.dropdown}>
               <FlatList
                 data={religionList}
-                renderItem={({ item }) => {
+                renderItem={({item}) => {
                   return (
                     <Text
                       onPress={() => {
                         setSelectedReligion(item?.religion_name);
                         setSelectedReligionId(item?.religion_id);
-                        setShowReligionDropdown(false)
+                        setShowReligionDropdown(false);
                       }}
-                      style={styles.dropdownItem}>{item?.religion_name}</Text>
-                  )
+                      style={styles.dropdownItem}>
+                      {item?.religion_name}
+                    </Text>
+                  );
                 }}
                 keyExtractor={item => item?.religion_id.toString()}
                 nestedScrollEnabled
               />
             </View>
           ) : null}
+          {/* material status*/}
+          <View style={[styles.cardMainDiv, {marginBottom: 5, marginTop: 20}]}>
+            <Text style={styles.textLabel}>Marital Status</Text>
 
-          <View style={[styles.cardMainDiv, { marginTop: 20 }]}>
+            <TouchableOpacity
+              onPress={() => {
+                setMaritalStatusDropdown(!maritalStatusDropdown);
+              }}
+              style={styles.dropDowmMainDiv}>
+              <Text
+                style={[
+                  styles.textDesp,
+                  {
+                    marginBottom: 0,
+                  },
+                ]}>
+                {selectedMaritalStatus != ''
+                  ? selectedMaritalStatus
+                  : '-- Select --'}
+              </Text>
+              {maritalStatusDropdown ? (
+                <AntDesign
+                  name="caretup"
+                  size={20}
+                  color={color.redColor}
+                  style={{paddingLeft: 10}}
+                />
+              ) : (
+                <AntDesign
+                  name="caretdown"
+                  size={20}
+                  color={color.redColor}
+                  style={{paddingLeft: 10}}
+                />
+              )}
+            </TouchableOpacity>
+          </View>
+
+          {maritalStatusDropdown ? (
+            <View style={styles.dropdown}>
+              <FlatList
+                data={maritalStatus}
+                renderItem={({item}) => {
+                  return (
+                    <Text
+                      onPress={() => {
+                        setSelectedMaritalStatus(item);
+                        setMaritalStatusDropdown(false);
+                      }}
+                      style={styles.dropdownItem}>
+                      {item}
+                    </Text>
+                  );
+                }}
+                keyExtractor={item => item.toString()}
+                nestedScrollEnabled
+              />
+            </View>
+          ) : null}
+
+          {/* end */}
+
+          <View style={[styles.cardMainDiv, {marginTop: 20}]}>
             <Text style={styles.textLabel}>Profession</Text>
 
             <FlatList
               style={styles.professionList}
               data={professions}
               horizontal
-              renderItem={({ item }) => {
+              renderItem={({item}) => {
                 const isSelected = selectedItems.includes(item.label);
                 return (
                   <TouchableOpacity
-                    onPress={() => handleSelectItem(item.label)}
-                  >
-                    <Text style={[styles.tagText, isSelected && styles.activeTagText]}>{item.label}</Text>
+                    onPress={() => handleSelectItem(item.label)}>
+                    <Text
+                      style={[
+                        styles.tagText,
+                        isSelected && styles.activeTagText,
+                      ]}>
+                      {item.label}
+                    </Text>
                   </TouchableOpacity>
-                )
+                );
               }}
-              keyExtractor={(item) => item.id}
+              keyExtractor={item => item.id}
               contentContainerStyle={styles.professionListContainer}
             />
           </View>
@@ -297,7 +395,6 @@ export const SearchPage = () => {
           <View style={styles.searchButtonContainer}>
             <RNButton onPress={handleSearch}>Search</RNButton>
           </View>
-
         </View>
       </ScrollView>
     </View>
@@ -314,7 +411,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   mainSecondDiv: {
-    marginBottom: "25%",
+    marginBottom: '25%',
     marginTop: 10,
     margin: 5,
     elevation: 5,
@@ -358,25 +455,25 @@ const styles = StyleSheet.create({
   textLabel: {
     color: color.grey,
     marginBottom: 10,
-    fontSize: 16
+    fontSize: 16,
   },
   textDesp: {
     color: color.textBlackColor,
     marginBottom: 10,
-    fontSize: 16
+    fontSize: 16,
   },
   minMaxAge: {
-    flexDirection: "row",
-    justifyContent: "space-between"
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   dropDowmMainDiv: {
-    flexDirection: "row",
-    justifyContent: "space-between",
-    alignItems: "center",
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
     backgroundColor: color.greyTertiary,
     paddingHorizontal: 15,
     paddingVertical: 10,
-    borderRadius: 5
+    borderRadius: 5,
   },
   dropdown: {
     backgroundColor: color.bgColor,
@@ -384,11 +481,11 @@ const styles = StyleSheet.create({
     elevation: 4,
     borderRadius: 10,
     padding: 10,
-    height: 200
+    height: 200,
   },
   dropdownItem: {
     color: color.textBlackColor,
-    padding: 10
+    padding: 10,
   },
   tagText: {
     color: color.textBlackColor,
@@ -398,11 +495,11 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 10,
     fontSize: 16,
-    marginRight: 10
+    marginRight: 10,
   },
   activeTagText: {
     backgroundColor: color.dotColor,
-    color: color.textWhiteColor
+    color: color.textWhiteColor,
   },
   tagContainer: {
     flexDirection: 'row',
@@ -411,15 +508,14 @@ const styles = StyleSheet.create({
   professionList: {
     backgroundColor: color.greyTertiary,
     padding: 10,
-    borderRadius: 5
+    borderRadius: 5,
   },
   professionListContainer: {
-    flexDirection: "row",
-    justifyContent: "space-between"
+    flexDirection: 'row',
+    justifyContent: 'space-between',
   },
   searchButtonContainer: {
-    width: "40%",
-    marginLeft: "30%",
+    width: '40%',
+    marginLeft: '30%',
   },
 });
-

@@ -1,33 +1,38 @@
-import { Image, ImageBackground, StyleSheet, Text, View } from 'react-native';
-import React, { useEffect, useState } from 'react';
-import { RNText } from '../../components';
-import { IMAGE_URL } from '../../utils/urls';
-import { color } from '../../theme';
-import { Icon } from '@rneui/themed';
+import {Image, ImageBackground, StyleSheet, Text, View} from 'react-native';
+import React, {useEffect, useState} from 'react';
+import {RNText} from '../../components';
+import {IMAGE_URL} from '../../utils/urls';
+import {color} from '../../theme';
+import {Icon} from '@rneui/themed';
 import Logo from '../../assets/icons/logo.png';
 import moment from 'moment';
 import * as Progress from 'react-native-progress';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
 import mainApi from '../../utils/MainApi';
-import { FirstLetterUppercase } from '../../utils/utils';
-import user from "../../assets/images/exist_user.png"
+import {FirstLetterUppercase} from '../../utils/utils';
+import user from '../../assets/images/exist_user.png';
+import {ImageSlider} from 'react-native-image-slider-banner';
 
-
-export const ProfileCard = ({ DataList, onToggleLike, isDate, officeTag }) => {
+export const ProfileCard = ({DataList, onToggleLike, isDate, officeTag}) => {
+  console.log(DataList, '<<<<<<<<<<<<<<<');
   const [like, setLike] = useState(false);
   const [shortList, setShortList] = useState(false);
+  // const [picture1, setPicture1] = useState("");
+  // const [picture2, setPicture2] = useState("");
+  // const [picture3, setPicture3] = useState("");
+  const picture1 = DataList?.picture1;
+  const picture2 = DataList?.picture2;
+  const picture3 = DataList?.picture3;
   useEffect(() => {
     if (DataList?.profile_liked == 1) {
-      setLike(true)
+      setLike(true);
+    } else if (DataList?.profile_liked == 0) {
+      setLike(false);
+    } else {
+      setLike(true);
     }
-    else if(DataList?.profile_liked == 0) {
-      setLike(false)
-    }
-    else{
-      setLike(true)
-    }
-  }, [])
+  }, []);
 
   // const HandleToggleLike = () => {
   //   setLike(!like);
@@ -52,18 +57,18 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate, officeTag }) => {
   // }
 
   const HandleToggleLike = () => {
-    onToggleLike(DataList?.customer_id, DataList?.profile_liked === "0");
+    onToggleLike(DataList?.customer_id, DataList?.profile_liked === '0');
     setLike(!like);
   };
 
   const HandleToggleShortList = () => {
-    setShortList(!shortList)
-  }
+    setShortList(!shortList);
+  };
 
   return (
     <View style={styles.container}>
+      
       <Image
-        // resizeMode="contain"
         source={
           DataList?.picture1 != "" ?
             {
@@ -86,23 +91,31 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate, officeTag }) => {
       </View>
 
       <View style={styles.innerContainer}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-          <View style={{
-            width: "55%",
-            flexWrap: "wrap",
-          }}>
-            <View style={{ flexDirection: 'row' }}>
-              <RNText size={18} fontWeight={600} style={{
-                // width:"50%"
-              }}>
-                {FirstLetterUppercase(DataList?.first_name)} {FirstLetterUppercase(DataList?.middle_name)} {FirstLetterUppercase(DataList?.last_name)}
+        <View style={{flexDirection: 'row', justifyContent: 'space-between'}}>
+          <View
+            style={{
+              width: '55%',
+              flexWrap: 'wrap',
+            }}>
+            <View style={{flexDirection: 'row'}}>
+              <RNText
+                size={18}
+                fontWeight={600}
+                style={
+                  {
+                    // width:"50%"
+                  }
+                }>
+                {FirstLetterUppercase(DataList?.first_name)}{' '}
+                {FirstLetterUppercase(DataList?.middle_name)}{' '}
+                {FirstLetterUppercase(DataList?.last_name)}
               </RNText>
-              {DataList?.mode == "offline" && (
+              {DataList?.mode == 'offline' && (
                 <Icon
                   name="check-decagram"
                   type="material-community"
                   color={color.green}
-                  style={{ marginLeft: 5 }}
+                  style={{marginLeft: 5}}
                 />
               )}
             </View>
@@ -115,17 +128,23 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate, officeTag }) => {
                   {DataList?.servicetype} {DataList?.business_type}
                 </RNText>
                 <RNText size={13} fontWeight={600}>
-                  Age : {DataList?.age ? `${DataList?.age} Years` : ""}
+                  Age : {DataList?.age ? `${DataList?.age} Years` : ''}
                 </RNText>
               </View>
             )}
           </View>
-          <View style={{
-            width: "35%"
-          }}>
+          <View
+            style={{
+              width: '35%',
+            }}>
             {isDate == true ? (
-              <RNText style={{ textAlign: 'right', marginBottom: 10 }} fontWeight={600} size={12}>
-                {DataList?.add_date ? moment(DataList?.add_date).format('DD.MM.YYYY') : ""}
+              <RNText
+                style={{textAlign: 'right', marginBottom: 10}}
+                fontWeight={600}
+                size={12}>
+                {DataList?.add_date
+                  ? moment(DataList?.add_date).format('DD.MM.YYYY')
+                  : ''}
               </RNText>
             ) : null}
             {DataList?.probability != null ? (
@@ -138,7 +157,7 @@ export const ProfileCard = ({ DataList, onToggleLike, isDate, officeTag }) => {
                   paddingBottom: 10,
                   marginTop: isDate == true ? 8 : 30,
                   alignItems: 'center',
-                  borderRadius: 5
+                  borderRadius: 5,
                 }}>
                 <RNText size={10}>Probablity {DataList?.probability}%</RNText>
                 <Progress.Bar
@@ -171,7 +190,7 @@ const styles = StyleSheet.create({
     width: '100%',
     borderTopRightRadius: 10,
     borderTopLeftRadius: 10,
-    objectFit: "contain"
+    objectFit: 'contain',
   },
   innerContainer: {
     borderTopRightRadius: 10,
@@ -200,9 +219,9 @@ const styles = StyleSheet.create({
     width: 40,
     borderRadius: 20,
     backgroundColor: color.bgColor,
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center"
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
   },
   shortlistView: {
     position: 'absolute',
@@ -212,8 +231,8 @@ const styles = StyleSheet.create({
     width: 40,
     borderRadius: 20,
     backgroundColor: color.bgColor,
-    flexDirection: "row",
-    justifyContent: "center",
-    alignItems: "center"
-  }
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+  },
 });

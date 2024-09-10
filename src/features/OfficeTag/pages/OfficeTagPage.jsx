@@ -285,7 +285,7 @@ export const OfficeTagPage = ({ route }) => {
                 paddingHorizontal: 8,
                 paddingVertical: 2,
                 borderRadius: 2,
-                borderColor: color.dotColor,
+                borderColor: color.dotColor,marginBottom:20
               }}>
               <RNText style={{ color: color.dotColor, marginRight: 10 }}>
                 View More

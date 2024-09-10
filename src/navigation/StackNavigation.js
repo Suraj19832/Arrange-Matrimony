@@ -101,7 +101,7 @@ const MainStack = () => (
     <Stack.Screen name="SearchResultPage" component={SearchResultPage} />
     <Stack.Screen name="FullScreenImage" component={FullScreenImage} />
     <Stack.Screen name="OfficeTagPage" component={OfficeTagPage} />
-    <Stack.Screen name="ProfileRequest" component={ProfileRequest} />
+    <Stack.Screen name="ProfileRequest" component={ProfileRequest} />  
   </Stack.Navigator>
 );
 

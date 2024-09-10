@@ -1,4 +1,4 @@
-import { FlatList, StyleSheet, Image, TouchableOpacity, View, BackHandler } from 'react-native';
+import { FlatList, StyleSheet, Image, TouchableOpacity, View, BackHandler, ActivityIndicator } from 'react-native';
 import React, { useEffect, useState } from 'react';
 import { LatestStoriesCard, StoryHeaderText } from '../components';
 import { color, fontFamilyRob } from '../../../theme';
@@ -44,6 +44,7 @@ export const LatestStoriesPage = () => {
 
   const renderLoadMoreButton = () => {
     return (
+
       <>
         {totalDataPrensent < totalCount ? (
           <TouchableOpacity
@@ -58,11 +59,20 @@ export const LatestStoriesPage = () => {
                 paddingVertical: 2,
                 borderRadius: 2,
                 borderColor: color.dotColor,
+                width: 130,
+                justifyContent: 'center',
+                height:36
               }}>
-              <RNText style={{ color: color.dotColor, marginRight: 10 }}>
-                View More
-              </RNText>
-              <Image source={TwoHeart} />
+              {loading == true ? (
+                <ActivityIndicator size={'small'} color={color.dotColor} />
+              ) : (
+                <View style={{flexDirection: 'row', alignItems: 'center'}}>
+                  <RNText style={{color: color.dotColor, marginRight: 10}}>
+                    View More
+                  </RNText>
+                  <Image source={TwoHeart} />
+                </View>
+              )}
             </View>
           </TouchableOpacity>
         ) : null}
@@ -115,9 +125,6 @@ export const LatestStoriesPage = () => {
       <Header
         onPress={handlePressed}
       />
-      {loading == true ? (
-        <Loader />
-      ) : (
         <FlatList
           data={latestStories}
           keyExtractor={item => item}
@@ -132,7 +139,6 @@ export const LatestStoriesPage = () => {
           )}
           ListFooterComponent={renderLoadMoreButton}
         />
-      )}
     </View>
   );
 };

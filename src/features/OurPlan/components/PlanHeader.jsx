@@ -11,11 +11,11 @@ export const PlanHeader = () => {
   return (
     <ImageBackground source={BgImage} style={{height: 60}}>
       <View style={styles.headerContainer}>
-        <View style={{flex: 0.1}}>
+        <View style={{flex: 0.1,marginLeft:10}}>
           <Icon
             name="chevron-left"
             color={color.bgColor}
-            size={32}
+            size={28}
             onPress={() => navigation.goBack()}
           />
         </View>
