@@ -34,6 +34,7 @@ export const SearchResultPage = ({route}) => {
 
   useEffect(() => {
     SearchResultsListing(1);
+    console.log("lk")
   }, []);
 
   const handleLoadMore = () => {
@@ -74,6 +75,7 @@ export const SearchResultPage = ({route}) => {
       .then(response => response.json())
       .then(res => {
         if (res?.status === true) {
+          console.log(res,">>>>>>>>>>>>>")
           setTotalCount(res?.data?.total_count);
           setBatchCount(res?.data?.batch_count);
           if (page === 1) {

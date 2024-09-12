@@ -21,9 +21,10 @@ export const StatementCard = ({ data }) => {
           <RNText fontWeight={600} size={21} style={{ paddingBottom: 4,width:"80%" }}>
             {FirstLetterUppercase(data?.first_name)} {FirstLetterUppercase(data?.middle_name)} {FirstLetterUppercase(data?.last_name)}
           </RNText>
-          <RNText size={12} fontWeight={600} style={{ paddingBottom: 4 }}>
+          {/* removed phone number from profile statement */}
+          {/* <RNText size={12} fontWeight={600} style={{ paddingBottom: 4 }}>
             {data?.mobile_no}
-          </RNText>
+          </RNText> */}
           <RNText
             size={12}
             fontWeight={600}

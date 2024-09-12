@@ -147,6 +147,7 @@ export const YouLikeSomeonePage = () => {
           )}
         </>
       )}
+      
     </View>
   );
 };
