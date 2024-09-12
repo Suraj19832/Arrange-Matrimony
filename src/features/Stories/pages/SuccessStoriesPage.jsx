@@ -37,7 +37,6 @@ export const SuccessStoriesPage = () => {
       backAction,
     );
 
-    
     return () => backHandler.remove();
   }, [navigation]);
 
@@ -50,6 +49,10 @@ export const SuccessStoriesPage = () => {
   useEffect(() => {
     SuccessStoriesList(1);
   }, []);
+
+  useEffect(() => {
+    setTotalDataPrensent(succesStories?.length);
+  }, [succesStories]);
 
   const renderLoadMoreButton = () => {
     return (
@@ -69,7 +72,7 @@ export const SuccessStoriesPage = () => {
                 borderColor: color.dotColor,
                 width: 130,
                 justifyContent: 'center',
-                height:36
+                height: 36,
               }}>
               {loading == true ? (
                 <ActivityIndicator size={'small'} color={color.dotColor} />
@@ -102,17 +105,21 @@ export const SuccessStoriesPage = () => {
             setSuccesStories(res?.data?.item);
             setTotalDataPrensent(res?.data?.item.length);
           } else {
-            setSuccesStories(prevStories => {
-              if (page === 1) {
-                return res?.data?.item;
-              } else {
-                const updatedData = [...prevStories, ...res?.data?.item];
-                setTotalDataPrensent(updatedData.length);
-                console.log(updatedData.length, 'updatedData.length');
-                return updatedData;
-              }
-            });
-            // setSuccesStories((prevStories) => [...prevStories, ...res?.data?.item]);
+            
+            // setSuccesStories(prevStories => {
+            // if (page === 1) {
+            //   return res?.data?.item;
+            // } else {
+            //   const updatedData = [...prevStories, ...res?.data?.item];
+            //   setTotalDataPrensent(updatedData.length);
+            //   console.log(updatedData.length, 'updatedData.length');
+            //   return updatedData;
+            // }
+            // });
+            setSuccesStories(prevStories => [
+              ...prevStories,
+              ...res?.data?.item,
+            ]);
           }
         }
         setLoading(false);
@@ -132,7 +139,7 @@ export const SuccessStoriesPage = () => {
       <Header onPress={handleBack} />
       <FlatList
         data={succesStories}
-        keyExtractor={item => item}
+        keyExtractor={item => item?.id}
         stickyHeaderIndices={[0]}
         showsVerticalScrollIndicator={false}
         contentContainerStyle={{paddingBottom: 20}}
@@ -145,9 +152,9 @@ export const SuccessStoriesPage = () => {
           <StoryHeaderText title1="Success" title2="Stories" />
         }
         numColumns={2}
-        renderItem={({item, index}) => (
-          <SuccessStoryCard dataLength={10} index={index} data={item} />
-        )}
+        renderItem={({item, index}) => {
+          return <SuccessStoryCard dataLength={10} index={index} data={item} />;
+        }}
         ListFooterComponent={renderLoadMoreButton}
       />
     </View>

@@ -15,7 +15,8 @@ import {MenuPage} from '../features/Menu/pages';
 import MenuIcon from '../assets/icons/menu_icon.png';
 import ProfileIcon from '../assets/icons/profile_icon.png';
 import StoryIcon from '../assets/icons/ss_story.png';
-import { SearchPage } from '../features/Search';
+import {SearchPage} from '../features/Search';
+import AsyncStorage from '@react-native-async-storage/async-storage';
 const BottomStack = createBottomTabNavigator();
 const BottomNavigation = () => {
   return (
@@ -32,8 +33,8 @@ const BottomNavigation = () => {
           bottom: 0,
           // marginHorizontal: 10,
           // borderRadius: 10,
-          borderTopLeftRadius:15,
-          borderTopRightRadius:15,
+          borderTopLeftRadius: 15,
+          borderTopRightRadius: 15,
           minHeight: 66,
           elevation: 2,
           shadowColor: color.redTertiary,
@@ -75,6 +76,9 @@ const BottomNavigation = () => {
             <HeartIcon name="account" focused={focused} />
           ),
         }}
+        listeners={{tabPress:e=>{
+          AsyncStorage.setItem("label","bottomTab")
+        }}}
       />
       <BottomStack.Screen
         name="Apps"

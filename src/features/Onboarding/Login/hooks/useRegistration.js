@@ -105,6 +105,7 @@ const useRegistration = () => {
   }
 
   const handleNext = async () => {
+    
     if (validateData() === false) {
       return;
     } else {
@@ -122,26 +123,27 @@ const useRegistration = () => {
         email: email,
         password: password,
       };
-      auth()
-        .signInWithPhoneNumber(`+91${mobile}`)
-        .then(id => {
-          if (id) {
-            setIsLoading(false);
-            navigation.navigate('OtpVerify', {verificationId: id, data: obj});
-          }
-        })
-        .catch(error => {
-          console.log(error, '<><><><>err');
-          // alert(error);
-          Toast.show({
-            type: 'error',
-            text1: error,
-            visibilityTime: 4000,
-            position: 'top', // 'top' or 'bottom'
-            topOffset: 30,
-            // text2: 'This is some something 👋'
-          });
-        });
+      navigation.navigate('OtpVerify', {verificationId: "test", data: obj});
+      // auth()
+      //   .signInWithPhoneNumber(`+91${mobile}`)
+      //   .then(id => {
+      //     if (id) {
+      //       setIsLoading(false);
+      //       navigation.navigate('OtpVerify', {verificationId: id, data: obj});
+      //     }
+      //   })
+      //   .catch(error => {
+      //     console.log(error, '<><><><>err');
+      //     // alert(error);
+      //     Toast.show({
+      //       type: 'error',
+      //       text1: error,
+      //       visibilityTime: 4000,
+      //       position: 'top', // 'top' or 'bottom'
+      //       topOffset: 30,
+      //       // text2: 'This is some something 👋'
+      //     });
+      //   });
       // navigation.navigate('LoginWithPassword', { data: obj });
     }
   };

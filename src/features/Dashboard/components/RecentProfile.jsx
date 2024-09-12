@@ -34,7 +34,7 @@ const navigation = useNavigation();
         horizontal={true}
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ backgroundColor: color.bgColor }}
-        keyExtractor={keyRecent => keyRecent}
+        keyExtractor={(keyRecent,index) => index}
         data={data}
         renderItem={({ item }) => {
           return (

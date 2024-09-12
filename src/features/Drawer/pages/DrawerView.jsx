@@ -16,6 +16,8 @@ import { useNavigation } from '@react-navigation/native';
 import { LogoutModal } from '../components/LogoutModal';
 import { clearUserData } from '../../../utils/utils';
 import { AppContext } from '../../../config/AppContext';
+import AsyncStorage from '@react-native-async-storage/async-storage';
+
 const DrawerItems = [
   {
     id: 1,
@@ -138,6 +140,8 @@ export const DrawerView = props => {
                 setLogoutModal(true);
                 setSelectedIndex(index);
                 return;
+              }else if(item.screenName === 'MyProfilePage'){
+                AsyncStorage.setItem("label","drawerTab")
               }
               navigation.navigate(item.screenName, { screenName: item.screenName });
               setSelectedIndex(index);
