@@ -14,6 +14,7 @@ import { FirstLetterUppercase } from '../../../utils/utils';
 import { useNavigation } from '@react-navigation/native';
 
 export const ProfileDetailsCard = ({ profileId }) => {
+  // console.log(object)
   const navigation = useNavigation();
   const [profileDetails, setProfileDetails] = useState([]);
   const [shortList, setShortList] = useState(false);
@@ -35,6 +36,8 @@ export const ProfileDetailsCard = ({ profileId }) => {
   useEffect(() => {
     ProfileDetails();
   }, [])
+
+  
 
   const ProfileDetails = () => {
     setLoading(true);
@@ -181,6 +184,17 @@ export const ProfileDetailsCard = ({ profileId }) => {
                 )}
               </View>
             </View>
+            <View style={{
+              flexDirection: "row",
+              alignItems: "center"
+            }}>
+              <RNText size={14} fontWeight={600}>
+                Customer Id :
+              </RNText>
+              <RNText size={14} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
+                {profileDetails?.customer_id}
+              </RNText>
+            </View>
             <View style={styles.mainYellowDiv}>
               <View>
                 <RNText size={14} fontWeight={600}>
@@ -212,17 +226,6 @@ export const ProfileDetailsCard = ({ profileId }) => {
                   {profileDetails?.weight}
                 </RNText>
               </View>
-            </View>
-            <View style={{
-              flexDirection: "row",
-              alignItems: "center"
-            }}>
-              <RNText size={13} fontWeight={600}>
-                Customer Id :
-              </RNText>
-              <RNText size={13} fontWeight={600} style={{ marginLeft: 5, color: color.textDeepGrey }}>
-                {profileDetails?.customer_id}
-              </RNText>
             </View>
             <View style={{
               flexDirection: "row",

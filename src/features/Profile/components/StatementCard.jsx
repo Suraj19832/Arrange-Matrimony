@@ -7,6 +7,7 @@ import {FirstLetterUppercase} from '../../../utils/utils';
 import moment from 'moment';
 
 export const StatementCard = ({data}) => {
+  console.log(data?.customer_id,">>>>>>>>>>>>>>????")
   const dateValidation = date => {
     if (date === '0000-00-00') {
       return '';
@@ -33,9 +34,9 @@ export const StatementCard = ({data}) => {
             {FirstLetterUppercase(data?.last_name)}
           </RNText>
           {/* removed phone number from profile statement */}
-          {/* <RNText size={12} fontWeight={600} style={{ paddingBottom: 4 }}>
-            {data?.mobile_no}
-          </RNText> */}
+          <RNText size={12} fontWeight={600} style={{ paddingBottom: 4 }}>
+            Customer Id : {data?.customer_id}
+          </RNText>
           <RNText
             size={12}
             fontWeight={600}
