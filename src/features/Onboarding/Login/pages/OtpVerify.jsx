@@ -111,14 +111,6 @@ export const OtpVerify = ({ route }) => {
                 </RNText>
               )}
             />
-            {/* <RNText
-              fontWeight={700}
-              size={14}
-              style={{ marginVertical: 20, color: color.dotColor }}
-              onPress={HandleResendOtp}
-            >
-              Resend OTP
-            </RNText> */}
             {showResend ? (
               <RNText
                 fontWeight={700}
