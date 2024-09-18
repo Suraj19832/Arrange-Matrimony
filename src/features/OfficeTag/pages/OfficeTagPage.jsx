@@ -378,9 +378,9 @@ export const OfficeTagPage = ({ route }) => {
                       marginLeft: "4%",
                       // backgroundColor:color.yellow70
                     }}>
-                      <RNText size={13} fontWeight={600}>
+                      {/* <RNText size={13} fontWeight={600}>
                         Customer Id: {item?.customer_id}
-                      </RNText>
+                      </RNText> */}
                       <RNText size={13} fontWeight={600}>
                         {item?.servicetype} {item?.business_type}
                       </RNText>

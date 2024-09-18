@@ -67,16 +67,17 @@ export const ProfileCard = ({DataList, onToggleLike, isDate, officeTag}) => {
 
   return (
     <View style={styles.container}>
-      
       <Image
         source={
-          DataList?.picture1 != "" ?
-            {
-              uri: encodeURI(DataList?.picture1),
-            } :
-            user
+          DataList?.picture1 != ''
+            ? {
+                uri: encodeURI(DataList?.picture1),
+              }
+            : user
         }
-        style={DataList?.picture1 != "" ? styles.imageStyle : styles.imageStyless}
+        style={
+          DataList?.picture1 != '' ? styles.imageStyle : styles.imageStyless
+        }
       />
 
       <Image source={Logo} style={styles.logoStyle} />
@@ -110,6 +111,7 @@ export const ProfileCard = ({DataList, onToggleLike, isDate, officeTag}) => {
                 {FirstLetterUppercase(DataList?.middle_name)}{' '}
                 {FirstLetterUppercase(DataList?.last_name)}
               </RNText>
+
               {DataList?.mode == 'offline' && (
                 <Icon
                   name="check-decagram"
@@ -119,11 +121,16 @@ export const ProfileCard = ({DataList, onToggleLike, isDate, officeTag}) => {
                 />
               )}
             </View>
+            <View style={{flexDirection: 'row'}}>
+              <RNText size={13} fontWeight={600}>
+                Customer Id :{' '}
+              </RNText>
+              <RNText size={13} fontWeight={600}>
+                {DataList?.customer_id}
+              </RNText>
+            </View>
             {!officeTag && (
               <View>
-                <RNText size={13} fontWeight={600}>
-                  Customer Id: {DataList?.customer_id}
-                </RNText>
                 <RNText size={14} fontWeight={600}>
                   {DataList?.servicetype} {DataList?.business_type}
                 </RNText>
