@@ -55,11 +55,11 @@ export const LoginWithPass = () => {
             </RNText>
             <View style={{}}>
               <RNInput
-                label="Mobile"
+                label="Mobile / Login ID"
                 // placeholder="Mobile"
                 value={mobileNumber}
                 onChangeText={handleMobileInput}
-                keyboardType="phone-pad"
+                keyboardType="text"
                 containerStyle={{paddingHorizontal: 14}}
                 errorMessage={validationError?.mobileNumber}
               />

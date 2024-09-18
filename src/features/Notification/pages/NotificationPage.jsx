@@ -113,7 +113,7 @@ export const NotificationPage = ({ }) => {
           ) : (
             <SectionList
               sections={sections}
-              keyExtractor={(item) => item.id.toString()}
+              keyExtractor={(item,index) => index}
               renderItem={({ item }) => <NotificationCard data={item} />}
               renderSectionHeader={({ section: { title } }) => (
                 <View>

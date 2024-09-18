@@ -15,12 +15,9 @@ import user from '../../assets/images/exist_user.png';
 import {ImageSlider} from 'react-native-image-slider-banner';
 
 export const ProfileCardSearch = ({DataList, onToggleLike, isDate, officeTag}) => {
-  console.log(DataList, '<<<<<<<<<<<<<<<');
+  // console.log(DataList, '<<<<<<<<<<<<<<<');
   const [like, setLike] = useState(false);
   const [shortList, setShortList] = useState(false);
-  // const [picture1, setPicture1] = useState("");
-  // const [picture2, setPicture2] = useState("");
-  // const [picture3, setPicture3] = useState("");
   const picture1 = DataList?.picture1;
   const picture2 = DataList?.picture2;
   const picture3 = DataList?.picture3;
@@ -80,12 +77,13 @@ export const ProfileCardSearch = ({DataList, onToggleLike, isDate, officeTag}) =
             img: picture3,
           },
         ]}
-        activeIndicatorStyle={{
-          width: 20,
-          height: 9,
-          borderRadius: 20,
-          backgroundColor: color.dotColor2,
-        }}
+        // activeIndicatorStyle={{
+        //   width: 20,
+        //   height: 9,
+        //   borderRadius: 20,
+        //   backgroundColor: color.dotColor2,
+        // }}
+        showIndicator={false}
         caroselImageContainerStyle={[
           {
             aspectRatio: 16 / 9,
@@ -96,7 +94,7 @@ export const ProfileCardSearch = ({DataList, onToggleLike, isDate, officeTag}) =
           { resizeMode: 'cover', height: 350},
         ]}
         inActiveIndicatorStyle={{backgroundColor: color.dotColorGrey}}
-        autoPlay={true}
+        // autoPlay={true}
        
       />
 

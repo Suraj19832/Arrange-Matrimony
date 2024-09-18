@@ -21,11 +21,11 @@ const useLoginWithPass = () => {
     if (mobileNumber == "") {
       errors.mobileNumber = "Mobile number is required";
     }
-    if (mobileNumber != "") {
-      if (mobileNumber?.length < 10) {
-        errors.mobileNumber = "Mobile number should be 10 digit";
-      }
-    }
+    // if (mobileNumber != "") {
+    //   if (mobileNumber?.length < 10) {
+    //     errors.mobileNumber = "Mobile number should be 10 digit";
+    //   }
+    // }
     if (password == null) {
       errors.password = "Password is required";
     }
@@ -66,7 +66,7 @@ const useLoginWithPass = () => {
           }
           else {
             if (res?.errors?.mobile) {
-              alert(res?.errors?.mobile);
+              // alert(res?.errors?.mobile);
               Toast.show({
                 type: 'error',
                 text1: res?.errors?.mobile,

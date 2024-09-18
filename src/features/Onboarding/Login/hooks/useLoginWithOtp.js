@@ -7,6 +7,7 @@ import {
 import auth from '@react-native-firebase/auth';
 import mainApi from '../../../../utils/MainApi';
 import Toast from 'react-native-toast-message';
+import {Alert} from 'react-native';
 
 const useLoginWithOtp = () => {
   const navigation = useNavigation();
@@ -45,39 +46,25 @@ const useLoginWithOtp = () => {
     } else {
       setIsLoading(true);
       mainApi
-        .verifyLogin({
+        .verifyOTP({
           mobile: mobileNumber,
         })
         .then(res => {
           setIsLoading(false);
-          console.log(res, '<===========');
+          console.log(res, 'response from verify otp screem');
           if (res?.status) {
-            console.log(res, '<========ifffffffffff===');
-            auth()
-              .signInWithPhoneNumber(`+91${mobileNumber}`)
-              .then(id => {
-                if (id) {
-                  setIsLoading(false);
-                  navigation.navigate('OtpVerify', {
-                    verificationId: id,
-                    login: true,
-                    mobile: mobileNumber,
-                  });
-                }
-              })
-              .catch(error => {
-                setIsLoading(false);
-                console.log(error, '<><><><>err');
-              });
+            navigation.navigate('OtpVerify', {
+              res: res,
+              mobile: mobileNumber,
+              login: true,
+            });
           } else {
-            // alert(res?.errors?.mobile);
             Toast.show({
               type: 'error',
               text1: res?.errors?.mobile,
               visibilityTime: 4000,
-              position: 'top', // 'top' or 'bottom'
+              position: 'top',
               topOffset: 30,
-              // text2: 'This is some something 👋'
             });
           }
         })

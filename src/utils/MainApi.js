@@ -12,7 +12,7 @@ const mainApi = {
         return sendPostFormData(url, data);
     },
     verifyLogin: function (data) {
-        const url = `${appConfig.BASE_URL}auth/verify-login`;
+        const url = `${appConfig.BASE_URL}auth/verify-otp`;
         return sendPostFormData(url, data);
     },
     profile: function () {
@@ -131,5 +131,9 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}user/notification/seen`;
         return sendAuthorizeGetRequest(url);
     },
+    verifyOTP: function (data) {
+        const url = `${appConfig.BASE_URL}auth/send-otp`;
+        return sendPostFormData(url,data)
+    }
 };
 export default mainApi;
