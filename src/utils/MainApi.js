@@ -7,6 +7,10 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}auth/register`;
         return sendPostFormData(url, data);
     },
+    registerOtp: function (data) {
+        const url = `${appConfig.BASE_URL}auth/send-register-otp`;
+        return sendPostFormData(url, data)
+    },
     login: function (data) {
         const url = `${appConfig.BASE_URL}auth/login`;
         return sendPostFormData(url, data);
@@ -14,6 +18,10 @@ const mainApi = {
     verifyLogin: function (data) {
         const url = `${appConfig.BASE_URL}auth/verify-otp`;
         return sendPostFormData(url, data);
+    },
+    verifyOTP: function (data) {
+        const url = `${appConfig.BASE_URL}auth/send-otp`;
+        return sendPostFormData(url,data)
     },
     profile: function () {
         const url = `${appConfig.BASE_URL}user/profile`;
@@ -131,9 +139,6 @@ const mainApi = {
         const url = `${appConfig.BASE_URL}user/notification/seen`;
         return sendAuthorizeGetRequest(url);
     },
-    verifyOTP: function (data) {
-        const url = `${appConfig.BASE_URL}auth/send-otp`;
-        return sendPostFormData(url,data)
-    }
+    
 };
 export default mainApi;

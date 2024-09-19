@@ -4,6 +4,7 @@ import auth from '@react-native-firebase/auth';
 import {readData} from '../../../../utils/utils';
 import {Alert} from 'react-native';
 import Toast from 'react-native-toast-message';
+import mainApi from '../../../../utils/MainApi';
 
 const useRegistration = () => {
   const navigation = useNavigation();
@@ -15,6 +16,7 @@ const useRegistration = () => {
   const [validationError, setValidationError] = useState({});
   const [isDisabledButton, setIsDisabledButton] = useState(true); // TODO - handle proper validation
   const [isLoading, setIsLoading] = useState(false);
+  console.log(firstName)
 
   const handleFirstName = e => {
     setFirstName(e);
@@ -105,7 +107,6 @@ const useRegistration = () => {
   }
 
   const handleNext = async () => {
-    
     if (validateData() === false) {
       return;
     } else {
@@ -123,28 +124,25 @@ const useRegistration = () => {
         email: email,
         password: password,
       };
-      navigation.navigate('OtpVerify', {verificationId: "test", data: obj});
-      // auth()
-      //   .signInWithPhoneNumber(`+91${mobile}`)
-      //   .then(id => {
-      //     if (id) {
-      //       setIsLoading(false);
-      //       navigation.navigate('OtpVerify', {verificationId: id, data: obj});
-      //     }
-      //   })
-      //   .catch(error => {
-      //     console.log(error, '<><><><>err');
-      //     // alert(error);
-      //     Toast.show({
-      //       type: 'error',
-      //       text1: error,
-      //       visibilityTime: 4000,
-      //       position: 'top', // 'top' or 'bottom'
-      //       topOffset: 30,
-      //       // text2: 'This is some something 👋'
-      //     });
-      //   });
-      // navigation.navigate('LoginWithPassword', { data: obj });
+      
+      mainApi
+        .registerOtp(obj)
+        .then(res => {
+          console.log(res, 'response from otp');
+          navigation.navigate('OtpVerify', { data: obj, otp: res});
+          setIsLoading(false);
+        })
+        .catch(err => {
+          console.log(err, 'err from otp response');
+          Toast.show({
+            type: 'error',
+            text1: "error",
+            visibilityTime: 4000,
+            position: 'top', // 'top' or 'bottom'
+            topOffset: 30,
+          });
+          setIsLoading(false);
+        });
     }
   };
   const handleNavigateToSignIn = () => {

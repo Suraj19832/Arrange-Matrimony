@@ -14,7 +14,12 @@ import {FirstLetterUppercase} from '../../utils/utils';
 import user from '../../assets/images/exist_user.png';
 import {ImageSlider} from 'react-native-image-slider-banner';
 
-export const ProfileCardSearch = ({DataList, onToggleLike, isDate, officeTag}) => {
+export const ProfileCardSearch = ({
+  DataList,
+  onToggleLike,
+  isDate,
+  officeTag,
+}) => {
   // console.log(DataList, '<<<<<<<<<<<<<<<');
   const [like, setLike] = useState(false);
   const [shortList, setShortList] = useState(false);
@@ -64,39 +69,38 @@ export const ProfileCardSearch = ({DataList, onToggleLike, isDate, officeTag}) =
 
   return (
     <View style={styles.container}>
-      
-      <ImageSlider
-        data={[
-          {
-            img: picture1,
-          },
-          {
-            img: picture2,
-          },
-          {
-            img: picture3,
-          },
-        ]}
-        // activeIndicatorStyle={{
-        //   width: 20,
-        //   height: 9,
-        //   borderRadius: 20,
-        //   backgroundColor: color.dotColor2,
-        // }}
-        showIndicator={false}
-        caroselImageContainerStyle={[
-          {
-            aspectRatio: 16 / 9,
-          },
-          {aspectRatio: 16 / 12 ,height:320 },
-        ]}
-        caroselImageStyle={[
-          { resizeMode: 'cover', height: 350},
-        ]}
-        inActiveIndicatorStyle={{backgroundColor: color.dotColorGrey}}
-        // autoPlay={true}
-       
-      />
+    
+        <ImageSlider
+          data={[
+            {
+              img: picture1,
+            },
+            {
+              img: picture2,
+            },
+            {
+              img: picture3,
+            },
+          ]}
+          // activeIndicatorStyle={{
+          //   width: 20,
+          //   height: 9,
+          //   borderRadius: 20,
+          //   backgroundColor: color.dotColor2,
+          // }}
+          showIndicator={false}
+          caroselImageContainerStyle={[
+            {
+              aspectRatio: 16 / 9,
+            },
+            {aspectRatio: 16 / 12, height: 320},
+          ]}
+          caroselImageStyle={[{resizeMode: 'cover', height: 350}]}
+          inActiveIndicatorStyle={{backgroundColor: color.dotColorGrey}}
+          // autoPlay={true}
+          closeIconColor='black'
+        />
+
 
       <Image source={Logo} style={styles.logoStyle} />
       <View style={styles.likeView}>

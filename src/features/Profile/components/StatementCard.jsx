@@ -7,7 +7,7 @@ import {FirstLetterUppercase} from '../../../utils/utils';
 import moment from 'moment';
 
 export const StatementCard = ({data}) => {
-  console.log(data?.customer_id,">>>>>>>>>>>>>>????")
+  console.log(data?.no_exchange_date,">>>>>>>>>>>>>>????")
   const dateValidation = date => {
     if (date === '0000-00-00') {
       return '';
@@ -36,6 +36,9 @@ export const StatementCard = ({data}) => {
           {/* removed phone number from profile statement */}
           <RNText size={12} fontWeight={600} style={{ paddingBottom: 4 }}>
             Customer Id : {data?.customer_id}
+          </RNText>
+          <RNText size={10} fontWeight={600} style={{ paddingBottom: 4 }}>
+            No Exchange Date : {data?.no_exchange_date}
           </RNText>
           <RNText
             size={12}

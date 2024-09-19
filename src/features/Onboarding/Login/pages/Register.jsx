@@ -45,6 +45,7 @@ export const Register = () => {
     validationError,
   } = useRegistration();
 
+  
   return (
     <View style={style.container}>
       <Header />
@@ -143,7 +144,6 @@ export const Register = () => {
                 {isLoading == true ? (
                   <ActivityIndicator size={25} color={color.bgColor} />
                 ) : (
-                  // "Loading..."
                   'Next'
                 )}
               </RNButton>

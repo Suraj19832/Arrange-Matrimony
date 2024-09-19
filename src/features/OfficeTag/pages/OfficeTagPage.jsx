@@ -243,6 +243,13 @@ export const OfficeTagPage = ({ route }) => {
   const [totalDataPrensent, setTotalDataPrensent] = useState(null);
   const [loading, setLoading] = useState(false);
 
+  const dateValidation = date => {
+    if (date === '0000-00-00') {
+      return '';
+    }
+    return date;
+  };
+
 
   const handleLoadMore = () => {
     const nextPage = currentPage + 1;
@@ -388,16 +395,16 @@ export const OfficeTagPage = ({ route }) => {
                         Age : {item?.age ? `${item?.age} Years` : ""}
                       </RNText>
                       <RNText size={13} fontWeight={600}>
-                        No Exchange Date : {item?.no_exchange_date ? `${item?.no_exchange_date}` : ""}
+                        No Exchange Date : {item?.no_exchange_date ? `${dateValidation(item?.no_exchange_date)}` : ""}
                       </RNText>
                       <RNText size={13} fontWeight={600}>
-                        1st Sitting Date : {item?.first_sitting_date ? `${item?.first_sitting_date}` : ""}
+                        1st Sitting Date : {item?.first_sitting_date ? `${dateValidation(item?.first_sitting_date)}` : ""}
                       </RNText>
                       <RNText size={13} fontWeight={600}>
-                        2nd Sitting Date : {item?.second_sitting_date ? `${item?.second_sitting_date}` : ""}
+                        2nd Sitting Date : {item?.second_sitting_date ? `${dateValidation(item?.second_sitting_date)}` : ""}
                       </RNText>
                       <RNText size={13} fontWeight={600}>
-                        3rd Sitting Date : {item?.third_sitting_date ? `${item?.third_sitting_date}` : ""}
+                        3rd Sitting Date : {item?.third_sitting_date ? `${dateValidation(item?.third_sitting_date)}` : ""}
                       </RNText>
                       <RNText size={13} fontWeight={600}>
                         Meet Time : {item?.meet_time ? `${item?.meet_time}` : ""}
