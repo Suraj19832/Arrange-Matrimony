@@ -37,14 +37,14 @@ export const StatementCard = ({data}) => {
           <RNText size={12} fontWeight={600} style={{ paddingBottom: 4 }}>
             Customer Id : {data?.customer_id}
           </RNText>
-          <RNText size={10} fontWeight={600} style={{ paddingBottom: 4 }}>
-            No Exchange Date : {data?.no_exchange_date}
-          </RNText>
           <RNText
             size={12}
             fontWeight={600}
             style={{color: color.textTertiaryColor}}>
             {moment(data?.no_exchange_date).format('DD.MM.YYYY')}
+          </RNText>
+          <RNText size={10} fontWeight={600} style={{ paddingBottom: 4 }}>
+            No Exchange Date : {data?.no_exchange_date}
           </RNText>
           <RNText size={10} fontWeight={600} style={{paddingBottom: 4}}>
             First Sitting Date : {dateValidation(data?.first_sitting_date)}
