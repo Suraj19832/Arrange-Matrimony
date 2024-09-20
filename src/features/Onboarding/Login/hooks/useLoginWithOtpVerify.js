@@ -8,9 +8,10 @@ import mainApi from '../../../../utils/MainApi';
 import {writeData} from '../../../../utils/utils';
 import auth from '@react-native-firebase/auth';
 import Toast from 'react-native-toast-message';
+import {Alert} from 'react-native';
 
 const useLoginWithOtpVerify = data => {
-  console.log(data, 'OOOOOOOOOOOOOOOOOOO');
+  // console.log(data, 'OOOOOOOOOOOOOOOOOOO');
   const CELL_COUNT = 6;
   const navigation = useNavigation();
   const [otpValue, setValue] = useState('');
@@ -22,6 +23,7 @@ const useLoginWithOtpVerify = data => {
     setValue,
   });
   const [verificationId, setVerificationId] = useState('');
+  console.log(otpValue);
 
   useEffect(() => {
     setVerificationId(data.verificationId);
@@ -63,7 +65,9 @@ const useLoginWithOtpVerify = data => {
   };
 
   const handleVerifyOtp = async () => {
+    console.log(data, '>>>>>>>>>>>>>>>');
     // console.log(data.otp.otp, otpValue)
+    // return;
     try {
       setIsLoading(true);
       if (data?.login) {
@@ -74,14 +78,14 @@ const useLoginWithOtpVerify = data => {
           })
           .then(res => {
             if (res?.status) {
-              console.log(res, '||||||||||||||||||||||');
               setIsLoading(false);
               writeData('token', res?.data?.access_token);
               navigation.navigate('OtpVerifiedPage');
             } else {
+              setIsLoading(false);
               Toast.show({
                 type: 'error',
-                text1: res?.errors?.otp,
+                text1: res?.errors?.otp || 'error',
                 visibilityTime: 4000,
                 position: 'top', // 'top' or 'bottom'
                 topOffset: 30,
@@ -90,19 +94,20 @@ const useLoginWithOtpVerify = data => {
           })
           .catch(err => {
             console.log(err);
+            setIsLoading(false);
           });
-      }
-      if (data?.otp?.otp === otpValue) {
+      } else if (data?.otp?.otp === otpValue) {
         mainApi
           .register(data?.data)
           .then(res => {
-            if(res?.status){
-              console.log(res, '===========>>>>>response from register apikjgkjgkdkdhkfkdfdkdkgjjdbdjjsjjdjs**************************');
+            if (res?.status) {
               writeData('token', res?.data?.access_token);
               setIsLoading(false);
-              navigation.navigate('OtpVerifiedPage',{direction:"registration"});
-            }else{
-              console.log(res?.errors.mobile)
+              navigation.navigate('OtpVerifiedPage', {
+                direction: 'registration',
+              });
+            } else {
+              // console.log(res?.errors.mobile)
               Toast.show({
                 type: 'error',
                 text1: res?.errors.mobile || res?.message,
@@ -111,52 +116,82 @@ const useLoginWithOtpVerify = data => {
                 topOffset: 30,
               });
             }
-
           })
           .catch(err => {
             console.log(err, '=======>err from the resgister api');
             setIsLoading(false);
           });
+      } else {
+        Toast.show({
+          type: 'error',
+          text1: "otp doesn't matched",
+          visibilityTime: 4000,
+          position: 'top', // 'top' or 'bottom'
+          topOffset: 30,
+        });
+        console.log('data.data.logindata.data.login');
       }
-      Toast.show({
-        type: 'success',
-        text1: error,
-        visibilityTime: 4000,
-        position: 'top', // 'top' or 'bottom'
-        topOffset: 30,
-      });
     } catch (err) {
       // handleError(err);
       console.log(err, '<=============ERR');
+      setIsLoading(false);
+    } finally {
       setIsLoading(false);
     }
   };
 
   const HandleResendOtp = () => {
-    console.log("kjjjjjj")
-    setIsLoading(true)
-    const obj = {
-      mobile:data?.mobile
-    }
-    console.log(obj,"LLLLLLLLL")
-    mainApi
-      .verifyOTP(obj)
-      .then(res => {
-        console.log(res, 'response from otp');
-        navigation.navigate('OtpVerify', {data: obj, otp: res});
-        setIsLoading(false);
-      })
-      .catch(err => {
-        console.log(err, 'err from otp response');
-        Toast.show({
-          type: 'error',
-          text1: 'error',
-          visibilityTime: 4000,
-          position: 'top', // 'top' or 'bottom'
-          topOffset: 30,
+    setIsLoading(true);
+    if (data?.login) {
+      const obj = {
+        mobile: data?.mobile,
+      };
+      mainApi
+        .verifyOTP(obj)
+        .then(res => {
+          // console.log(res, 'response from otp');
+          navigation.navigate('OtpVerify', {
+            res: res,
+            mobile: data?.mobile,
+            login: true,
+          });
+          setIsLoading(false);
+        })
+        .catch(err => {
+          console.log(err, 'err from otp response');
+          Toast.show({
+            type: 'error',
+            text1: 'error',
+            visibilityTime: 4000,
+            position: 'top', // 'top' or 'bottom'
+            topOffset: 30,
+          });
+          setIsLoading(false);
         });
-        setIsLoading(false);
-      });
+    } else {
+      //registration time
+      const obj = {
+        mobile: data?.data?.mobile,
+      };
+      mainApi
+        .registerOtp(obj)
+        .then(res => {
+          // console.log(res, 'response from otp');
+          navigation.navigate('OtpVerify', {data: data?.data, otp: res});
+          setIsLoading(false);
+        })
+        .catch(err => {
+          console.log(err, 'err from otp response');
+          Toast.show({
+            type: 'error',
+            text1: 'error',
+            visibilityTime: 4000,
+            position: 'top', // 'top' or 'bottom'
+            topOffset: 30,
+          });
+          setIsLoading(false);
+        });
+    }
   };
   return {
     otpValue,

@@ -9,7 +9,7 @@ import { CodeField, Cursor } from 'react-native-confirmation-code-field';
 import { Loader } from '../../../../components/Loader/Loader';
 export const OtpVerify = ({ route }) => {
   const data = route.params;
-  // console.log(data, "<===================DATAAAAAAAAAAAAAAA");
+  console.log(data, "<===================DATAAAAAAAAAAAAAAA");
   const {
     codeFieldRef,
     CELL_COUNT,
@@ -23,7 +23,7 @@ export const OtpVerify = ({ route }) => {
     HandleResendOtp
   } = useLoginWithOtpVerify(data);
 
-  const [timer, setTimer] = useState(60); // Timer in seconds
+  const [timer, setTimer] = useState(4); // Timer in seconds
   const [showResend, setShowResend] = useState(false);
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export const OtpVerify = ({ route }) => {
   }, [timer]);
 
   const handleResend = () => {
-    setTimer(60);
+    setTimer(4);
     setShowResend(false);
     HandleResendOtp();
   };

@@ -16,7 +16,7 @@ const useRegistration = () => {
   const [validationError, setValidationError] = useState({});
   const [isDisabledButton, setIsDisabledButton] = useState(true); // TODO - handle proper validation
   const [isLoading, setIsLoading] = useState(false);
-  console.log(firstName)
+  // console.log(firstName)
 
   const handleFirstName = e => {
     setFirstName(e);
