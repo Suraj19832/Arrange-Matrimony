@@ -23,7 +23,7 @@ export const OtpVerify = ({ route }) => {
     HandleResendOtp
   } = useLoginWithOtpVerify(data);
 
-  const [timer, setTimer] = useState(4); // Timer in seconds
+  const [timer, setTimer] = useState(60); // Timer in seconds
   const [showResend, setShowResend] = useState(false);
 
   useEffect(() => {
@@ -40,7 +40,7 @@ export const OtpVerify = ({ route }) => {
   }, [timer]);
 
   const handleResend = () => {
-    setTimer(4);
+    setTimer(60);
     setShowResend(false);
     HandleResendOtp();
   };
