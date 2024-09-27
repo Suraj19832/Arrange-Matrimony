@@ -1,6 +1,6 @@
 {
   "name": "ArrangeMatrimony",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "private": true,
   "scripts": {
     "android": "react-native run-android",
@@ -29,6 +29,7 @@
     "react-native-app-intro-slider": "^4.0.4",
     "react-native-bootsplash": "^5.5.3",
     "react-native-confirmation-code-field": "^7.4.0",
+    "react-native-error-boundary": "^1.2.4",
     "react-native-gesture-handler": "^2.16.2",
     "react-native-image-picker": "^7.1.2",
     "react-native-image-slider-banner": "^1.0.3",
