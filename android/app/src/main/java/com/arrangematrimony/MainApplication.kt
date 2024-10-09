@@ -1,4 +1,4 @@
-package com.arrangematrimony
+package com.thearrangematrimony
 
 import android.app.Application
 import com.facebook.react.PackageList
