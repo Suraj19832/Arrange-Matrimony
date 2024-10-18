@@ -67,12 +67,12 @@ export const SearchPage = () => {
         if (prevSelectedItems.includes('All')) {
           return [];
         } else {
-          return professions.map(item => item.label);
+          return professions?.map(item => item.label);
         }
       });
     } else {
       setSelectedItems(prevSelectedItems => {
-        if (prevSelectedItems.includes(label)) {
+        if (prevSelectedItems?.includes(label)) {
           return prevSelectedItems.filter(
             item => item !== label && item !== 'All',
           );
@@ -105,7 +105,7 @@ export const SearchPage = () => {
         caste_id: selectedCasteId,
         min_age: low,
         max_age: high,
-        profession: selectedItems.includes('All')
+        profession: selectedItems?.includes('All')
           ? professions
               .filter(item => item.label !== 'All')
               .map(item => item.label)

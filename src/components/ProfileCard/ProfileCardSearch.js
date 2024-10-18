@@ -1,17 +1,13 @@
-import {Image, ImageBackground, StyleSheet, Text, View} from 'react-native';
+import {Image, StyleSheet, View} from 'react-native';
 import React, {useEffect, useState} from 'react';
 import {RNText} from '../../components';
-import {IMAGE_URL} from '../../utils/urls';
 import {color} from '../../theme';
 import {Icon} from '@rneui/themed';
 import Logo from '../../assets/icons/logo.png';
 import moment from 'moment';
 import * as Progress from 'react-native-progress';
-import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import Ionicons from 'react-native-vector-icons/Ionicons';
-import mainApi from '../../utils/MainApi';
 import {FirstLetterUppercase} from '../../utils/utils';
-import user from '../../assets/images/exist_user.png';
 import {ImageSlider} from 'react-native-image-slider-banner';
 
 export const ProfileCardSearch = ({
@@ -20,9 +16,7 @@ export const ProfileCardSearch = ({
   isDate,
   officeTag,
 }) => {
-  // console.log(DataList, '<<<<<<<<<<<<<<<');
   const [like, setLike] = useState(false);
-  const [shortList, setShortList] = useState(false);
   const picture1 = DataList?.picture1;
   const picture2 = DataList?.picture2;
   const picture3 = DataList?.picture3;
@@ -36,35 +30,9 @@ export const ProfileCardSearch = ({
     }
   }, []);
 
-  // const HandleToggleLike = () => {
-  //   setLike(!like);
-  //   mainApi.profileLike({
-  //     receiver_customer_id: DataList?.customer_id
-  //   })
-  //     .then((res) => {
-  //       console.log(res,"<========res")
-  //       if (res?.status) {
-  //         if (res?.data == "like") {
-  //           setLike(true);
-  //         }
-  //         else {
-  //           setLike(false)
-  //         }
-  //       }
-  //     })
-  //     .catch((err) => {
-  //       console.log(err, "<-----err");
-  //     })
-  //   console.log(encodeURI(DataList?.picture1), "<=======");
-  // }
-
   const HandleToggleLike = () => {
     onToggleLike(DataList?.customer_id, DataList?.profile_liked === '0');
     setLike(!like);
-  };
-
-  const HandleToggleShortList = () => {
-    setShortList(!shortList);
   };
 
   return (
@@ -106,7 +74,6 @@ export const ProfileCardSearch = ({
       <View style={styles.likeView}>
         <Ionicons
           onPress={HandleToggleLike}
-          // name={DataList?.profile_liked ? DataList?.profile_liked == 1 ? 'heart-sharp' : 'heart-outline' : 'heart-sharp'}
           name={like ? 'heart-sharp' : 'heart-outline'}
           size={25}
           color={color.dotColor}
@@ -123,12 +90,7 @@ export const ProfileCardSearch = ({
             <View style={{flexDirection: 'row'}}>
               <RNText
                 size={18}
-                fontWeight={600}
-                style={
-                  {
-                    // width:"50%"
-                  }
-                }>
+                fontWeight={600}>
                 {FirstLetterUppercase(DataList?.first_name)}{' '}
                 {FirstLetterUppercase(DataList?.middle_name)}{' '}
                 {FirstLetterUppercase(DataList?.last_name)}
@@ -219,7 +181,6 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 10,
     borderTopLeftRadius: 10,
     backgroundColor: color.yellow70,
-    // opacity: 0.7,
     position: 'absolute',
     bottom: 0,
     width: '100%',
