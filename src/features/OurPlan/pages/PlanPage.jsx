@@ -43,11 +43,10 @@ export const PlanPage = () => {
 
   const HandlePlan = (data) => {
     mainApi.getPlan({
-      amount: "1",
+      amount: data?.amount,
       plan_id: data?.plan_id,
     })
       .then((res) => {
-        console.log(res, "<=====================");
         if (res?.status) {
           navigation.navigate("Payment", { data: res?.data });
         }
